@@ -1,0 +1,402 @@
+[
+  {
+    "g": "Pages",
+    "t": "Home",
+    "u": "/",
+    "s": "Bento grid portfolio & widgets",
+    "w": "home bento widgets",
+    "i": "home"
+  },
+  {
+    "g": "Pages",
+    "t": "About",
+    "u": "/about/",
+    "s": "Alex Rivera — Product Builder & Engineer",
+    "w": "about bio notes skills",
+    "i": "notes"
+  },
+  {
+    "g": "Pages",
+    "t": "Writing",
+    "u": "/writing/",
+    "s": "Essays, notes, and articles",
+    "w": "writing blog essays articles",
+    "i": "writing"
+  },
+  {
+    "g": "Pages",
+    "t": "Projects",
+    "u": "/projects/",
+    "s": "Selected builds and case studies",
+    "w": "projects work portfolio",
+    "i": "projects"
+  },
+  {
+    "g": "Pages",
+    "t": "Newsletter",
+    "u": "/newsletter/",
+    "s": "Builder's Dispatch",
+    "w": "newsletter subscribe messages",
+    "i": "mail"
+  },
+  {
+    "g": "Pages",
+    "t": "Books",
+    "u": "/books/",
+    "s": "Reading shelf and live ratings",
+    "w": "books reading shelf",
+    "i": "books"
+  },
+  {
+    "g": "Pages",
+    "t": "Activity",
+    "u": "/activity/",
+    "s": "Live telemetry, globe & web vitals",
+    "w": "activity stats analytics globe",
+    "i": "stocks"
+  },
+  {
+    "g": "Writing",
+    "t": "Why I Built My Portfolio With Zero Frameworks",
+    "u": "/writing/#zero-framework-bento",
+    "s": "Engineering · 5 min · Exploring native CSS View Transitions, ES modules, and Web Audio synthesis.",
+    "w": "Engineering 2026 Why I Built My Portfolio With Zero Frameworks",
+    "i": "writing"
+  },
+  {
+    "g": "Writing",
+    "t": "Making Web Apps Feel Tactile",
+    "u": "/writing/#tactile-interfaces",
+    "s": "Design · 4 min · Spring curves, subtle haptics, and micro-sounds that bring interfaces to life.",
+    "w": "Design 2026 Making Web Apps Feel Tactile",
+    "i": "writing"
+  },
+  {
+    "g": "Writing",
+    "t": "Privacy-First Analytics on Cloudflare Workers",
+    "u": "/writing/#edge-first-analytics",
+    "s": "Engineering · 6 min · Replacing heavy client-side trackers with a 50-line edge worker.",
+    "w": "Engineering 2026 Privacy-First Analytics on Cloudflare Workers",
+    "i": "writing"
+  },
+  {
+    "g": "Writing",
+    "t": "Developing Product Taste",
+    "u": "/writing/#product-taste",
+    "s": "Product · 5 min · How studying native OS conventions sharpens your web product instincts.",
+    "w": "Product 2025 Developing Product Taste",
+    "i": "writing"
+  },
+  {
+    "g": "Projects",
+    "t": "RetroGrid OS",
+    "u": "/projects/#retrogrid-os",
+    "s": "Creator (2026) · A browser-based desktop environment with draggable windows, sound synthesis, and keyboard-first navigation.",
+    "w": "Web RetroGrid OS Creator",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "EdgePulse Analytics",
+    "u": "/projects/#edge-pulse",
+    "s": "Lead Engineer (2025) · Lightweight, cookie-free visitor telemetry powered by Cloudflare Workers and KV.",
+    "w": "Infrastructure EdgePulse Analytics Lead Engineer",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "SparkNotes AI",
+    "u": "/projects/#spark-notes",
+    "s": "Product & Engineering (2024) · Local-first voice memo summarizer and semantic search tool for builders.",
+    "w": "AI SparkNotes AI Product & Engineering",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "Apple-Style Bento Kit",
+    "u": "/projects/#bento-kit",
+    "s": "Creator (2026) · This open-source, customizable portfolio architecture reverse-engineered and modularized.",
+    "w": "Design Apple-Style Bento Kit Creator",
+    "i": "projects"
+  },
+  {
+    "g": "Books",
+    "t": "The Design of Everyday Things",
+    "u": "/books/#the-design-of-everyday-things",
+    "s": "Don Norman · Design",
+    "w": "Don Norman Design The Design of Everyday Things",
+    "i": "books"
+  },
+  {
+    "g": "Books",
+    "t": "Working in Public",
+    "u": "/books/#working-in-public",
+    "s": "Nadia Eghbal · Software",
+    "w": "Nadia Eghbal Software Working in Public",
+    "i": "books"
+  },
+  {
+    "g": "Books",
+    "t": "The Creative Act",
+    "u": "/books/#the-creative-act",
+    "s": "Rick Rubin · Creativity",
+    "w": "Rick Rubin Creativity The Creative Act",
+    "i": "books"
+  },
+  {
+    "g": "Books",
+    "t": "High Output Management",
+    "u": "/books/#high-output-management",
+    "s": "Andy Grove · Product",
+    "w": "Andy Grove Product High Output Management",
+    "i": "books"
+  },
+  {
+    "g": "Books",
+    "t": "Shape Up",
+    "u": "/books/#shape-up",
+    "s": "Ryan Singer · Product",
+    "w": "Ryan Singer Product Shape Up",
+    "i": "books"
+  },
+  {
+    "g": "Books",
+    "t": "A Pattern Language",
+    "u": "/books/#a-pattern-language",
+    "s": "Christopher Alexander · Design",
+    "w": "Christopher Alexander Design A Pattern Language",
+    "i": "books"
+  },
+  {
+    "g": "Newsletter",
+    "t": "Building Without Heavy Frameworks",
+    "u": "/newsletter/#issue-12",
+    "s": "Nov 2026 · Why vanilla HTML, CSS, and ES modules still feel magical in 2026...",
+    "w": "newsletter Building Without Heavy Frameworks",
+    "i": "mail"
+  },
+  {
+    "g": "Newsletter",
+    "t": "The Craft of Micro-Interactions",
+    "u": "/newsletter/#issue-11",
+    "s": "Oct 2026 · Easing curves, Web Audio clicks, and tactile feedback...",
+    "w": "newsletter The Craft of Micro-Interactions",
+    "i": "mail"
+  },
+  {
+    "g": "Newsletter",
+    "t": "Shipping Fast on the Edge",
+    "u": "/newsletter/#issue-10",
+    "s": "Sep 2026 · Combining static assets with lightweight Cloudflare Workers...",
+    "w": "newsletter Shipping Fast on the Edge",
+    "i": "mail"
+  },
+  {
+    "g": "Newsletter",
+    "t": "Designing Calm Interfaces",
+    "u": "/newsletter/#issue-09",
+    "s": "Aug 2026 · Removing clutter while keeping personality front and centre...",
+    "w": "newsletter Designing Calm Interfaces",
+    "i": "mail"
+  },
+  {
+    "g": "Links",
+    "t": "Product Spec Template",
+    "u": "/projects/",
+    "s": "Notion · Workspace",
+    "w": "Notion Workspace Product Spec Template",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "2026 Reading & Learning OS",
+    "u": "/books/",
+    "s": "Notion · Database",
+    "w": "Notion Database 2026 Reading & Learning OS",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Weekly Review Checklist",
+    "u": "/writing/",
+    "s": "Notion · Playbook",
+    "w": "Notion Playbook Weekly Review Checklist",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Design System Tokens",
+    "u": "/about/",
+    "s": "Notion · Docs",
+    "w": "Notion Docs Design System Tokens",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Side Project Tracker",
+    "u": "/projects/",
+    "s": "Notion · Board",
+    "w": "Notion Board Side Project Tracker",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Live Site Telemetry",
+    "u": "/activity/",
+    "s": "Arc · Dashboard",
+    "w": "Arc Dashboard Live Site Telemetry",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Design Inspiration Vault",
+    "u": "/projects/",
+    "s": "Arc · Folder",
+    "w": "Arc Folder Design Inspiration Vault",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "AI Engineering Bookmarks",
+    "u": "/writing/",
+    "s": "Arc · Folder",
+    "w": "Arc Folder AI Engineering Bookmarks",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Minimalist Web Directory",
+    "u": "/about/",
+    "s": "Arc · Curated",
+    "w": "Arc Curated Minimalist Web Directory",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Performance Benchmarks",
+    "u": "/activity/",
+    "s": "Arc · Metrics",
+    "w": "Arc Metrics Performance Benchmarks",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Bento Portfolio Kit",
+    "u": "/projects/",
+    "s": "Gumroad · Template",
+    "w": "Gumroad Template Bento Portfolio Kit",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Micro-SaaS Launch Guide",
+    "u": "/writing/",
+    "s": "Gumroad · eBook",
+    "w": "Gumroad eBook Micro-SaaS Launch Guide",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Figma Component Pack",
+    "u": "/projects/",
+    "s": "Gumroad · UI Kit",
+    "w": "Gumroad UI Kit Figma Component Pack",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "CLI Productivity Scripts",
+    "u": "/projects/",
+    "s": "Gumroad · Tools",
+    "w": "Gumroad Tools CLI Productivity Scripts",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Starter Worker Recipes",
+    "u": "/projects/",
+    "s": "Gumroad · Code",
+    "w": "Gumroad Code Starter Worker Recipes",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Issue #12: Building Without Frameworks",
+    "u": "/newsletter/",
+    "s": "Substack · Newsletter",
+    "w": "Substack Newsletter Issue #12: Building Without Frameworks",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Issue #11: The Craft of Micro-Interactions",
+    "u": "/newsletter/",
+    "s": "Substack · Newsletter",
+    "w": "Substack Newsletter Issue #11: The Craft of Micro-Interactions",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Issue #10: Shipping in Public",
+    "u": "/newsletter/",
+    "s": "Substack · Newsletter",
+    "w": "Substack Newsletter Issue #10: Shipping in Public",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Issue #09: Edge-First Architecture",
+    "u": "/newsletter/",
+    "s": "Substack · Newsletter",
+    "w": "Substack Newsletter Issue #09: Edge-First Architecture",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Subscribe to Notes",
+    "u": "/newsletter/",
+    "s": "Substack · Archive",
+    "w": "Substack Archive Subscribe to Notes",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Ep. 14 — Designing Tactile Web Apps",
+    "u": "/about/",
+    "s": "Podcasts · Guest",
+    "w": "Podcasts Guest Ep. 14 — Designing Tactile Web Apps",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Ep. 09 — Indie Hacking & Craft",
+    "u": "/writing/",
+    "s": "Podcasts · Interview",
+    "w": "Podcasts Interview Ep. 09 — Indie Hacking & Craft",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Ep. 05 — Why Vanilla JS Still Wins",
+    "u": "/writing/",
+    "s": "Podcasts · Panel",
+    "w": "Podcasts Panel Ep. 05 — Why Vanilla JS Still Wins",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Ep. 03 — Zero-Dependency Tooling",
+    "u": "/projects/",
+    "s": "Podcasts · Talk",
+    "w": "Podcasts Talk Ep. 03 — Zero-Dependency Tooling",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Ep. 01 — Getting Started as a Maker",
+    "u": "/about/",
+    "s": "Podcasts · Podcast",
+    "w": "Podcasts Podcast Ep. 01 — Getting Started as a Maker",
+    "i": "link"
+  }
+]

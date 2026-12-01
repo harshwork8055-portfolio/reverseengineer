@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity · Portfolio</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/glass.css" />
+  <link rel="stylesheet" href="/css/spotlight.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+  <link rel="stylesheet" href="/css/subpages.css" />
+</head>
+<body data-page="activity">
+  <button class="theme-toggle" aria-label="Toggle theme"></button>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" data-nav="home">Home</a>
+    <a href="/about/" data-nav="about">About</a>
+    <a href="/writing/" data-nav="writing">Writing</a>
+    <a href="/projects/" data-nav="projects">Projects</a>
+    <a href="/newsletter/" data-nav="newsletter">Newsletter</a>
+    <span class="nav-divider" aria-hidden="true"></span>
+    <button class="nav-search" data-open-spotlight aria-label="Search">🔍</button>
+  </nav>
+
+  <main class="page" data-activity-root>
+    <header class="sub-header">
+      <span class="label">Telemetry</span>
+      <h1 class="sub-title">Activity</h1>
+      <p class="sub-lead">Live Worker analytics, edge data centre trace, and 3D visitor globe.</p>
+    </header>
+
+    <div class="activity-grid">
+      <section class="sub-card act-span-8">
+        <span class="label">3D Visitor Globe</span>
+        <canvas class="globe-canvas"></canvas>
+      </section>
+
+      <section class="sub-card act-span-4" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <span class="label">Summary</span>
+          <div class="stat-row" style="margin-top:12px"><span>Today</span><span class="stat-badge" data-act-today>—</span></div>
+          <div class="stat-row"><span>This Week</span><span class="stat-badge" data-act-week>—</span></div>
+          <div class="stat-row"><span>Countries</span><span class="stat-badge" data-act-countries>—</span></div>
+          <div class="stat-row"><span>Edge Colo</span><span class="stat-badge" data-act-colo>—</span></div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="label">Lighthouse</div>
+          <div class="small" data-act-lh style="margin-top:4px">—</div>
+          <div class="label" style="margin-top:12px">Build</div>
+          <div class="small" data-act-build style="margin-top:4px">—</div>
+        </div>
+      </section>
+
+      <section class="sub-card act-span-6">
+        <span class="label">Top Countries</span>
+        <div data-act-places style="margin-top:10px"></div>
+      </section>
+
+      <section class="sub-card act-span-6">
+        <span class="label">Recent Requests</span>
+        <div data-act-latest style="margin-top:10px"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "reverseengineer",
+  "version": "1.0.0",
+  "description": "Personalized Apple-inspired Bento Grid portfolio & digital garden with Cloudflare Worker backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs && node tools/dev-server.mjs",
+    "deploy": "node tools/build.mjs && npx wrangler deploy"
+  },
+  "keywords": ["portfolio", "bento-grid", "cloudflare-workers", "vanilla-js"],
+  "license": "MIT"
+}

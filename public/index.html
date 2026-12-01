@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio · Apple-Inspired Bento Grid</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/glass.css" />
+  <link rel="stylesheet" href="/css/spotlight.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+  <link rel="stylesheet" href="/css/freeform.css" />
+  <link rel="stylesheet" href="/css/memoji.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        if (localStorage.getItem('glass') === 'on') {
+          document.documentElement.setAttribute('data-glass', 'on');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="home">
+  <button class="theme-toggle" aria-label="Toggle theme"></button>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" data-nav="home" aria-current="page">Home</a>
+    <a href="/about/" data-nav="about">About</a>
+    <a href="/writing/" data-nav="writing">Writing</a>
+    <a href="/projects/" data-nav="projects">Projects</a>
+    <a href="/newsletter/" data-nav="newsletter">Newsletter</a>
+    <span class="nav-divider" aria-hidden="true"></span>
+    <button class="nav-search" data-open-spotlight aria-label="Search">🔍</button>
+  </nav>
+
+  <main class="page">
+    <div class="grid">
+      <section class="tile tile--intro span-2x2" data-tile="intro"></section>
+
+      <section class="tile tile--avatar" data-tile="avatar">
+        <div class="avatar-stage">
+          <div class="avatar-art"></div>
+          <div class="avatar-photo-badge">
+            <span style="font-size:28px">👋</span>
+            <span class="label" style="color:#fff">Say Hello</span>
+          </div>
+          <div class="siri-prompt-bar"></div>
+          <button class="siri-pill" type="button">✨ Ask Siri</button>
+        </div>
+      </section>
+
+      <section class="tile tile--office" data-tile="office"></section>
+      <section class="tile tile--switcher span-2x1" data-tile="switcher"></section>
+      <section class="tile tile--newsletter span-2x1" data-tile="newsletter"></section>
+      <section class="tile tile--freeform span-2x1" data-tile="freeform"></section>
+
+      <section class="tile tile--photobooth" data-tile="photobooth" role="button" tabindex="0">
+        <div class="pb-icon">📸</div>
+        <div>
+          <span class="label" style="color:rgba(255,255,255,0.75)">Camera</span>
+          <h2 class="tile-heading" style="margin-top:4px">Photo Booth</h2>
+          <p class="small" style="color:rgba(255,255,255,0.8);margin:6px 0 0">Live webcam &amp; canvas filters</p>
+        </div>
+      </section>
+
+      <section class="tile tile--photos" data-tile="photos"></section>
+      <section class="tile tile--spotify span-2x2" data-tile="spotify"></section>
+      <section class="tile tile--findmy" data-tile="findmy"></section>
+      <section class="tile tile--contact" data-tile="contact"></section>
+      <section class="tile tile--featured span-2x2" data-tile="featured"></section>
+      <section class="tile tile--books span-2x1" data-tile="books"></section>
+
+      <section class="tile tile--shortcut" data-tile="shortcut" data-open-spotlight role="button" tabindex="0">
+        <div class="keycaps">
+          <span class="keycap">⌘</span>
+          <span class="keycap">K</span>
+        </div>
+        <span class="label">Open Spotlight</span>
+      </section>
+
+      <section class="tile tile--stats" data-tile="stats"></section>
+    </div>
+
+    <div class="ra-controls">
+      <button class="ra-btn" type="button">Edit layout</button>
+    </div>
+  </main>
+
+  <div class="ra-bar">
+    <button class="ff-btn" data-ra-reset type="button">Reset</button>
+    <button class="ff-btn" data-ra-done type="button" style="background:var(--sys-blue);color:#fff;border-color:var(--sys-blue)">Done</button>
+  </div>
+
+  <div class="pb-modal-backdrop">
+    <div class="pb-modal" role="dialog" aria-modal="true" aria-label="Photo Booth">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>Photo Booth</strong>
+          <span class="label pb-status" style="margin-left:8px">Ready</span>
+        </div>
+        <button class="ff-btn" data-pb-close type="button">Close</button>
+      </div>
+      <div class="pb-stage">
+        <canvas></canvas>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div class="pb-filters">
+          <button class="pb-chip active" data-pb-filter="normal" type="button">Normal</button>
+          <button class="pb-chip" data-pb-filter="noir" type="button">Noir</button>
+          <button class="pb-chip" data-pb-filter="sepia" type="button">Sepia</button>
+          <button class="pb-chip" data-pb-filter="thermal" type="button">Thermal</button>
+          <button class="pb-chip" data-pb-filter="vivid" type="button">Vivid</button>
+        </div>
+        <button class="ff-btn" data-pb-snap type="button" style="background:var(--sys-red);color:#fff;border-color:var(--sys-red)">Take Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="imessage-toast" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <strong style="font-size:13px">💬 Messages · Now</strong>
+      <button class="ff-btn" data-close-toast type="button">×</button>
+    </div>
+    <p class="small" style="margin:0 0 10px">Tip: Press <strong>⌘K</strong> (or <strong>/</strong>) to search everything or toggle Liquid Glass.</p>
+    <a href="/newsletter/" style="font-size:12px;font-weight:600;color:var(--sys-blue)">Open Messages →</a>
+  </aside>
+
+  <script type="module" src="/js/boot.js"></script>
+</body>
+</html>

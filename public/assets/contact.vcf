@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Rivera;Alex;;;
+FN:Alex Rivera
+TITLE:Product Builder & Engineer
+EMAIL;TYPE=INTERNET:hello@example.com
+TEL;TYPE=CELL:+1-555-0199
+URL:https://example.com
+ADR;TYPE=HOME:;;San Francisco, CA;;;;
+END:VCARD

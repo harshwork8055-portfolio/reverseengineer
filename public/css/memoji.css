@@ -1,0 +1,82 @@
+/* Apple Intelligence Siri Morph Animation */
+@property --siri-spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.siri-pill {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(18, 18, 24, 0.78);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.siri-pill:hover {
+  transform: scale(1.05);
+}
+
+.tile--avatar.siri-active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  padding: 3px;
+  background: conic-gradient(
+    from var(--siri-spin),
+    #bc82f3,
+    #f5b9ea,
+    #8d9fff,
+    #ff6778,
+    #ffba71,
+    #c686ff,
+    #bc82f3
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: siri-rotate 2.4s linear infinite;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@keyframes siri-rotate {
+  to {
+    --siri-spin: 360deg;
+  }
+}
+
+.siri-prompt-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 56px;
+  z-index: 4;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(18, 18, 24, 0.85);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.siri-prompt-bar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

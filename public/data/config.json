@@ -1,0 +1,535 @@
+{
+  "person": {
+    "name": "Alex Rivera",
+    "firstName": "Alex",
+    "role": "Product Builder & Engineer",
+    "location": "San Francisco, CA",
+    "cityLabel": "Mission District, SF",
+    "headline": "I build thoughtful products, tools, and interactive experiences.",
+    "bioParagraphs": [
+      "I'm a product-minded engineer & maker focused on crafting fast, tactile software. Currently exploring AI workflows, developer tools, and calm interfaces.",
+      "This site is a bento box of my favourite native apps, shrunk down into clickable widgets. Everything is interactive—try ⌘K, Edit layout, or the Siri sparkle.",
+      "I also share notes on product craft, engineering, and side projects in my newsletter and writing archive."
+    ],
+    "email": "hello@example.com",
+    "phone": "+1-555-0199",
+    "website": "https://example.com",
+    "socials": {
+      "linkedin": "https://linkedin.com",
+      "x": "https://x.com",
+      "github": "https://github.com",
+      "substack": "https://substack.com"
+    },
+    "officeHours": {
+      "title": "Office Hours",
+      "duration": "30 min",
+      "helpedCount": "42 builders helped",
+      "subtitle": "Pick a weekday slot to chat about product, engineering, or side projects."
+    }
+  },
+  "switcherApps": [
+    {
+      "id": "notion",
+      "name": "Notion",
+      "color": "#111111",
+      "glyph": "N",
+      "links": [
+        {
+          "title": "Product Spec Template",
+          "meta": "Workspace",
+          "url": "/projects/"
+        },
+        {
+          "title": "2026 Reading & Learning OS",
+          "meta": "Database",
+          "url": "/books/"
+        },
+        {
+          "title": "Weekly Review Checklist",
+          "meta": "Playbook",
+          "url": "/writing/"
+        },
+        {
+          "title": "Design System Tokens",
+          "meta": "Docs",
+          "url": "/about/"
+        },
+        {
+          "title": "Side Project Tracker",
+          "meta": "Board",
+          "url": "/projects/"
+        }
+      ]
+    },
+    {
+      "id": "arc",
+      "name": "Arc",
+      "color": "#5e5ce6",
+      "glyph": "A",
+      "links": [
+        {
+          "title": "Live Site Telemetry",
+          "meta": "Dashboard",
+          "url": "/activity/"
+        },
+        {
+          "title": "Design Inspiration Vault",
+          "meta": "Folder",
+          "url": "/projects/"
+        },
+        {
+          "title": "AI Engineering Bookmarks",
+          "meta": "Folder",
+          "url": "/writing/"
+        },
+        {
+          "title": "Minimalist Web Directory",
+          "meta": "Curated",
+          "url": "/about/"
+        },
+        {
+          "title": "Performance Benchmarks",
+          "meta": "Metrics",
+          "url": "/activity/"
+        }
+      ]
+    },
+    {
+      "id": "gumroad",
+      "name": "Gumroad",
+      "color": "#ff90e8",
+      "glyph": "G",
+      "links": [
+        {
+          "title": "Bento Portfolio Kit",
+          "meta": "Template",
+          "url": "/projects/"
+        },
+        {
+          "title": "Micro-SaaS Launch Guide",
+          "meta": "eBook",
+          "url": "/writing/"
+        },
+        {
+          "title": "Figma Component Pack",
+          "meta": "UI Kit",
+          "url": "/projects/"
+        },
+        {
+          "title": "CLI Productivity Scripts",
+          "meta": "Tools",
+          "url": "/projects/"
+        },
+        {
+          "title": "Starter Worker Recipes",
+          "meta": "Code",
+          "url": "/projects/"
+        }
+      ]
+    },
+    {
+      "id": "substack",
+      "name": "Substack",
+      "color": "#ff6719",
+      "glyph": "S",
+      "links": [
+        {
+          "title": "Issue #12: Building Without Frameworks",
+          "meta": "Newsletter",
+          "url": "/newsletter/"
+        },
+        {
+          "title": "Issue #11: The Craft of Micro-Interactions",
+          "meta": "Newsletter",
+          "url": "/newsletter/"
+        },
+        {
+          "title": "Issue #10: Shipping in Public",
+          "meta": "Newsletter",
+          "url": "/newsletter/"
+        },
+        {
+          "title": "Issue #09: Edge-First Architecture",
+          "meta": "Newsletter",
+          "url": "/newsletter/"
+        },
+        {
+          "title": "Subscribe to Notes",
+          "meta": "Archive",
+          "url": "/newsletter/"
+        }
+      ]
+    },
+    {
+      "id": "podcasts",
+      "name": "Podcasts",
+      "color": "#af52de",
+      "glyph": "P",
+      "links": [
+        {
+          "title": "Ep. 14 — Designing Tactile Web Apps",
+          "meta": "Guest",
+          "url": "/about/"
+        },
+        {
+          "title": "Ep. 09 — Indie Hacking & Craft",
+          "meta": "Interview",
+          "url": "/writing/"
+        },
+        {
+          "title": "Ep. 05 — Why Vanilla JS Still Wins",
+          "meta": "Panel",
+          "url": "/writing/"
+        },
+        {
+          "title": "Ep. 03 — Zero-Dependency Tooling",
+          "meta": "Talk",
+          "url": "/projects/"
+        },
+        {
+          "title": "Ep. 01 — Getting Started as a Maker",
+          "meta": "Podcast",
+          "url": "/about/"
+        }
+      ]
+    }
+  ],
+  "newsletter": {
+    "name": "Builder's Dispatch",
+    "subscriberBadge": "1,400+",
+    "issues": [
+      {
+        "id": "issue-12",
+        "title": "Building Without Heavy Frameworks",
+        "preview": "Why vanilla HTML, CSS, and ES modules still feel magical in 2026...",
+        "date": "Nov 2026",
+        "unread": true
+      },
+      {
+        "id": "issue-11",
+        "title": "The Craft of Micro-Interactions",
+        "preview": "Easing curves, Web Audio clicks, and tactile feedback...",
+        "date": "Oct 2026",
+        "unread": true
+      },
+      {
+        "id": "issue-10",
+        "title": "Shipping Fast on the Edge",
+        "preview": "Combining static assets with lightweight Cloudflare Workers...",
+        "date": "Sep 2026",
+        "unread": false
+      },
+      {
+        "id": "issue-09",
+        "title": "Designing Calm Interfaces",
+        "preview": "Removing clutter while keeping personality front and centre...",
+        "date": "Aug 2026",
+        "unread": false
+      }
+    ],
+    "chatIntro": [
+      "Hey! Welcome to Builder's Dispatch.",
+      "Every other week I send one concise note on product craft, engineering, and indie projects.",
+      "Drop your email below to join, or tap a quick question."
+    ],
+    "quickReplies": [
+      {
+        "q": "What do you write about?",
+        "a": "Mostly hands-on lessons from building software: UI craft, edge architecture, AI tooling, and shipping side projects."
+      },
+      {
+        "q": "How often do you send?",
+        "a": "Twice a month—short, practical, and zero spam. You can unsubscribe in one click."
+      },
+      {
+        "q": "Can I read past issues?",
+        "a": "Yes! All past issues are linked in the Writing and Newsletter archives."
+      }
+    ]
+  },
+  "careerTimeline": [
+    {
+      "id": "c1",
+      "type": "card",
+      "x": 20,
+      "y": 24,
+      "year": "2024–Now",
+      "title": "Staff Product Engineer",
+      "org": "Acme Labs",
+      "color": "blue"
+    },
+    {
+      "id": "c2",
+      "type": "sticky",
+      "x": 220,
+      "y": 18,
+      "text": "Shipped AI workflow engine to 50k+ users",
+      "paper": "yellow"
+    },
+    {
+      "id": "c3",
+      "type": "card",
+      "x": 380,
+      "y": 42,
+      "year": "2021–2024",
+      "title": "Senior Frontend Lead",
+      "org": "Studio North",
+      "color": "green"
+    },
+    {
+      "id": "c4",
+      "type": "sticky",
+      "x": 120,
+      "y": 140,
+      "text": "Open-sourced 4 developer tools",
+      "paper": "pink"
+    },
+    {
+      "id": "c5",
+      "type": "card",
+      "x": 300,
+      "y": 148,
+      "year": "2018–2021",
+      "title": "Product Designer & Dev",
+      "org": "Indie Studio",
+      "color": "purple"
+    },
+    {
+      "id": "c6",
+      "type": "sticky",
+      "x": 490,
+      "y": 130,
+      "text": "1st hackathon win!",
+      "paper": "orange"
+    }
+  ],
+  "photos": [
+    {
+      "caption": "Golden Gate fog at dawn",
+      "date": "Oct 14, 2026",
+      "camera": "iPhone 17 Pro",
+      "lens": "24mm f/1.78",
+      "mp": "48 MP",
+      "gradient": "linear-gradient(135deg, #1d3557, #457b9d, #e63946)"
+    },
+    {
+      "caption": "Late night desk setup",
+      "date": "Sep 28, 2026",
+      "camera": "Fujifilm X100VI",
+      "lens": "23mm f/2",
+      "mp": "40 MP",
+      "gradient": "linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)"
+    },
+    {
+      "caption": "Pacific coast highway",
+      "date": "Aug 19, 2026",
+      "camera": "iPhone 17 Pro",
+      "lens": "77mm f/2.8",
+      "mp": "12 MP",
+      "gradient": "linear-gradient(135deg, #2b5876, #4e4376, #ff9966)"
+    },
+    {
+      "caption": "Morning espresso ritual",
+      "date": "Jul 04, 2026",
+      "camera": "Leica Q3",
+      "lens": "28mm f/1.7",
+      "mp": "60 MP",
+      "gradient": "linear-gradient(135deg, #3c2a21, #1a120b, #d5cea3)"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "deep-focus",
+      "title": "Deep Focus Code",
+      "tracks": 42,
+      "glow": "#2fd08a",
+      "coverBg": "linear-gradient(135deg, #134e5e, #71b280)",
+      "url": "https://open.spotify.com"
+    },
+    {
+      "id": "late-night",
+      "title": "Late Night Synth",
+      "tracks": 28,
+      "glow": "#8d9fff",
+      "coverBg": "linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b)",
+      "url": "https://open.spotify.com"
+    },
+    {
+      "id": "weekend-walk",
+      "title": "Sunday Morning Walk",
+      "tracks": 35,
+      "glow": "#ff9500",
+      "coverBg": "linear-gradient(135deg, #f12711, #f5af19)",
+      "url": "https://open.spotify.com"
+    },
+    {
+      "id": "acoustic",
+      "title": "Acoustic Studio",
+      "tracks": 19,
+      "glow": "#30b0c7",
+      "coverBg": "linear-gradient(135deg, #00b4db, #0083b0)",
+      "url": "https://open.spotify.com"
+    }
+  ],
+  "featuredProject": {
+    "badge": "FEATURED PROJECT",
+    "title": "RetroGrid OS",
+    "subtitle": "Interactive desktop-in-the-browser experiment built with zero dependencies.",
+    "cta": "GET",
+    "url": "/projects/"
+  },
+  "books": [
+    {
+      "slug": "the-design-of-everyday-things",
+      "title": "The Design of Everyday Things",
+      "author": "Don Norman",
+      "topic": "Design",
+      "year": 2013,
+      "color": "#2fd08a",
+      "summary": "Foundational thinking on affordances, signifiers, and human-centered design."
+    },
+    {
+      "slug": "working-in-public",
+      "title": "Working in Public",
+      "author": "Nadia Eghbal",
+      "topic": "Software",
+      "year": 2020,
+      "color": "#007aff",
+      "summary": "How modern open-source communities and solo creators build and sustain software."
+    },
+    {
+      "slug": "the-creative-act",
+      "title": "The Creative Act",
+      "author": "Rick Rubin",
+      "topic": "Creativity",
+      "year": 2023,
+      "color": "#ff9500",
+      "summary": "Short meditations on noticing, taste, and finishing creative work."
+    },
+    {
+      "slug": "high-output-management",
+      "title": "High Output Management",
+      "author": "Andy Grove",
+      "topic": "Product",
+      "year": 1983,
+      "color": "#af52de",
+      "summary": "Timeless frameworks for leverage, execution, and building high-performing teams."
+    },
+    {
+      "slug": "shape-up",
+      "title": "Shape Up",
+      "author": "Ryan Singer",
+      "topic": "Product",
+      "year": 2019,
+      "color": "#ff2d55",
+      "summary": "Fixed time, variable scope: how small teams ship meaningful product cycles."
+    },
+    {
+      "slug": "a-pattern-language",
+      "title": "A Pattern Language",
+      "author": "Christopher Alexander",
+      "topic": "Design",
+      "year": 1977,
+      "color": "#30b0c7",
+      "summary": "Architectural patterns that inspired software design systems and modular thinking."
+    }
+  ],
+  "writing": [
+    {
+      "slug": "zero-framework-bento",
+      "title": "Why I Built My Portfolio With Zero Frameworks",
+      "date": "2026-11-15",
+      "year": "2026",
+      "topic": "Engineering",
+      "readTime": "5 min",
+      "summary": "Exploring native CSS View Transitions, ES modules, and Web Audio synthesis."
+    },
+    {
+      "slug": "tactile-interfaces",
+      "title": "Making Web Apps Feel Tactile",
+      "date": "2026-09-22",
+      "year": "2026",
+      "topic": "Design",
+      "readTime": "4 min",
+      "summary": "Spring curves, subtle haptics, and micro-sounds that bring interfaces to life."
+    },
+    {
+      "slug": "edge-first-analytics",
+      "title": "Privacy-First Analytics on Cloudflare Workers",
+      "date": "2026-06-10",
+      "year": "2026",
+      "topic": "Engineering",
+      "readTime": "6 min",
+      "summary": "Replacing heavy client-side trackers with a 50-line edge worker."
+    },
+    {
+      "slug": "product-taste",
+      "title": "Developing Product Taste",
+      "date": "2025-12-03",
+      "year": "2025",
+      "topic": "Product",
+      "readTime": "5 min",
+      "summary": "How studying native OS conventions sharpens your web product instincts."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "retrogrid-os",
+      "title": "RetroGrid OS",
+      "role": "Creator",
+      "period": "2026",
+      "topic": "Web",
+      "summary": "A browser-based desktop environment with draggable windows, sound synthesis, and keyboard-first navigation.",
+      "url": "https://github.com"
+    },
+    {
+      "slug": "edge-pulse",
+      "title": "EdgePulse Analytics",
+      "role": "Lead Engineer",
+      "period": "2025",
+      "topic": "Infrastructure",
+      "summary": "Lightweight, cookie-free visitor telemetry powered by Cloudflare Workers and KV.",
+      "url": "https://github.com"
+    },
+    {
+      "slug": "spark-notes",
+      "title": "SparkNotes AI",
+      "role": "Product & Engineering",
+      "period": "2024",
+      "topic": "AI",
+      "summary": "Local-first voice memo summarizer and semantic search tool for builders.",
+      "url": "https://github.com"
+    },
+    {
+      "slug": "bento-kit",
+      "title": "Apple-Style Bento Kit",
+      "role": "Creator",
+      "period": "2026",
+      "topic": "Design",
+      "summary": "This open-source, customizable portfolio architecture reverse-engineered and modularized.",
+      "url": "https://github.com"
+    }
+  ],
+  "about": [
+    {
+      "id": "background",
+      "title": "Background",
+      "body": "I started building on the web by taking apart sites I admired and rebuilding them from scratch. Over the years I've worked across product engineering, design systems, and developer tools."
+    },
+    {
+      "id": "current-role",
+      "title": "Current Role",
+      "body": "Currently building AI-assisted workflows and fast web applications. Outside of work, I tinker with hardware, photography, and minimalist software."
+    },
+    {
+      "id": "skills",
+      "title": "Skills & Stack",
+      "body": "HTML5, Modern CSS (Grid, View Transitions, Custom Properties), Vanilla JavaScript / TypeScript, Cloudflare Workers, Node.js, Design Systems, and Product Strategy."
+    },
+    {
+      "id": "interests",
+      "title": "Interests",
+      "body": "Typography, native macOS/iOS craft, street photography, specialty coffee, and long walks with good playlists."
+    }
+  ]
+}
