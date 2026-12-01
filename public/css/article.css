@@ -100,6 +100,23 @@
   color: var(--text);
 }
 
+.art-copy-btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--tile);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.art-copy-btn:hover {
+  border-color: var(--outline);
+  background: var(--card);
+}
+
 .art-prose {
   font-size: 17px;
   line-height: 1.75;

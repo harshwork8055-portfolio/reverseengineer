@@ -148,7 +148,7 @@ export async function initArticle() {
            </div>`
         : ''
     }
-    <button class="ff-btn" data-copy-art style="padding:10px 14px;text-align:center">Copy article link</button>
+    <button class="art-copy-btn" data-copy-art>Copy article link</button>
   `;
   asideEl.querySelector('[data-copy-art]')?.addEventListener('click', async (e) => {
     await navigator.clipboard?.writeText(window.location.href);
