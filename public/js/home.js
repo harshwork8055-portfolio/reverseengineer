@@ -1,5 +1,6 @@
 import { loadConfig, escapeHtml, readStorage, writeStorage } from './utils.js';
 import { playChime } from './audio.js';
+import { ICONS, AVATAR_PIXEL_SVG, AVATAR_MEMOJI_SVG, getPhotoScene } from './icons.js';
 
 function getNextWeekdays(count = 3) {
   const days = [];
@@ -40,8 +41,7 @@ export async function initHome() {
   if (introEl) {
     introEl.innerHTML = `
       <div>
-        <span class="label">${escapeHtml(person.role)} · ${escapeHtml(person.location)}</span>
-        <h1 class="intro-title" style="margin-top:10px">${escapeHtml(person.headline)}</h1>
+        <h1 class="intro-title">${escapeHtml(person.headline)}</h1>
       </div>
       <div class="intro-copy">
         ${person.bioParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
@@ -56,16 +56,7 @@ export async function initHome() {
     const renderAvatar = () => {
       const art = avatarTile.querySelector('.avatar-art');
       if (!art) return;
-      art.innerHTML = isMemoji
-        ? `<div style="font-size:108px;line-height:1;filter:drop-shadow(0 12px 24px rgba(0,0,0,0.4))">🧑‍💻</div>`
-        : `<svg viewBox="0 0 160 160" width="160" height="160" style="image-rendering:pixelated">
-             <rect x="44" y="28" width="72" height="24" fill="#2fd08a"/>
-             <rect x="44" y="52" width="72" height="56" fill="#ffd2a8"/>
-             <rect x="60" y="68" width="10" height="10" fill="#111116"/>
-             <rect x="90" y="68" width="10" height="10" fill="#111116"/>
-             <rect x="68" y="88" width="24" height="6" fill="#d97b66"/>
-             <rect x="36" y="108" width="88" height="44" rx="12" fill="#007aff"/>
-           </svg>`;
+      art.innerHTML = isMemoji ? AVATAR_MEMOJI_SVG : AVATAR_PIXEL_SVG;
     };
     renderAvatar();
 
@@ -187,6 +178,19 @@ export async function initHome() {
     `;
   }
 
+  // 5b. Photo Booth Tile
+  const pbTile = document.querySelector('[data-tile="photobooth"]');
+  if (pbTile) {
+    pbTile.innerHTML = `
+      <div class="pb-header">${ICONS.photoboothMini}<span>Photo Booth</span></div>
+      <div class="pb-center">${ICONS.photobooth}</div>
+      <div class="pb-footer">
+        <span class="tile-circle-btn">${ICONS.arrowUpRight}</span>
+        <span class="pb-selfie-pill">📸 Go on, take a selfie</span>
+      </div>
+    `;
+  }
+
   // 6. Photos Tile + EXIF Drawer
   const photosEl = document.querySelector('[data-tile="photos"]');
   if (photosEl && cfg.photos?.length) {
@@ -195,28 +199,22 @@ export async function initHome() {
     const renderPhotos = () => {
       const p = cfg.photos[idx];
       photosEl.innerHTML = `
-        <div class="photos-canvas" style="background:${p.gradient}">
-          <div class="photos-bars">
-            ${cfg.photos.map((_, i) => `<span class="photos-bar ${i === idx ? 'active' : ''}"></span>`).join('')}
+        <div class="photos-canvas">
+          ${getPhotoScene(idx)}
+          <div class="photos-top">
+            <div class="photos-dots">
+              ${cfg.photos.map((_, i) => `<span class="photos-dot ${i === idx ? 'active' : ''}"></span>`).join('')}
+            </div>
+            <div class="photos-app-badge">${ICONS.photosFlower}</div>
           </div>
           <div class="photos-footer">
-            <div>
-              <div style="font-weight:600;font-size:15px">${escapeHtml(p.caption)}</div>
-              <div style="font-size:12px;opacity:.8">${escapeHtml(p.date)}</div>
-            </div>
             <button class="photos-info-btn" aria-label="Photo details">i</button>
           </div>
           <div class="photos-exif ${exifOpen ? 'open' : ''}">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="label" style="color:#fff">EXIF Details</span>
-              <button class="photos-info-btn" aria-label="Close">×</button>
-            </div>
-            <div style="font-size:13px;display:flex;flex-direction:column;gap:6px">
-              <div><strong>Camera:</strong> ${escapeHtml(p.camera)}</div>
-              <div><strong>Lens:</strong> ${escapeHtml(p.lens)}</div>
-              <div><strong>Resolution:</strong> ${escapeHtml(p.mp)}</div>
-              <div><strong>Captured:</strong> ${escapeHtml(p.date)}</div>
-            </div>
+            <div class="photos-exif-row" style="font-weight:600">${escapeHtml(p.date)}</div>
+            <div class="photos-exif-row"><strong>${escapeHtml(p.camera)}</strong></div>
+            <div class="photos-exif-row" style="opacity:.75">${escapeHtml(p.lens)}</div>
+            <div class="photos-exif-row" style="opacity:.75">${escapeHtml(p.mp)} · ${escapeHtml(p.caption)}</div>
           </div>
         </div>
       `;
@@ -226,6 +224,8 @@ export async function initHome() {
           exifOpen = !exifOpen;
         } else if (!exifOpen) {
           idx = (idx + 1) % cfg.photos.length;
+        } else {
+          exifOpen = false;
         }
         renderPhotos();
       });
@@ -248,17 +248,24 @@ export async function initHome() {
 
     const renderSpotify = () => {
       const pl = cfg.playlists[activeIdx];
+      spotifyEl.style.background = `linear-gradient(180deg, ${pl.glow}2e 0%, var(--tile) 58%)`;
       spotifyEl.innerHTML = `
-        <div class="spotify-hero" style="background:${pl.coverBg}">
-          <div style="display:flex;align-items:center;gap:14px">
-            <div class="spotify-cover" style="background:rgba(0,0,0,0.28)">🎵</div>
-            <div>
-              <div class="label" style="color:rgba(255,255,255,0.8)">Playlist</div>
-              <div style="font-size:20px;font-weight:700">${escapeHtml(pl.title)}</div>
-              <div style="font-size:12px;opacity:.85">${pl.tracks} tracks</div>
-            </div>
+        <div>
+          <div class="spotify-top">
+            <span style="display:inline-flex;align-items:center;gap:8px">${ICONS.spotify}<span>Personal playlists</span></span>
+            <a href="${escapeHtml(pl.url)}" target="_blank" rel="noopener" style="color:var(--muted);font-size:12px">Open in Spotify ↗</a>
           </div>
-          <a href="${escapeHtml(pl.url)}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,0.35)">Spotify ↗</a>
+          <div class="spotify-hero">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div class="spotify-cover" style="background:${pl.coverBg}">🎵</div>
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Playlist</div>
+                <div style="font-size:20px;font-weight:700;letter-spacing:-0.01em">${escapeHtml(pl.title)}</div>
+                <div style="font-size:12px;color:var(--muted)">${escapeHtml(person.firstName.toLowerCase())} · ${pl.tracks} songs</div>
+              </div>
+            </div>
+            <button class="spotify-play-circle" data-play aria-label="${playing ? 'Pause' : 'Play'}">${playing ? '⏸' : '▶'}</button>
+          </div>
         </div>
         <div class="spotify-list">
           ${cfg.playlists
@@ -274,7 +281,7 @@ export async function initHome() {
             .join('')}
         </div>
         <div class="spotify-mini">
-          <button class="ff-btn" data-play>${playing ? '⏸ Pause' : '▶ Preview'}</button>
+          <span class="label">${playing ? 'Playing preview' : 'Paused'}</span>
           <div class="spotify-progress"><div class="spotify-progress-fill" style="width:${progress}%"></div></div>
           <span class="label">3:42</span>
         </div>
@@ -348,10 +355,10 @@ export async function initHome() {
       <div>
         <button class="ff-btn" data-copy-email style="width:100%;margin-bottom:10px;padding:9px 12px">${escapeHtml(person.email)} · Copy</button>
         <div class="contact-actions">
-          <a class="contact-btn" href="mailto:${escapeHtml(person.email)}"><span>✉️</span><span>Mail</span></a>
-          <a class="contact-btn" href="${escapeHtml(person.socials.linkedin)}" target="_blank" rel="noopener"><span>💼</span><span>LinkedIn</span></a>
-          <a class="contact-btn" href="${escapeHtml(person.socials.x)}" target="_blank" rel="noopener"><span>𝕏</span><span>X</span></a>
-          <a class="contact-btn" href="/assets/contact.vcf" download="contact.vcf"><span>🪪</span><span>Save</span></a>
+          <a class="contact-btn" href="mailto:${escapeHtml(person.email)}">${ICONS.mail}<span>Mail</span></a>
+          <a class="contact-btn" href="${escapeHtml(person.socials.linkedin)}" target="_blank" rel="noopener">${ICONS.linkedin}<span>LinkedIn</span></a>
+          <a class="contact-btn" href="${escapeHtml(person.socials.x)}" target="_blank" rel="noopener">${ICONS.x}<span>X</span></a>
+          <a class="contact-btn" href="/assets/contact.vcf" download="contact.vcf">${ICONS.download}<span>Save</span></a>
         </div>
       </div>
     `;

@@ -239,7 +239,9 @@ button {
 
   .nav {
     top: 16px;
-    max-width: calc(100vw - 20px);
+    max-width: calc(100vw - 16px);
+    gap: 2px;
+    padding: 4px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -249,17 +251,22 @@ button {
   }
 
   .nav a {
-    padding: 6px 10px;
-    font-size: 13px;
+    padding: 5px 8px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
-  .nav-search,
+  .nav-search {
+    display: inline-flex;
+    padding: 5px 7px;
+  }
+
   .nav-divider {
     display: inline-flex;
   }
 }
 
-@media (max-width: 374px) {
+@media (max-width: 400px) {
   .nav a[data-nav='home'] {
     display: none;
   }
