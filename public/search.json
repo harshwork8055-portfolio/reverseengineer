@@ -57,6 +57,14 @@
   },
   {
     "g": "Writing",
+    "t": "Product Management Is Not About Managing Features. It's About Making Better Decisions.",
+    "u": "/writing/#pm-making-better-decisions",
+    "s": "Product Management · Published · Why shipping every roadmap item doesn't guarantee product success—and the six interconnected decisions that separate feature factories from outcome-driven teams.",
+    "w": "Product Management Product Management Is Not About Managing Features. It's About Making Better Decisions.",
+    "i": "writing"
+  },
+  {
+    "g": "Writing",
     "t": "What makes an AI product worth building?",
     "u": "/writing/#worth-building-ai-product",
     "s": "AI Product Strategy · Proposed · Proposed editorial topic — not yet published.",
@@ -193,6 +201,14 @@
   },
   {
     "g": "Product Inbox",
+    "t": "Product Management Is Not About Managing Features. It's About Making Better Decisions.",
+    "u": "/newsletter/#pm-decisions",
+    "s": "Published · Published · 7 min read — The 6 decisions every PM must get right.",
+    "w": "inbox Product Management Is Not About Managing Features. It's About Making Better Decisions.",
+    "i": "mail"
+  },
+  {
+    "g": "Product Inbox",
     "t": "Building with AI: From idea to working product",
     "u": "/newsletter/#draft-1",
     "s": "Draft · Draft — editorial backlog",
@@ -213,14 +229,6 @@
     "u": "/newsletter/#draft-3",
     "s": "Draft · Draft — editorial backlog",
     "w": "inbox The difference between acquiring users and activating users",
-    "i": "mail"
-  },
-  {
-    "g": "Product Inbox",
-    "t": "Why product managers should understand distribution",
-    "u": "/newsletter/#draft-4",
-    "s": "Draft · Draft — editorial backlog",
-    "w": "inbox Why product managers should understand distribution",
     "i": "mail"
   },
   {

@@ -190,7 +190,7 @@ export async function initHome() {
         <div class="mail-list">
           ${cfg.newsletter.issues
             .map(
-              (issue) => `<a class="mail-row" href="/writing/">
+              (issue) => `<a class="mail-row" href="${escapeHtml(issue.url || '/writing/')}">
                 <span class="mail-dot ${issue.unread ? 'unread' : ''}"></span>
                 <div>
                   <div class="mail-row-title">${escapeHtml(issue.title)}</div>

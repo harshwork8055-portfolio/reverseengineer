@@ -186,6 +186,14 @@
     ],
     "issues": [
       {
+        "id": "pm-decisions",
+        "title": "Product Management Is Not About Managing Features. It's About Making Better Decisions.",
+        "preview": "Published · 7 min read — The 6 decisions every PM must get right.",
+        "status": "Published",
+        "url": "/writing/pm-making-better-decisions/",
+        "unread": true
+      },
+      {
         "id": "draft-1",
         "title": "Building with AI: From idea to working product",
         "preview": "Draft — editorial backlog",
@@ -197,18 +205,11 @@
         "title": "What I learned launching a financial product",
         "preview": "Draft — editorial backlog",
         "status": "Draft",
-        "unread": true
+        "unread": false
       },
       {
         "id": "draft-3",
         "title": "The difference between acquiring users and activating users",
-        "preview": "Draft — editorial backlog",
-        "status": "Draft",
-        "unread": false
-      },
-      {
-        "id": "draft-4",
-        "title": "Why product managers should understand distribution",
         "preview": "Draft — editorial backlog",
         "status": "Draft",
         "unread": false
@@ -409,6 +410,631 @@
     "Biographies & Entrepreneurship"
   ],
   "writing": [
+    {
+      "slug": "pm-making-better-decisions",
+      "title": "Product Management Is Not About Managing Features. It's About Making Better Decisions.",
+      "status": "Published",
+      "date": "2026-12-01",
+      "readTime": "7 min read",
+      "topic": "Product Management",
+      "coverImage": "/assets/writing/pm-decisions/hero-decisions.jpg",
+      "summary": "Why shipping every roadmap item doesn't guarantee product success—and the six interconnected decisions that separate feature factories from outcome-driven teams.",
+      "content": [
+        {
+          "type": "p",
+          "text": "Imagine a product team that delivers every feature committed to its quarterly roadmap."
+        },
+        {
+          "type": "p",
+          "text": "Every sprint is completed. Every deadline is met. Engineering delivers on time, stakeholders are satisfied, and new features are released consistently."
+        },
+        {
+          "type": "p",
+          "text": "But customer retention hasn't improved. Users are still struggling with the same problems. The product isn't becoming meaningfully more valuable, and the business outcomes haven't changed."
+        },
+        {
+          "type": "p",
+          "text": "Did the team execute successfully?"
+        },
+        {
+          "type": "p",
+          "text": "Technically, yes."
+        },
+        {
+          "type": "p",
+          "text": "Did the product team succeed?"
+        },
+        {
+          "type": "p",
+          "text": "Not necessarily."
+        },
+        {
+          "type": "p",
+          "text": "This is one of the biggest misunderstandings about product management: we often celebrate what teams ship without examining the decisions that led them there."
+        },
+        {
+          "type": "p",
+          "text": "We measure releases, completed stories, sprint velocity, and roadmap progress. But these metrics tell us how efficiently a team delivers work, not necessarily whether it is building the right things."
+        },
+        {
+          "type": "quote",
+          "text": "**Product management is not primarily about managing features. It's about making better decisions about what deserves to be built, why it matters, and whether it creates value.**"
+        },
+        {
+          "type": "h2",
+          "text": "The Feature Factory Problem"
+        },
+        {
+          "type": "p",
+          "text": "Over time, product management in many organizations can become a feature delivery function."
+        },
+        {
+          "type": "p",
+          "text": "A stakeholder requests a feature. The product manager adds it to the roadmap. The team discusses requirements, estimates development effort, agrees on a timeline, and moves it into a sprint."
+        },
+        {
+          "type": "p",
+          "text": "The feature gets delivered. Everyone moves to the next request."
+        },
+        {
+          "type": "p",
+          "text": "The process looks productive. But something important is missing: the decision about whether the feature should have been built in the first place."
+        },
+        {
+          "type": "p",
+          "text": "This is what is commonly described as a feature factory."
+        },
+        {
+          "type": "p",
+          "text": "A feature factory is an environment where teams are primarily measured by the output they deliver rather than the outcomes they create."
+        },
+        {
+          "type": "p",
+          "text": "There are several signs of this:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Roadmaps become lists of features instead of statements of intended outcomes.",
+            "Stakeholder requests become priorities without sufficient investigation.",
+            "Product discussions focus more on deadlines and scope than user problems.",
+            "Teams keep adding functionality while neglecting usability, reliability, and existing customer frustrations.",
+            "Success is celebrated at launch, even when the impact on users remains unclear."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The problem isn't that features are unimportant. Features are how products deliver functionality and value."
+        },
+        {
+          "type": "p",
+          "text": "The problem is treating feature delivery as the final measure of product success."
+        },
+        {
+          "type": "p",
+          "text": "A roadmap can be completed perfectly while the underlying product strategy is completely wrong."
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/pm-decisions/visibility-chart.jpg",
+          "alt": "Where Product Teams Have High Visibility — Airtable 2022 Product Insights Report",
+          "caption": "Teams often have higher visibility into delivery dates than roadmap prioritization decisions."
+        },
+        {
+          "type": "h2",
+          "text": "Every Feature Is a Decision About Where to Invest"
+        },
+        {
+          "type": "p",
+          "text": "One of the most important things to understand about product management is that resources are limited."
+        },
+        {
+          "type": "p",
+          "text": "Engineering capacity is limited. Time is limited. Budgets are limited. Even the attention of users and stakeholders is limited."
+        },
+        {
+          "type": "p",
+          "text": "When a product team decides to build something, it is also deciding what will receive less attention."
+        },
+        {
+          "type": "p",
+          "text": "Building a new dashboard might mean delaying improvements to onboarding. Developing another AI capability might mean postponing work on reliability. Prioritizing a stakeholder request might mean ignoring a problem affecting a much larger group of users."
+        },
+        {
+          "type": "p",
+          "text": "This is why prioritization is not simply about ranking a list of features."
+        },
+        {
+          "type": "p",
+          "text": "It is about deciding where limited resources can create the greatest value."
+        },
+        {
+          "type": "p",
+          "text": "A product manager should therefore be able to answer questions beyond:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What are we building?",
+            "When will it be delivered?",
+            "How much effort will it require?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "They should also be able to explain:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What problem are we solving?",
+            "Why is this problem important now?",
+            "What evidence supports this decision?",
+            "What alternatives did we consider?",
+            "What are we choosing not to build?",
+            "How will we measure whether the investment was worthwhile?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These questions shift product discussions from delivery management to product thinking."
+        },
+        {
+          "type": "h2",
+          "text": "Good Product Decisions Require More Than Customer Feedback"
+        },
+        {
+          "type": "p",
+          "text": "Understanding customers is essential, but making product decisions is more complicated than simply building what customers request."
+        },
+        {
+          "type": "p",
+          "text": "Ravi Mehta, in his article *The Three Pillars of Product Decision Making*, identifies three important inputs:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Customer feedback.",
+            "Analytics.",
+            "Intuition."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Each provides a different perspective."
+        },
+        {
+          "type": "p",
+          "text": "Customer feedback helps us understand what people say they need and where they experience frustration."
+        },
+        {
+          "type": "p",
+          "text": "Analytics help us understand what people actually do, how they interact with a product, and where behavior changes."
+        },
+        {
+          "type": "p",
+          "text": "Product intuition helps us interpret incomplete information, recognize opportunities, and form hypotheses about what might create value."
+        },
+        {
+          "type": "p",
+          "text": "The challenge is that these inputs do not always agree."
+        },
+        {
+          "type": "p",
+          "text": "Consider Facebook's early News Feed experience. Its introduction generated significant negative public reactions. However, the account discussed by Mehta describes internal engagement data showing that usage had increased."
+        },
+        {
+          "type": "p",
+          "text": "The lesson isn't that analytics should always override customer feedback. Nor is it that customer complaints should be ignored."
+        },
+        {
+          "type": "p",
+          "text": "The lesson is that individual signals rarely provide the complete picture."
+        },
+        {
+          "type": "p",
+          "text": "Similarly, Snapchat's 2017 redesign illustrates the risks of making major product decisions without responding appropriately to negative feedback and behavioral signals."
+        },
+        {
+          "type": "p",
+          "text": "A product manager's responsibility is to understand these signals, investigate contradictions, and make decisions based on the best available evidence."
+        },
+        {
+          "type": "quote",
+          "text": "**The objective isn't to make decisions that everyone agrees with. It's to make decisions that have a defensible reason behind them.**"
+        },
+        {
+          "type": "h2",
+          "text": "The Six Decisions Every Product Manager Must Get Right"
+        },
+        {
+          "type": "p",
+          "text": "If product management is fundamentally about decision-making, what does that actually mean in practice?"
+        },
+        {
+          "type": "p",
+          "text": "I think most product initiatives involve six interconnected decisions."
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/pm-decisions/six-decisions.jpg",
+          "alt": "The Six Product Decisions: Problem, Priority, Solution, Investment, Execution, Outcome",
+          "caption": "The six interconnected product decisions form a continuous learning loop."
+        },
+        {
+          "type": "h3",
+          "text": "1. The Problem Decision: Are We Solving the Right Problem?"
+        },
+        {
+          "type": "p",
+          "text": "Before discussing features, we need to understand the problem."
+        },
+        {
+          "type": "p",
+          "text": "Who is experiencing it? How frequently does it occur? What happens when it isn't solved? How are people dealing with it today?"
+        },
+        {
+          "type": "p",
+          "text": "A request for a new dashboard, for example, might actually indicate that users cannot understand their progress."
+        },
+        {
+          "type": "p",
+          "text": "The dashboard is a proposed solution. Lack of progress visibility is the underlying problem."
+        },
+        {
+          "type": "p",
+          "text": "These are not the same thing."
+        },
+        {
+          "type": "p",
+          "text": "A product manager should investigate the problem before accepting the proposed solution."
+        },
+        {
+          "type": "h3",
+          "text": "2. The Priority Decision: Is This the Most Important Problem to Solve?"
+        },
+        {
+          "type": "p",
+          "text": "Even when a problem is real, it may not be the most important problem to address."
+        },
+        {
+          "type": "p",
+          "text": "There could be other opportunities with greater customer impact, stronger strategic alignment, or a more immediate business need."
+        },
+        {
+          "type": "p",
+          "text": "Prioritization requires comparing opportunities rather than evaluating each request in isolation."
+        },
+        {
+          "type": "p",
+          "text": "It also requires being explicit about trade-offs."
+        },
+        {
+          "type": "p",
+          "text": "If we choose this initiative, what are we delaying? Which user problem will remain unresolved? Is this still the best use of our team's capacity?"
+        },
+        {
+          "type": "p",
+          "text": "Good prioritization is as much about what we choose not to pursue as what we choose to pursue."
+        },
+        {
+          "type": "h3",
+          "text": "3. The Solution Decision: Is This the Best Way to Solve the Problem?"
+        },
+        {
+          "type": "p",
+          "text": "Identifying the right problem does not automatically lead to the right solution."
+        },
+        {
+          "type": "p",
+          "text": "There may be several ways to address the same issue."
+        },
+        {
+          "type": "p",
+          "text": "Should we introduce a new feature? Improve an existing workflow? Remove unnecessary complexity? Change the onboarding experience? Provide better guidance?"
+        },
+        {
+          "type": "p",
+          "text": "The best solution isn't necessarily the most sophisticated one."
+        },
+        {
+          "type": "p",
+          "text": "It is the solution that addresses the problem effectively while considering usability, feasibility, cost, and long-term product direction."
+        },
+        {
+          "type": "p",
+          "text": "This is where product discovery, prototyping, experimentation, and collaboration with design and engineering become important."
+        },
+        {
+          "type": "h3",
+          "text": "4. The Investment Decision: Is the Expected Value Worth the Cost?"
+        },
+        {
+          "type": "p",
+          "text": "A promising solution can still be a poor investment."
+        },
+        {
+          "type": "p",
+          "text": "It may require substantial engineering effort, introduce technical complexity, create operational costs, or depend on assumptions that haven't been validated."
+        },
+        {
+          "type": "p",
+          "text": "Product managers need to consider expected value alongside implementation effort and risk."
+        },
+        {
+          "type": "p",
+          "text": "This doesn't mean every product decision needs a complicated financial model."
+        },
+        {
+          "type": "p",
+          "text": "It means the team should understand what it is investing, what it expects to gain, and what other opportunities it is sacrificing."
+        },
+        {
+          "type": "h3",
+          "text": "5. The Execution Decision: What Should We Actually Build?"
+        },
+        {
+          "type": "p",
+          "text": "Even after choosing the right problem and solution, there are important decisions to make during execution."
+        },
+        {
+          "type": "p",
+          "text": "What is the smallest meaningful scope? Which capabilities are essential? What can be postponed? What quality requirements cannot be compromised?"
+        },
+        {
+          "type": "p",
+          "text": "The goal is not to reduce scope indiscriminately."
+        },
+        {
+          "type": "p",
+          "text": "It is to deliver enough value to solve the intended problem without introducing unnecessary complexity."
+        },
+        {
+          "type": "p",
+          "text": "A successful product manager works closely with engineering and design to make these trade-offs while preserving the original product intent."
+        },
+        {
+          "type": "h3",
+          "text": "6. The Outcome Decision: Did Our Decision Actually Work?"
+        },
+        {
+          "type": "p",
+          "text": "A feature launch is not proof of success."
+        },
+        {
+          "type": "p",
+          "text": "Once something is released, the team needs to evaluate whether it changed the behavior or outcome it was intended to improve."
+        },
+        {
+          "type": "p",
+          "text": "Did users complete their tasks more effectively? Did adoption improve? Did the feature reduce friction? Did retention or revenue change? Did the original problem become less significant?"
+        },
+        {
+          "type": "p",
+          "text": "And if the expected improvement didn't happen, what did we learn?"
+        },
+        {
+          "type": "p",
+          "text": "This is what closes the product decision cycle."
+        },
+        {
+          "type": "p",
+          "text": "The team should not simply move to the next feature. It should use the evidence from the previous decision to make better subsequent decisions."
+        },
+        {
+          "type": "p",
+          "text": "These six decisions are connected. If we misunderstand the problem, prioritize the wrong opportunity, or select an ineffective solution, excellent execution cannot fully compensate for those mistakes."
+        },
+        {
+          "type": "h2",
+          "text": "What This Looks Like When Building a Real Product"
+        },
+        {
+          "type": "p",
+          "text": "Consider an example from building Projectset."
+        },
+        {
+          "type": "p",
+          "text": "Projectset is designed around project-based learning. Students work on real-world projects and encounter concepts they need to understand along the way."
+        },
+        {
+          "type": "p",
+          "text": "One challenge is that students may struggle to understand unfamiliar terminology, technical concepts, or instructions while working through a project."
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/pm-decisions/projectset-concepts.jpg",
+          "alt": "Student clicking on unfamiliar Key Concepts like Bottleneck in Projectset",
+          "caption": "Starting with the learner's moment of confusion rather than jumping straight to a generic chatbot."
+        },
+        {
+          "type": "p",
+          "text": "A feature-first approach might lead to a straightforward suggestion:"
+        },
+        {
+          "type": "p",
+          "text": "\"Let's add an AI chatbot so students can ask questions.\""
+        },
+        {
+          "type": "p",
+          "text": "But is a generic chatbot really the best solution?"
+        },
+        {
+          "type": "p",
+          "text": "Looking at the underlying problem leads to different questions:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Do students need a general-purpose chatbot, or do they need help understanding the specific concept they are currently working on?",
+            "Should the AI understand the project context?",
+            "Should students be able to select unfamiliar text and request an explanation?",
+            "Should the assistant guide students toward understanding rather than simply complete their work?",
+            "How do we ensure that the assistant provides relevant information without exposing confidential project data?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These questions change the product decision."
+        },
+        {
+          "type": "p",
+          "text": "Instead of simply adding a chatbot, the direction becomes a contextual AI Mentor that understands what the student is working on and provides relevant explanations."
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/pm-decisions/projectset-mentor.jpg",
+          "alt": "Projectset contextual AI Mentor interface",
+          "caption": "Contextual AI Mentor designed around active project details and guided understanding."
+        },
+        {
+          "type": "p",
+          "text": "That leads to further decisions around contextual selection, visual explanations, follow-up questions, learning support, and appropriate security controls."
+        },
+        {
+          "type": "p",
+          "text": "Each decision introduces trade-offs involving user experience, technical complexity, educational effectiveness, and reliability."
+        },
+        {
+          "type": "p",
+          "text": "The important point is that the product direction emerged from understanding the learning problem, not from starting with a feature request."
+        },
+        {
+          "type": "p",
+          "text": "The success of this approach should ultimately be evaluated through evidence such as explanation usefulness, student comprehension, task progress, and learning outcomes—not simply the number of questions answered."
+        },
+        {
+          "type": "p",
+          "text": "This is the difference between building an AI feature and making a product decision that is grounded in a user problem."
+        },
+        {
+          "type": "h2",
+          "text": "Product Managers Cannot Make Every Decision Alone"
+        },
+        {
+          "type": "p",
+          "text": "There is another important distinction worth making."
+        },
+        {
+          "type": "p",
+          "text": "Saying that product management is about making decisions does not mean that the product manager should personally make every decision."
+        },
+        {
+          "type": "p",
+          "text": "In fact, that would be a poor way to build a product."
+        },
+        {
+          "type": "p",
+          "text": "Good product decisions require collaboration."
+        },
+        {
+          "type": "p",
+          "text": "Leadership provides strategic direction and business context. Product managers help connect that direction to customer problems and product opportunities. Designers contribute to understanding user behavior and shaping experiences. Engineers evaluate feasibility, architecture, and technical trade-offs."
+        },
+        {
+          "type": "p",
+          "text": "The best decisions emerge when these perspectives come together."
+        },
+        {
+          "type": "p",
+          "text": "This is also why empowered product teams matter. Teams should have enough context and autonomy to investigate problems, challenge assumptions, and contribute to solution decisions."
+        },
+        {
+          "type": "p",
+          "text": "A product manager's value is not determined by how many decisions they personally approve."
+        },
+        {
+          "type": "p",
+          "text": "It is determined by how effectively they help the organization make decisions with greater clarity, stronger evidence, and a better understanding of the consequences."
+        },
+        {
+          "type": "p",
+          "text": "Of course, this also depends on organizational conditions. A product manager cannot independently create a meaningful product strategy when leadership has not established clear business priorities or when teams have no authority to challenge requirements."
+        },
+        {
+          "type": "p",
+          "text": "Product management is both an individual craft and an organizational capability."
+        },
+        {
+          "type": "h2",
+          "text": "The Real Measure of a Product Manager"
+        },
+        {
+          "type": "p",
+          "text": "I think we need to reconsider how we evaluate product managers."
+        },
+        {
+          "type": "p",
+          "text": "How many features did they deliver? How many releases did they manage? Did they complete the roadmap?"
+        },
+        {
+          "type": "p",
+          "text": "These questions tell us something about execution, but they don't tell us enough about product judgment."
+        },
+        {
+          "type": "p",
+          "text": "A better evaluation should consider:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Did they identify meaningful customer problems?",
+            "Did they prioritize opportunities based on evidence and strategic relevance?",
+            "Did they challenge assumptions and consider alternative solutions?",
+            "Did they make sensible trade-offs with limited resources?",
+            "Did they enable the team to execute effectively?",
+            "Did they measure outcomes and change direction when necessary?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This doesn't mean delivery should become unimportant. Products need to be built, shipped, maintained, and improved."
+        },
+        {
+          "type": "p",
+          "text": "But delivery should be the consequence of good product decisions, not the only definition of product success."
+        },
+        {
+          "type": "p",
+          "text": "A product team can deliver fewer features and create substantially more value if it consistently chooses the right problems to solve."
+        },
+        {
+          "type": "h2",
+          "text": "Final Thought"
+        },
+        {
+          "type": "p",
+          "text": "The more I think about product management, the more I believe that its real complexity lies in the decisions made before, during, and after development."
+        },
+        {
+          "type": "p",
+          "text": "Deciding what to build is only one part of the job."
+        },
+        {
+          "type": "p",
+          "text": "Understanding what not to build, why an opportunity matters, which assumptions need testing, what trade-offs are acceptable, and how success should be measured are equally important."
+        },
+        {
+          "type": "p",
+          "text": "Features are what users eventually see."
+        },
+        {
+          "type": "quote",
+          "text": "**Decisions are what determine whether those features deserve to exist.**"
+        },
+        {
+          "type": "p",
+          "text": "And perhaps that is the distinction between managing a product roadmap and actually managing a product."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "text": "*What do you think matters more when evaluating a product manager: the features they successfully deliver or the quality of the decisions that led to those features?*"
+        }
+      ]
+    },
     {
       "slug": "worth-building-ai-product",
       "title": "What makes an AI product worth building?",

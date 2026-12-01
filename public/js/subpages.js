@@ -157,19 +157,35 @@ export async function initArticle() {
   });
 
   let hIdx = 0;
+  const renderInline = (txt) =>
+    escapeHtml(txt)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+
   const proseEl = root.querySelector('.art-prose');
   proseEl.innerHTML = blocks
     .map((b) => {
-      if (b.type === 'h2') return `<h2 id="sec-${hIdx++}">${escapeHtml(b.text)}</h2>`;
-      if (b.type === 'ul') return `<ul>${(b.items || []).map((it) => `<li>${escapeHtml(it)}</li>`).join('')}</ul>`;
-      if (b.type === 'quote') return `<blockquote>${escapeHtml(b.text)}</blockquote>`;
+      if (b.type === 'h2') return `<h2 id="sec-${hIdx++}">${renderInline(b.text)}</h2>`;
+      if (b.type === 'h3') return `<h3>${renderInline(b.text)}</h3>`;
+      if (b.type === 'hr') return `<hr />`;
+      if (b.type === 'ul') return `<ul>${(b.items || []).map((it) => `<li>${renderInline(it)}</li>`).join('')}</ul>`;
+      if (b.type === 'ol') return `<ol>${(b.items || []).map((it) => `<li>${renderInline(it)}</li>`).join('')}</ol>`;
+      if (b.type === 'quote') return `<blockquote>${renderInline(b.text)}</blockquote>`;
+      if (b.type === 'image') {
+        return `<figure class="art-media-frame">
+          <div class="art-media-inner" style="padding:0;overflow:hidden">
+            <img src="${escapeHtml(b.src)}" alt="${escapeHtml(b.alt || '')}" loading="lazy" />
+          </div>
+          ${b.caption ? `<figcaption class="art-media-caption">${escapeHtml(b.caption)}</figcaption>` : ''}
+        </figure>`;
+      }
       if (b.type === 'callout') {
         return `<div class="art-media-frame"><div class="art-media-inner">
           <div class="label" style="margin-bottom:6px">${escapeHtml(b.label || 'Key Takeaway')}</div>
-          <div style="font-size:15px;color:var(--text)">${escapeHtml(b.text)}</div>
+          <div style="font-size:15px;color:var(--text)">${renderInline(b.text)}</div>
         </div></div>`;
       }
-      return `<p>${escapeHtml(b.text)}</p>`;
+      return `<p>${renderInline(b.text)}</p>`;
     })
     .join('');
 
