@@ -24,7 +24,7 @@ export async function initFreeform() {
       <div class="ff-shell">
         <div class="ff-toolbar">
           <div style="display:flex;align-items:center;gap:8px">
-            <strong style="font-size:14px">Career Freeform</strong>
+            <strong style="font-size:14px">The Journey So Far</strong>
           </div>
           <div class="ff-tools">
             <button class="ff-btn" data-add-sticky>+ Sticky</button>

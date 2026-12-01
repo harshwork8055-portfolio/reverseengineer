@@ -1,4 +1,4 @@
-import { loadConfig, escapeHtml, readJSON, writeJSON, readStorage, writeStorage } from './utils.js';
+import { loadConfig, escapeHtml } from './utils.js';
 import { playChime } from './audio.js';
 
 export async function initAbout() {
@@ -13,12 +13,37 @@ export async function initAbout() {
     .join('');
 
   body.innerHTML = cfg.about
-    .map(
-      (s) => `<section class="notes-section" id="${escapeHtml(s.id)}">
+    .map((s) => {
+      if (s.groups) {
+        return `<section class="notes-section" id="${escapeHtml(s.id)}">
+          <h2>${escapeHtml(s.title)}</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:12px">
+            ${s.groups
+              .map(
+                (g) => `<div style="padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)">
+                  <div class="label" style="margin-bottom:8px">${escapeHtml(g.name)}</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px">
+                    ${g.items.map((item) => `<span class="pb-selfie-pill" style="font-size:12px">${escapeHtml(item)}</span>`).join('')}
+                  </div>
+                </div>`
+              )
+              .join('')}
+          </div>
+        </section>`;
+      }
+      if (s.items) {
+        return `<section class="notes-section" id="${escapeHtml(s.id)}">
+          <h2>${escapeHtml(s.title)}</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+            ${s.items.map((item) => `<span class="pb-selfie-pill">${escapeHtml(item)}</span>`).join('')}
+          </div>
+        </section>`;
+      }
+      return `<section class="notes-section" id="${escapeHtml(s.id)}">
         <h2>${escapeHtml(s.title)}</h2>
         <p class="small" style="font-size:16px;line-height:1.65">${escapeHtml(s.body)}</p>
-      </section>`
-    )
+      </section>`;
+    })
     .join('');
 
   sidebar.querySelectorAll('.notes-tab').forEach((btn) => {
@@ -48,11 +73,11 @@ export async function initWriting() {
       .map(
         (w) => `<article class="archive-card" id="${escapeHtml(w.slug)}">
           <div>
-            <span class="label">${escapeHtml(w.topic)} · ${escapeHtml(w.readTime)}</span>
+            <span class="label">${escapeHtml(w.topic)} · ${escapeHtml(w.status || 'Draft')}</span>
             <h2 style="margin:8px 0 6px;font-size:20px">${escapeHtml(w.title)}</h2>
             <p class="small">${escapeHtml(w.summary)}</p>
           </div>
-          <div class="label">${escapeHtml(w.date)}</div>
+          <div class="label">Editorial backlog</div>
         </article>`
       )
       .join('');
@@ -84,13 +109,17 @@ export async function initProjects() {
       .map(
         (p) => `<article class="archive-card" id="${escapeHtml(p.slug)}">
           <div>
-            <span class="label">${escapeHtml(p.topic)} · ${escapeHtml(p.period)}</span>
-            <h2 style="margin:8px 0 6px;font-size:20px">${escapeHtml(p.title)}</h2>
+            <span class="label">${escapeHtml(p.company)} · ${escapeHtml(p.topic)}</span>
+            <h2 style="margin:8px 0 4px;font-size:21px">${escapeHtml(p.title)}</h2>
+            <div class="label" style="margin-bottom:10px">${escapeHtml(p.role)}</div>
             <p class="small">${escapeHtml(p.summary)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+              ${(p.outcomes || []).map((o) => `<span class="cal-pill">${escapeHtml(o)}</span>`).join('')}
+            </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="label">${escapeHtml(p.role)}</span>
-            <a class="ff-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">View ↗</a>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+            <div class="label" style="margin-bottom:6px">Case study outline</div>
+            <div class="small" style="font-size:12px">${escapeHtml((p.sections || []).join(' · '))}</div>
           </div>
         </article>`
       )
@@ -115,6 +144,10 @@ export async function initNewsletterPage() {
 
   for (const msg of cfg.newsletter.chatIntro) {
     feed.insertAdjacentHTML('beforeend', `<div class="bubble them">${escapeHtml(msg)}</div>`);
+  }
+
+  for (const issue of cfg.newsletter.issues) {
+    feed.insertAdjacentHTML('beforeend', `<div class="bubble them"><strong>${escapeHtml(issue.status)}:</strong> ${escapeHtml(issue.title)}</div>`);
   }
 
   quickEl.innerHTML = cfg.newsletter.quickReplies
@@ -147,7 +180,7 @@ export async function initNewsletterPage() {
         body: JSON.stringify({ email }),
       });
       const data = await res.json();
-      feed.insertAdjacentHTML('beforeend', `<div class="bubble them">${escapeHtml(data.message || data.error || 'Subscribed!')}</div>`);
+      feed.insertAdjacentHTML('beforeend', `<div class="bubble them">${escapeHtml(data.message || data.error || 'Saved!')}</div>`);
       playChime(659.25, 1046.5);
     } catch {
       feed.insertAdjacentHTML('beforeend', `<div class="bubble them">Could not connect right now.</div>`);
@@ -161,89 +194,64 @@ export async function initBooks() {
   const cfg = await loadConfig();
   const chipsEl = root.querySelector('.chip-row');
   const gridEl = root.querySelector('.archive-grid');
-  const topics = ['All', ...new Set(cfg.books.map((b) => b.topic))];
-  let active = 'All';
-  let ratings = {};
-  const mine = readJSON('bk-mine', {});
-  if (!readStorage('bk-voter') && crypto.randomUUID) {
-    writeStorage('bk-voter', crypto.randomUUID());
-  }
 
-  try {
-    const res = await (await fetch('/api/ratings')).json();
-    ratings = res.ratings || {};
-  } catch {
-    ratings = {};
-  }
+  chipsEl.innerHTML = cfg.bookCategories
+    .map((c) => `<span class="filter-chip" style="cursor:default">${escapeHtml(c)}</span>`)
+    .join('');
 
-  const render = () => {
-    chipsEl.innerHTML = topics
-      .map((t) => `<button class="filter-chip" aria-pressed="${t === active}">${escapeHtml(t)}</button>`)
-      .join('');
-    const items = active === 'All' ? cfg.books : cfg.books.filter((b) => b.topic === active);
-    gridEl.innerHTML = items
-      .map((b) => {
-        const r = ratings[b.slug] || { average: 0, count: 0 };
-        const myScore = mine[b.slug] || Math.round(r.average);
-        return `<article class="archive-card" id="${escapeHtml(b.slug)}">
-          <div>
-            <span class="label" style="color:${escapeHtml(b.color)}">${escapeHtml(b.topic)} · ${b.year}</span>
-            <h2 style="margin:8px 0 4px;font-size:20px">${escapeHtml(b.title)}</h2>
-            <div class="label" style="margin-bottom:10px">${escapeHtml(b.author)}</div>
-            <p class="small">${escapeHtml(b.summary)}</p>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <div class="star-row" data-slug="${escapeHtml(b.slug)}">
-              ${[1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= myScore ? 'lit' : ''}" data-star="${n}" aria-label="Rate ${n} stars">★</button>`).join('')}
-            </div>
-            <span class="label">${r.count ? `${r.average} (${r.count})` : 'Rate'}</span>
-          </div>
-        </article>`;
-      })
-      .join('');
-
-    chipsEl.querySelectorAll('.filter-chip').forEach((b) => {
-      b.addEventListener('click', () => {
-        active = b.textContent;
-        render();
-      });
-    });
-
-    gridEl.querySelectorAll('.star-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const slug = btn.closest('.star-row').dataset.slug;
-        const rating = Number(btn.dataset.star);
-        mine[slug] = rating;
-        writeJSON('bk-mine', mine);
-        try {
-          const res = await (
-            await fetch('/api/ratings', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({ slug, rating }),
-            })
-          ).json();
-          if (res.rating) ratings[slug] = res.rating;
-        } catch {
-          // Ignore
-        }
-        render();
-      });
-    });
-  };
-  render();
+  gridEl.innerHTML = `
+    <article class="archive-card" style="grid-column:1/-1">
+      <div>
+        <span class="label">Status · Pending</span>
+        <h2 style="margin:8px 0 6px;font-size:20px">Reading list awaiting confirmation</h2>
+        <p class="small">Personal book recommendations, takeaways, and reading status will appear here once confirmed—no fabricated titles.</p>
+      </div>
+    </article>
+  `;
 }
 
 function drawGlobe(canvas) {
   const ctx = canvas.getContext('2d');
   let angle = 0;
+  let tilt = 0.2;
+  let zoom = 1;
+  let dragging = false;
+  let lastX = 0;
+  let lastY = 0;
+
+  canvas.style.cursor = 'grab';
+  canvas.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.style.cursor = 'grabbing';
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    angle += (e.clientX - lastX) * 0.008;
+    tilt = Math.max(-0.8, Math.min(0.8, tilt + (e.clientY - lastY) * 0.006));
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+  window.addEventListener('pointerup', () => {
+    dragging = false;
+    canvas.style.cursor = 'grab';
+  });
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      zoom = Math.max(0.7, Math.min(1.6, zoom - e.deltaY * 0.001));
+    },
+    { passive: false }
+  );
+
   const dots = [];
   for (let lat = -75; lat <= 75; lat += 15) {
     const r = Math.cos((lat * Math.PI) / 180);
     const count = Math.max(6, Math.round(r * 24));
     for (let i = 0; i < count; i++) {
-      const lon = (i / count) * Math.PI * 2;
-      dots.push({ lat: (lat * Math.PI) / 180, lon });
+      dots.push({ lat: (lat * Math.PI) / 180, lon: (i / count) * Math.PI * 2 });
     }
   }
 
@@ -253,7 +261,7 @@ function drawGlobe(canvas) {
     ctx.clearRect(0, 0, w, h);
     const cx = w / 2;
     const cy = h / 2;
-    const R = Math.min(w, h) * 0.38;
+    const R = Math.min(w, h) * 0.38 * zoom;
 
     ctx.strokeStyle = 'rgba(127, 127, 140, 0.22)';
     ctx.lineWidth = 1.5 * devicePixelRatio;
@@ -264,8 +272,8 @@ function drawGlobe(canvas) {
     for (const d of dots) {
       const lon = d.lon + angle;
       const x3 = Math.cos(d.lat) * Math.sin(lon);
-      const y3 = Math.sin(d.lat);
-      const z3 = Math.cos(d.lat) * Math.cos(lon);
+      const y3 = Math.sin(d.lat) * Math.cos(tilt) - Math.cos(d.lat) * Math.cos(lon) * Math.sin(tilt);
+      const z3 = Math.sin(d.lat) * Math.sin(tilt) + Math.cos(d.lat) * Math.cos(lon) * Math.cos(tilt);
       if (z3 > -0.15) {
         const px = cx + x3 * R;
         const py = cy - y3 * R;
@@ -277,7 +285,7 @@ function drawGlobe(canvas) {
       }
     }
 
-    angle += 0.006;
+    if (!dragging) angle += 0.005;
     requestAnimationFrame(frame);
   };
   frame();
@@ -300,15 +308,14 @@ export async function initActivity() {
     root.querySelector('[data-act-week]').textContent = act.week.now;
     root.querySelector('[data-act-countries]').textContent = act.countries.now;
     root.querySelector('[data-act-colo]').textContent = coloMatch ? coloMatch[1] : 'EDGE';
-    root.querySelector('[data-act-lh]').textContent = `${act.lighthouse.performance} / ${act.lighthouse.accessibility} / ${act.lighthouse.bestPractices} / ${act.lighthouse.seo}`;
+    root.querySelector('[data-act-lh]').textContent = act.lighthouse ? `${act.lighthouse.performance} / ${act.lighthouse.accessibility} / ${act.lighthouse.bestPractices} / ${act.lighthouse.seo}` : 'Measured on deploy';
     root.querySelector('[data-act-build]').textContent = `${built.commits} commits · ${built.stack}`;
-    root.querySelector('[data-act-places]').innerHTML = (act.places || [])
-      .map((p) => `<div class="stat-row"><span>${escapeHtml(p.country)}</span><span class="stat-badge">${p.visits}</span></div>`)
-      .join('');
-    root.querySelector('[data-act-latest]').innerHTML = (act.latest || [])
-      .slice(0, 6)
-      .map((l) => `<div class="stat-row"><span>${escapeHtml(l.country)} → ${escapeHtml(l.section)}</span><span class="label">${escapeHtml(l.at.slice(11, 19))}Z</span></div>`)
-      .join('');
+    root.querySelector('[data-act-places]').innerHTML = (act.places || []).length
+      ? act.places.map((p) => `<div class="stat-row"><span>${escapeHtml(p.country)}</span><span class="stat-badge">${p.visits}</span></div>`).join('')
+      : '<div class="small">No aggregated country visits recorded yet.</div>';
+    root.querySelector('[data-act-latest]').innerHTML = (act.latest || []).length
+      ? act.latest.slice(0, 6).map((l) => `<div class="stat-row"><span>${escapeHtml(l.country)} → ${escapeHtml(l.section)}</span><span class="label">${escapeHtml(l.at.slice(11, 19))}Z</span></div>`).join('')
+      : '<div class="small">No recent requests recorded yet.</div>';
   } catch {
     // Ignore
   }

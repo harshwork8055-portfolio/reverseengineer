@@ -31,18 +31,28 @@ const searchEntries = [
     g: 'Writing',
     t: w.title,
     u: `/writing/#${w.slug}`,
-    s: `${w.topic} · ${w.readTime} · ${w.summary}`,
-    w: `${w.topic} ${w.year} ${w.title}`,
+    s: `${w.topic} · ${w.status || 'Draft'} · ${w.summary}`,
+    w: `${w.topic} ${w.title}`,
     i: 'writing',
   })),
   ...config.projects.map((p) => ({
     g: 'Projects',
     t: p.title,
     u: `/projects/#${p.slug}`,
-    s: `${p.role} (${p.period}) · ${p.summary}`,
-    w: `${p.topic} ${p.title} ${p.role}`,
+    s: `${p.role} (${p.company}) · ${p.summary}`,
+    w: `${p.topic} ${p.title} ${p.role} ${p.company}`,
     i: 'projects',
   })),
+  ...config.careerTimeline
+    .filter((c) => c.type === 'card')
+    .map((c) => ({
+      g: 'Career',
+      t: `${c.title} — ${c.org}`,
+      u: '/#freeform',
+      s: c.year,
+      w: `${c.title} ${c.org} ${c.year}`,
+      i: 'career',
+    })),
   ...config.books.map((b) => ({
     g: 'Books',
     t: b.title,
@@ -52,11 +62,11 @@ const searchEntries = [
     i: 'books',
   })),
   ...config.newsletter.issues.map((issue) => ({
-    g: 'Newsletter',
+    g: 'Product Inbox',
     t: issue.title,
     u: `/newsletter/#${issue.id}`,
-    s: `${issue.date} · ${issue.preview}`,
-    w: `newsletter ${issue.title}`,
+    s: `${issue.status || 'Draft'} · ${issue.preview}`,
+    w: `inbox ${issue.title}`,
     i: 'mail',
   })),
   ...config.switcherApps.flatMap((app) =>
@@ -76,19 +86,20 @@ writeJSON('search.json', searchEntries);
 const nameParts = config.person.name.split(' ');
 const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';
 const firstName = nameParts[0] || config.person.firstName;
-const vcard = [
+const vcardLines = [
   'BEGIN:VCARD',
   'VERSION:3.0',
   `N:${lastName};${firstName};;;`,
   `FN:${config.person.name}`,
   `TITLE:${config.person.role}`,
   `EMAIL;TYPE=INTERNET:${config.person.email}`,
-  `TEL;TYPE=CELL:${config.person.phone}`,
-  `URL:${config.person.website}`,
   `ADR;TYPE=HOME:;;${config.person.location};;;;`,
+  ...(config.person.phone ? [`TEL;TYPE=CELL:${config.person.phone}`] : []),
+  ...(config.person.website ? [`URL:${config.person.website}`] : []),
   'END:VCARD',
   '',
-].join('\r\n');
+];
+const vcard = vcardLines.join('\r\n');
 mkdirSync(resolve(pub, 'assets'), { recursive: true });
 writeFileSync(resolve(pub, 'assets/contact.vcf'), vcard, 'utf8');
 

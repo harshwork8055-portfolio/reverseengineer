@@ -8,9 +8,7 @@ function getNextWeekdays(count = 3) {
   while (days.length < count) {
     d.setDate(d.getDate() + 1);
     const day = d.getDay();
-    if (day !== 0 && day !== 6) {
-      days.push(new Date(d));
-    }
+    if (day !== 0 && day !== 6) days.push(new Date(d));
   }
   return days;
 }
@@ -36,33 +34,48 @@ export async function initHome() {
   const cfg = await loadConfig();
   const { person } = cfg;
 
-  // 1. Intro Tile
+  // 01. Intro Tile — 2x2
   const introEl = document.querySelector('[data-tile="intro"]');
   if (introEl) {
     introEl.innerHTML = `
       <div>
-        <h1 class="intro-title">${escapeHtml(person.headline)}</h1>
+        <span class="label">${escapeHtml(person.eyebrow)}</span>
+        <h1 class="intro-title" style="margin-top:10px">${escapeHtml(person.headline)}</h1>
       </div>
       <div class="intro-copy">
         ${person.bioParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        <div style="display:flex;flex-wrap:wrap;gap:14px;padding-top:4px;font-size:14px;font-weight:600">
+          <a href="/projects/">Explore my projects →</a>
+          <a href="/writing/">Read my thinking →</a>
+          <a href="mailto:${escapeHtml(person.email)}?subject=${encodeURIComponent('Product Conversation')}">Get in touch →</a>
+        </div>
       </div>
     `;
   }
 
-  // 2. Avatar / Siri Memoji Tile
+  // 02. Avatar / Siri Memoji — 1x1 (Click reveals About Me popover)
   const avatarTile = document.querySelector('[data-tile="avatar"]');
   if (avatarTile) {
     let isMemoji = readStorage('sam-look') === 'memoji';
+    let popoverOpen = false;
     const renderAvatar = () => {
       const art = avatarTile.querySelector('.avatar-art');
-      if (!art) return;
-      art.innerHTML = isMemoji ? AVATAR_MEMOJI_SVG : AVATAR_PIXEL_SVG;
+      if (art) art.innerHTML = isMemoji ? AVATAR_MEMOJI_SVG : AVATAR_PIXEL_SVG;
+      const pop = avatarTile.querySelector('.avatar-popover');
+      if (pop) pop.classList.toggle('open', popoverOpen);
     };
     renderAvatar();
 
+    avatarTile.querySelector('.avatar-stage')?.addEventListener('click', (e) => {
+      if (e.target.closest('.siri-pill')) return;
+      popoverOpen = !popoverOpen;
+      renderAvatar();
+    });
+
     const siriBtn = avatarTile.querySelector('.siri-pill');
     const promptBar = avatarTile.querySelector('.siri-prompt-bar');
-    siriBtn?.addEventListener('click', () => {
+    siriBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
       avatarTile.classList.add('siri-active');
       playChime(523.25, 987.77);
       if (promptBar) {
@@ -79,27 +92,31 @@ export async function initHome() {
     });
   }
 
-  // 3. Office Hours / Calendar Tile
+  // 03. Office Hours — 1x1
   const officeEl = document.querySelector('[data-tile="office"]');
   if (officeEl) {
     const now = new Date();
     const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
     const dayNum = now.getDate();
     const slots = getNextWeekdays(3);
+    const mailHref = `mailto:${encodeURIComponent(person.email)}?subject=${encodeURIComponent('Product Conversation')}`;
     officeEl.innerHTML = `
-      <div class="cal-head">
-        <div>
-          <div class="cal-day">${escapeHtml(dayName)}</div>
-          <div class="cal-date">${dayNum}</div>
+      <div>
+        <div class="cal-head">
+          <div>
+            <div class="cal-day">${escapeHtml(dayName)}</div>
+            <div class="cal-date">${dayNum}</div>
+          </div>
+          <a href="${mailHref}" class="cal-pill" style="text-decoration:none">${escapeHtml(person.officeHours.helpedCount)}</a>
         </div>
-        <span class="cal-helped">${escapeHtml(person.officeHours.helpedCount)}</span>
+        <div class="small" style="font-size:12px;margin-top:6px">${escapeHtml(person.officeHours.subtitle)}</div>
       </div>
       <div class="cal-slots">
         ${slots
           .map((d) => {
             const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-            const mailto = `mailto:${encodeURIComponent(person.email)}?subject=${encodeURIComponent('Office hours: ' + label)}`;
-            return `<a class="cal-slot" href="${mailto}">
+            const slotMail = `mailto:${encodeURIComponent(person.email)}?subject=${encodeURIComponent('Product Conversation — ' + label)}`;
+            return `<a class="cal-slot" href="${slotMail}">
               <span class="cal-slot-left"><span class="cal-bar"></span><span>${escapeHtml(label)}</span></span>
               <span class="cal-pill">${escapeHtml(person.officeHours.duration)}</span>
             </a>`;
@@ -109,7 +126,7 @@ export async function initHome() {
     `;
   }
 
-  // 4. App Switcher Tile
+  // 04. Where to Find Me / App Switcher — 2x1
   const switcherEl = document.querySelector('[data-tile="switcher"]');
   if (switcherEl) {
     let activeId = cfg.switcherApps[0]?.id;
@@ -117,16 +134,24 @@ export async function initHome() {
       const activeApp = cfg.switcherApps.find((a) => a.id === activeId) || cfg.switcherApps[0];
       switcherEl.innerHTML = `
         <div class="switcher-head">
-          <h2 class="tile-heading">Where to find me</h2>
+          <div>
+            <h2 class="tile-heading">Where to find me</h2>
+            <div class="small" style="font-size:12px">A few places where I work, learn and share.</div>
+          </div>
           <span class="label">${escapeHtml(activeApp.name)}</span>
         </div>
-        <div class="switcher-links">
+        <div class="switcher-links" style="grid-template-columns:repeat(4,minmax(0,1fr))">
           ${activeApp.links
-            .map(
-              (l) => `<a class="switcher-link" href="${escapeHtml(l.url)}">
-                <span class="switcher-link-title">${escapeHtml(l.title)}</span>
-                <span class="switcher-link-meta">${escapeHtml(l.meta)} ↗</span>
-              </a>`
+            .map((l) =>
+              l.url
+                ? `<a class="switcher-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
+                    <span class="switcher-link-title">${escapeHtml(l.title)}</span>
+                    <span class="switcher-link-meta">${escapeHtml(l.meta)} ↗</span>
+                  </a>`
+                : `<div class="switcher-link" style="opacity:.82;cursor:default">
+                    <span class="switcher-link-title">${escapeHtml(l.title)}</span>
+                    <span class="switcher-link-meta">${escapeHtml(l.meta)}</span>
+                  </div>`
             )
             .join('')}
         </div>
@@ -148,23 +173,24 @@ export async function initHome() {
     renderSwitcher();
   }
 
-  // 5. Newsletter / Mail Tile
+  // 05. The Product Inbox / Mail Tile — 2x1 (No artificial subscriber count)
   const mailEl = document.querySelector('[data-tile="newsletter"]');
   if (mailEl) {
     mailEl.innerHTML = `
       <div class="mail-shell">
         <div class="mail-sidebar">
           <div>
-            <div class="label" style="margin-bottom:8px">Favourites</div>
-            <div class="mail-nav-item active"><span>Inbox</span><span>${escapeHtml(cfg.newsletter.subscriberBadge)}</span></div>
-            <div class="mail-nav-item"><span>${escapeHtml(cfg.newsletter.name)}</span></div>
+            <div class="label" style="margin-bottom:8px">${escapeHtml(cfg.newsletter.name)}</div>
+            ${cfg.newsletter.categories
+              .map((cat, idx) => `<div class="mail-nav-item ${idx === 0 ? 'active' : ''}" style="font-size:12px"><span>${escapeHtml(cat)}</span></div>`)
+              .join('')}
           </div>
-          <a class="mail-sub-btn" href="/newsletter/">Subscribe</a>
+          <a class="mail-sub-btn" href="/newsletter/">Open Inbox</a>
         </div>
         <div class="mail-list">
           ${cfg.newsletter.issues
             .map(
-              (issue) => `<a class="mail-row" href="/newsletter/#${escapeHtml(issue.id)}">
+              (issue) => `<a class="mail-row" href="/writing/">
                 <span class="mail-dot ${issue.unread ? 'unread' : ''}"></span>
                 <div>
                   <div class="mail-row-title">${escapeHtml(issue.title)}</div>
@@ -178,7 +204,7 @@ export async function initHome() {
     `;
   }
 
-  // 5b. Photo Booth Tile
+  // 07. Photo Booth — 1x1
   const pbTile = document.querySelector('[data-tile="photobooth"]');
   if (pbTile) {
     pbTile.innerHTML = `
@@ -186,12 +212,12 @@ export async function initHome() {
       <div class="pb-center">${ICONS.photobooth}</div>
       <div class="pb-footer">
         <span class="tile-circle-btn">${ICONS.arrowUpRight}</span>
-        <span class="pb-selfie-pill">📸 Go on, take a selfie</span>
+        <span class="pb-selfie-pill">📸 A little break from strategy</span>
       </div>
     `;
   }
 
-  // 6. Photos Tile + EXIF Drawer
+  // 08. Photos / Life Outside the Roadmap — 1x1
   const photosEl = document.querySelector('[data-tile="photos"]');
   if (photosEl && cfg.photos?.length) {
     let idx = 0;
@@ -207,14 +233,18 @@ export async function initHome() {
             </div>
             <div class="photos-app-badge">${ICONS.photosFlower}</div>
           </div>
-          <div class="photos-footer">
+          <div class="photos-footer" style="justify-content:space-between;align-items:flex-end">
+            <div style="background:rgba(0,0,0,0.45);backdrop-filter:blur(8px);padding:6px 10px;border-radius:12px;font-size:12px">
+              <div style="font-weight:600">${escapeHtml(p.category)}</div>
+              <div style="font-size:11px;opacity:.85">Life Outside the Roadmap</div>
+            </div>
             <button class="photos-info-btn" aria-label="Photo details">i</button>
           </div>
           <div class="photos-exif ${exifOpen ? 'open' : ''}">
-            <div class="photos-exif-row" style="font-weight:600">${escapeHtml(p.date)}</div>
-            <div class="photos-exif-row"><strong>${escapeHtml(p.camera)}</strong></div>
-            <div class="photos-exif-row" style="opacity:.75">${escapeHtml(p.lens)}</div>
-            <div class="photos-exif-row" style="opacity:.75">${escapeHtml(p.mp)} · ${escapeHtml(p.caption)}</div>
+            <div class="photos-exif-row" style="font-weight:600">${escapeHtml(p.category)}</div>
+            <div class="photos-exif-row">${escapeHtml(p.caption)}</div>
+            <div class="photos-exif-row" style="opacity:.75">Date: ${escapeHtml(p.date)}</div>
+            <div class="photos-exif-row" style="opacity:.75">Camera: ${escapeHtml(p.camera)}</div>
           </div>
         </div>
       `;
@@ -233,38 +263,29 @@ export async function initHome() {
     renderPhotos();
   }
 
-  // 7. Spotify Tile
+  // 09. Personal Playlists / Spotify — 2x2
   const spotifyEl = document.querySelector('[data-tile="spotify"]');
   if (spotifyEl && cfg.playlists?.length) {
     let activeIdx = 0;
-    let playing = false;
-    let progress = 35;
-    setInterval(() => {
-      if (!playing) return;
-      progress = (progress + 2) % 100;
-      const fill = spotifyEl.querySelector('.spotify-progress-fill');
-      if (fill) fill.style.width = `${progress}%`;
-    }, 500);
-
     const renderSpotify = () => {
       const pl = cfg.playlists[activeIdx];
       spotifyEl.style.background = `linear-gradient(180deg, ${pl.glow}2e 0%, var(--tile) 58%)`;
       spotifyEl.innerHTML = `
         <div>
           <div class="spotify-top">
-            <span style="display:inline-flex;align-items:center;gap:8px">${ICONS.spotify}<span>Personal playlists</span></span>
-            <a href="${escapeHtml(pl.url)}" target="_blank" rel="noopener" style="color:var(--muted);font-size:12px">Open in Spotify ↗</a>
+            <span style="display:inline-flex;align-items:center;gap:8px">${ICONS.spotify}<span>Personal Playlists</span></span>
+            <span style="color:var(--muted);font-size:12px">${pl.url ? `<a href="${escapeHtml(pl.url)}" target="_blank" rel="noopener">Open in Spotify ↗</a>` : 'Spotify handle pending'}</span>
           </div>
           <div class="spotify-hero">
             <div style="display:flex;align-items:center;gap:14px">
               <div class="spotify-cover" style="background:${pl.coverBg}">🎵</div>
               <div>
-                <div style="font-size:12px;color:var(--muted)">Playlist</div>
+                <div style="font-size:12px;color:var(--muted)">The soundtrack to building things</div>
                 <div style="font-size:20px;font-weight:700;letter-spacing:-0.01em">${escapeHtml(pl.title)}</div>
-                <div style="font-size:12px;color:var(--muted)">${escapeHtml(person.firstName.toLowerCase())} · ${pl.tracks} songs</div>
+                <div style="font-size:12px;color:var(--muted)">${escapeHtml(pl.subtitle)} · ${pl.tracks ? `${pl.tracks} songs` : 'Song count pending'}</div>
               </div>
             </div>
-            <button class="spotify-play-circle" data-play aria-label="${playing ? 'Pause' : 'Play'}">${playing ? '⏸' : '▶'}</button>
+            <span class="spotify-play-circle" aria-hidden="true">▶</span>
           </div>
         </div>
         <div class="spotify-list">
@@ -274,16 +295,16 @@ export async function initHome() {
                 <span style="width:28px;height:28px;border-radius:8px;background:${item.coverBg};flex-shrink:0"></span>
                 <span style="overflow:hidden">
                   <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(item.title)}</div>
-                  <div style="font-size:11px;color:var(--muted)">${item.tracks} songs</div>
+                  <div style="font-size:11px;color:var(--muted)">${escapeHtml(item.subtitle)}</div>
                 </span>
               </button>`
             )
             .join('')}
         </div>
         <div class="spotify-mini">
-          <span class="label">${playing ? 'Playing preview' : 'Paused'}</span>
-          <div class="spotify-progress"><div class="spotify-progress-fill" style="width:${progress}%"></div></div>
-          <span class="label">3:42</span>
+          <span class="label">Spotify URL pending</span>
+          <div class="spotify-progress"><div class="spotify-progress-fill" style="width:0%"></div></div>
+          <span class="label">—</span>
         </div>
       `;
       spotifyEl.querySelectorAll('[data-pl]').forEach((b) => {
@@ -292,15 +313,11 @@ export async function initHome() {
           renderSpotify();
         });
       });
-      spotifyEl.querySelector('[data-play]')?.addEventListener('click', () => {
-        playing = !playing;
-        renderSpotify();
-      });
     };
     renderSpotify();
   }
 
-  // 8. Find My Animated Route Tile
+  // 10. Find My — 1x1 (City-level only: Gaya, Bihar, India)
   const findmyEl = document.querySelector('[data-tile="findmy"]');
   if (findmyEl) {
     findmyEl.innerHTML = `
@@ -317,7 +334,7 @@ export async function initHome() {
           </g>
           <path class="findmy-route-line" d="" fill="none" stroke="var(--sys-blue)" stroke-width="3" stroke-dasharray="5 5" opacity="0.55"/>
           <g class="findmy-avatar" transform="translate(160,160)">
-            <circle r="18" fill="rgba(0,122,255,0.22)"/>
+            <circle r="22" fill="rgba(0,122,255,0.22)"/>
             <circle r="10" fill="var(--sys-blue)" stroke="#fff" stroke-width="2.5"/>
           </g>
         </svg>
@@ -328,8 +345,7 @@ export async function initHome() {
       const route = await (await fetch('/assets/map/route.json')).json();
       const pts = route.points || [];
       if (pts.length) {
-        const line = findmyEl.querySelector('.findmy-route-line');
-        line?.setAttribute('d', 'M' + pts.map((p) => p.join(',')).join(' L') + ' Z');
+        findmyEl.querySelector('.findmy-route-line')?.setAttribute('d', 'M' + pts.map((p) => p.join(',')).join(' L') + ' Z');
         const avatar = findmyEl.querySelector('.findmy-avatar');
         let frame = 0;
         setInterval(() => {
@@ -339,26 +355,27 @@ export async function initHome() {
         }, 350);
       }
     } catch {
-      // Ignore route load error
+      // Ignore
     }
   }
 
-  // 9. Contact Card Tile
+  // 11. Contact Card — 1x1 (Let's Connect)
   const contactEl = document.querySelector('[data-tile="contact"]');
   if (contactEl) {
     contactEl.innerHTML = `
       <div>
-        <div class="label">Contact Card</div>
+        <div class="label">Let's Connect</div>
         <h2 class="tile-heading" style="margin-top:6px">${escapeHtml(person.name)}</h2>
-        <div class="small" style="margin-top:4px">${escapeHtml(person.role)}</div>
+        <div class="small" style="margin-top:4px;font-size:13px">${escapeHtml(person.role)}</div>
+        <div class="label" style="margin-top:6px">${escapeHtml(person.location)}</div>
       </div>
       <div>
         <button class="ff-btn" data-copy-email style="width:100%;margin-bottom:10px;padding:9px 12px">${escapeHtml(person.email)} · Copy</button>
         <div class="contact-actions">
           <a class="contact-btn" href="mailto:${escapeHtml(person.email)}">${ICONS.mail}<span>Mail</span></a>
-          <a class="contact-btn" href="${escapeHtml(person.socials.linkedin)}" target="_blank" rel="noopener">${ICONS.linkedin}<span>LinkedIn</span></a>
-          <a class="contact-btn" href="${escapeHtml(person.socials.x)}" target="_blank" rel="noopener">${ICONS.x}<span>X</span></a>
-          <a class="contact-btn" href="/assets/contact.vcf" download="contact.vcf">${ICONS.download}<span>Save</span></a>
+          <span class="contact-btn" style="opacity:.48;cursor:default" title="Profile URL pending">${ICONS.linkedin}<span>Pending</span></span>
+          <span class="contact-btn" style="opacity:.48;cursor:default" title="Profile URL pending">${ICONS.x}<span>Pending</span></span>
+          <a class="contact-btn" href="/assets/contact.vcf" download="harsh-raj.vcf">${ICONS.download}<span>vCard</span></a>
         </div>
       </div>
     `;
@@ -372,62 +389,61 @@ export async function initHome() {
     });
   }
 
-  // 10. Featured Project / App Store Tile
+  // 12. Featured Project / App Store — 2x2
   const featEl = document.querySelector('[data-tile="featured"]');
   if (featEl) {
     const fp = cfg.featuredProject;
     featEl.innerHTML = `
-      <div style="padding:28px">
-        <span class="label" style="color:rgba(255,255,255,0.75)">${escapeHtml(fp.badge)}</span>
-        <h2 style="margin:8px 0 0;font-size:32px;letter-spacing:-0.02em">${escapeHtml(fp.title)}</h2>
+      <div style="padding:28px;display:flex;flex-direction:column;gap:14px">
+        <span class="label" style="color:rgba(255,255,255,0.78)">${escapeHtml(fp.badge)}</span>
+        <h2 style="margin:0;font-size:30px;letter-spacing:-0.02em">${escapeHtml(fp.title)}</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${fp.metrics.map((m) => `<span style="padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.14);font-size:12px;font-weight:600">${escapeHtml(m)}</span>`).join('')}
+        </div>
       </div>
       <div class="featured-banner">
-        <div style="font-size:13px;color:rgba(255,255,255,0.85)">${escapeHtml(fp.subtitle)}</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.88)">${escapeHtml(fp.subtitle)}</div>
         <a class="featured-get" href="${escapeHtml(fp.url)}">${escapeHtml(fp.cta)}</a>
       </div>
     `;
   }
 
-  // 11. Books Tile
+  // 13. Bookshelf — 2x1 (Honest awaiting state — no invented books)
   const booksEl = document.querySelector('[data-tile="books"]');
   if (booksEl) {
     booksEl.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
           <span class="label">Bookshelf</span>
-          <h2 class="tile-heading" style="margin-top:4px">On my shelf</h2>
+          <h2 class="tile-heading" style="margin-top:4px">On My Bookshelf</h2>
         </div>
-        <a class="ff-btn" href="/books/">All ${cfg.books.length} →</a>
+        <a class="ff-btn" href="/books/">Open Shelf →</a>
       </div>
-      <div class="books-shelf">
-        ${cfg.books
-          .slice(0, 3)
-          .map(
-            (b) => `<a class="book-cover-mini" href="/books/#${escapeHtml(b.slug)}" style="background:${escapeHtml(b.color)}">
-              <span>${escapeHtml(b.title)}</span>
-              <span style="font-size:9px;opacity:.85">${escapeHtml(b.author)}</span>
-            </a>`
-          )
-          .join('')}
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+        <p class="small" style="margin:0">Personal reading list coming soon — awaiting confirmed picks.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${cfg.bookCategories.map((c) => `<span class="pb-selfie-pill" style="font-size:11px">${escapeHtml(c)}</span>`).join('')}
+        </div>
       </div>
     `;
   }
 
-  // 12. Stats / Stocks Tile (/api/stats)
+  // 15. Live Activity / Telemetry — 1x1
   const statsEl = document.querySelector('[data-tile="stats"]');
   if (statsEl) {
     const loadStats = async () => {
       try {
         const data = await (await fetch('/api/stats')).json();
         const rows = [
+          { label: 'Total Visitors', val: data.total?.now ?? data.week.now, series: data.week.series },
           { label: 'Visitors Today', val: data.today.now, series: data.today.series },
-          { label: 'Countries', val: data.countries.now, series: data.countries.series },
-          { label: 'Visitors Week', val: data.week.now, series: data.week.series },
+          { label: 'Countries Reached', val: data.countries.now, series: data.countries.series },
+          { label: 'Visits This Week', val: data.week.now, series: data.week.series },
         ];
         statsEl.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="label">Live Telemetry</span>
-            <a href="/activity/" style="font-size:12px;color:var(--sys-blue);font-weight:600">Activity ↗</a>
+            <span class="label">Live Activity</span>
+            <a href="/activity/" style="font-size:12px;color:var(--sys-blue);font-weight:600">Globe ↗</a>
           </div>
           <div>
             ${rows
@@ -447,25 +463,5 @@ export async function initHome() {
     };
     loadStats();
     setInterval(loadStats, 300000);
-  }
-
-  // 13. Session-Once iMessage Notification
-  if (!sessionStorage.getItem('imessage-seen')) {
-    const toast = document.querySelector('.imessage-toast');
-    if (toast) {
-      let triggered = false;
-      const onScroll = () => {
-        if (triggered) return;
-        triggered = true;
-        window.removeEventListener('scroll', onScroll);
-        setTimeout(() => {
-          sessionStorage.setItem('imessage-seen', '1');
-          toast.classList.add('open');
-          playChime(659.25, 987.77);
-        }, 4000);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      toast.querySelector('[data-close-toast]')?.addEventListener('click', () => toast.classList.remove('open'));
-    }
   }
 }

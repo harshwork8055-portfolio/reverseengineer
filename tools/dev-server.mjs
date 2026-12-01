@@ -25,18 +25,12 @@ const MIME = {
 function readStore() {
   if (!existsSync(storeFile)) {
     return {
-      visitsToday: 18,
-      visitsWeek: 342,
-      ratings: {
-        'the-design-of-everyday-things': { average: 4.9, count: 14 },
-        'working-in-public': { average: 4.7, count: 9 },
-        'the-creative-act': { average: 4.8, count: 11 },
-      },
+      visitsTotal: 0,
+      visitsToday: 0,
+      visitsWeek: 0,
+      ratings: {},
       subscribers: [],
-      latest: [
-        { at: new Date().toISOString(), country: 'US', section: '/' },
-        { at: new Date().toISOString(), country: 'GB', section: '/projects/' },
-      ],
+      latest: [],
     };
   }
   return JSON.parse(readFileSync(storeFile, 'utf8'));
@@ -70,9 +64,10 @@ const server = http.createServer(async (req, res) => {
     const db = readStore();
     return sendJSON(res, 200, {
       now: new Date().toISOString(),
-      today: { now: db.visitsToday, before: 12, series: [2, 5, 7, 11, 14, db.visitsToday] },
-      countries: { now: 24, before: 19, series: [14, 16, 18, 20, 22, 24] },
-      week: { now: db.visitsWeek, before: 289, series: [42, 88, 145, 201, 268, 310, db.visitsWeek] },
+      total: { now: db.visitsTotal ?? db.visitsWeek },
+      today: { now: db.visitsToday, before: 0, series: [0, db.visitsToday] },
+      countries: { now: db.visitsToday > 0 ? 1 : 0, before: 0, series: [0, db.visitsToday > 0 ? 1 : 0] },
+      week: { now: db.visitsWeek, before: 0, series: [0, db.visitsWeek] },
     });
   }
 
@@ -80,18 +75,13 @@ const server = http.createServer(async (req, res) => {
     const db = readStore();
     return sendJSON(res, 200, {
       now: new Date().toISOString(),
-      today: { now: db.visitsToday, before: 12, series: [2, 5, 7, 11, 14, db.visitsToday] },
-      countries: { now: 24, before: 19, series: [14, 16, 18, 20, 22, 24] },
-      week: { now: db.visitsWeek, before: 289, series: [42, 88, 145, 201, 268, 310, db.visitsWeek] },
+      total: { now: db.visitsTotal ?? db.visitsWeek },
+      today: { now: db.visitsToday, before: 0, series: [0, db.visitsToday] },
+      countries: { now: db.visitsToday > 0 ? 1 : 0, before: 0, series: [0, db.visitsToday > 0 ? 1 : 0] },
+      week: { now: db.visitsWeek, before: 0, series: [0, db.visitsWeek] },
       latest: db.latest,
-      places: [
-        { country: 'US', visits: 148 },
-        { country: 'GB', visits: 64 },
-        { country: 'DE', visits: 41 },
-        { country: 'JP', visits: 32 },
-        { country: 'CA', visits: 29 },
-      ],
-      lighthouse: { performance: 98, accessibility: 100, bestPractices: 100, seo: 100, device: 'mobile' },
+      places: db.visitsToday > 0 ? [{ country: 'LOCAL', visits: db.visitsToday }] : [],
+      lighthouse: null,
     });
   }
 

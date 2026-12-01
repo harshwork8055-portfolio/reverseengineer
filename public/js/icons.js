@@ -51,52 +51,70 @@ export const ICONS = {
 };
 
 export const AVATAR_PIXEL_SVG = `<svg viewBox="0 0 200 200" width="190" height="190" style="image-rendering:pixelated">
-  <rect width="200" height="200" fill="none"/>
-  <!-- Hair -->
-  <rect x="64" y="34" width="72" height="16" fill="#2c221e"/>
-  <rect x="56" y="46" width="88" height="20" fill="#2c221e"/>
-  <rect x="56" y="66" width="12" height="22" fill="#2c221e"/>
-  <rect x="132" y="66" width="12" height="22" fill="#2c221e"/>
-  <!-- Face -->
-  <rect x="68" y="62" width="64" height="58" fill="#f7c8a0"/>
-  <rect x="52" y="80" width="12" height="18" fill="#eab082"/>
-  <rect x="136" y="80" width="12" height="18" fill="#eab082"/>
-  <!-- Eyes & Glasses -->
-  <rect x="74" y="78" width="22" height="16" fill="none" stroke="#1d1d22" stroke-width="4"/>
-  <rect x="104" y="78" width="22" height="16" fill="none" stroke="#1d1d22" stroke-width="4"/>
-  <rect x="96" y="84" width="8" height="4" fill="#1d1d22"/>
-  <rect x="82" y="84" width="6" height="6" fill="#1d1d22"/>
-  <rect x="112" y="84" width="6" height="6" fill="#1d1d22"/>
-  <!-- Smile -->
-  <rect x="90" y="104" width="20" height="5" fill="#c96b59"/>
-  <!-- Neck & Hoodie -->
-  <rect x="86" y="120" width="28" height="14" fill="#eab082"/>
-  <rect x="44" y="134" width="112" height="56" rx="16" fill="#0a84ff"/>
-  <rect x="78" y="134" width="44" height="22" fill="#0066cc"/>
+  <!-- Short dark textured hair -->
+  <rect x="64" y="30" width="72" height="10" fill="#1b1614"/>
+  <rect x="58" y="38" width="84" height="14" fill="#231c19"/>
+  <rect x="66" y="34" width="12" height="6" fill="#2f2622"/>
+  <rect x="92" y="32" width="16" height="6" fill="#2f2622"/>
+  <rect x="116" y="36" width="12" height="6" fill="#2f2622"/>
+  <rect x="56" y="52" width="10" height="28" fill="#1b1614"/>
+  <rect x="134" y="52" width="10" height="28" fill="#1b1614"/>
+  <!-- Face (medium complexion) -->
+  <rect x="66" y="52" width="68" height="68" fill="#d69c74"/>
+  <rect x="52" y="76" width="12" height="20" fill="#c3875f"/>
+  <rect x="136" y="76" width="12" height="20" fill="#c3875f"/>
+  <!-- Thick eyebrows -->
+  <rect x="74" y="68" width="20" height="6" fill="#181311"/>
+  <rect x="106" y="68" width="20" height="6" fill="#181311"/>
+  <!-- Eyes -->
+  <rect x="80" y="80" width="8" height="8" fill="#161414"/>
+  <rect x="112" y="80" width="8" height="8" fill="#161414"/>
+  <rect x="82" y="81" width="3" height="3" fill="#fff" opacity="0.85"/>
+  <rect x="114" y="81" width="3" height="3" fill="#fff" opacity="0.85"/>
+  <!-- Neatly trimmed full beard & mustache -->
+  <rect x="66" y="96" width="68" height="24" fill="#211a17"/>
+  <rect x="70" y="114" width="60" height="10" fill="#1b1512"/>
+  <rect x="84" y="96" width="32" height="6" fill="#1b1512"/>
+  <!-- Composed friendly smile -->
+  <rect x="88" y="104" width="24" height="5" fill="#e6b092"/>
+  <!-- Neck & Dark Hoodie -->
+  <rect x="86" y="124" width="28" height="12" fill="#c3875f"/>
+  <rect x="40" y="136" width="120" height="58" rx="16" fill="#1f232b"/>
+  <rect x="74" y="136" width="52" height="24" fill="#161920"/>
+  <rect x="88" y="146" width="4" height="22" fill="#3b4252"/>
+  <rect x="108" y="146" width="4" height="22" fill="#3b4252"/>
 </svg>`;
 
 export const AVATAR_MEMOJI_SVG = `<svg viewBox="0 0 200 200" width="190" height="190">
   <defs>
     <radialGradient id="faceGrad" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#ffe0c2"/>
-      <stop offset="100%" stop-color="#f2b88a"/>
+      <stop offset="0%" stop-color="#dfa880"/>
+      <stop offset="100%" stop-color="#c3855c"/>
     </radialGradient>
     <linearGradient id="hoodieGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2fd08a"/>
-      <stop offset="100%" stop-color="#0b875b"/>
+      <stop offset="0%" stop-color="#2a2f3a"/>
+      <stop offset="100%" stop-color="#15181e"/>
     </linearGradient>
   </defs>
-  <path d="M38 188c4-36 28-54 62-54s58 18 62 54H38z" fill="url(#hoodieGrad)"/>
-  <rect x="84" y="114" width="32" height="26" rx="12" fill="#ebb082"/>
-  <circle cx="54" cy="92" r="10" fill="#ebb082"/>
-  <circle cx="146" cy="92" r="10" fill="#ebb082"/>
-  <rect x="58" y="42" width="84" height="86" rx="40" fill="url(#faceGrad)"/>
-  <path d="M54 74c0-26 20-44 46-44s46 18 46 44c-10-12-26-18-46-18s-36 6-46 18z" fill="#2c221e"/>
-  <circle cx="82" cy="88" r="5" fill="#1d1d22"/>
-  <circle cx="118" cy="88" r="5" fill="#1d1d22"/>
-  <circle cx="83.5" cy="86.5" r="1.6" fill="#fff"/>
-  <circle cx="119.5" cy="86.5" r="1.6" fill="#fff"/>
-  <path d="M88 106c6 6 18 6 24 0" stroke="#b5594a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M36 188c4-36 30-54 64-54s60 18 64 54H36z" fill="url(#hoodieGrad)"/>
+  <rect x="84" y="116" width="32" height="24" rx="12" fill="#c3855c"/>
+  <circle cx="54" cy="90" r="10" fill="#c3855c"/>
+  <circle cx="146" cy="90" r="10" fill="#c3855c"/>
+  <rect x="58" y="40" width="84" height="88" rx="40" fill="url(#faceGrad)"/>
+  <!-- Textured dark hair -->
+  <path d="M54 70c0-28 20-42 46-42s46 14 46 42c-10-12-26-16-46-16s-36 4-46 16z" fill="#1c1614"/>
+  <!-- Thick eyebrows -->
+  <path d="M72 72q10-4 20 0" stroke="#181311" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M108 72q10-4 20 0" stroke="#181311" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <!-- Eyes -->
+  <circle cx="82" cy="84" r="4.8" fill="#181414"/>
+  <circle cx="118" cy="84" r="4.8" fill="#181414"/>
+  <circle cx="83.5" cy="82.5" r="1.5" fill="#fff"/>
+  <circle cx="119.5" cy="82.5" r="1.5" fill="#fff"/>
+  <!-- Neatly trimmed full beard -->
+  <path d="M59 94c0 24 18 36 41 36s41-12 41-36c-5 8-14 13-25 13h-32c-11 0-20-5-25-13z" fill="#211a17"/>
+  <!-- Composed smile -->
+  <path d="M88 107c6 5 18 5 24 0" stroke="#e4ae8e" stroke-width="3.5" stroke-linecap="round" fill="none"/>
 </svg>`;
 
 export function getPhotoScene(index) {

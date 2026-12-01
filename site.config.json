@@ -1,170 +1,280 @@
 {
   "person": {
-    "name": "Alex Rivera",
-    "firstName": "Alex",
-    "role": "Product Builder & Engineer",
-    "location": "San Francisco, CA",
-    "cityLabel": "Mission District, SF",
-    "headline": "I build thoughtful products, tools, and interactive experiences.",
+    "name": "Harsh Raj",
+    "firstName": "Harsh",
+    "role": "AI Product Manager | Product Builder",
+    "headlineRole": "AI Product Manager | Product Builder | Growth Strategist",
+    "location": "Gaya, Bihar, India",
+    "cityLabel": "Gaya, Bihar, India",
+    "eyebrow": "PRODUCT MANAGEMENT · AI · GROWTH",
+    "headline": "I build products that turn complex problems into measurable business outcomes.",
     "bioParagraphs": [
-      "I'm a product-minded engineer & maker focused on crafting fast, tactile software. Currently exploring AI workflows, developer tools, and calm interfaces.",
-      "This site is a bento box of my favourite native apps, shrunk down into clickable widgets. Everything is interactive—try ⌘K, Edit layout, or the Siri sparkle.",
-      "I also share notes on product craft, engineering, and side projects in my newsletter and writing archive."
+      "I'm Harsh, an AI Product Manager and product builder interested in the intersection of technology, business and human behavior. I've worked across fintech, EdTech and AI-powered SaaS, taking products from early discovery to launch, adoption and growth.",
+      "My work spans product strategy, AI feature development, user acquisition, activation, retention and monetization. I've helped scale digital platforms, launch new financial products and build AI-powered experiences.",
+      "I enjoy working with founders and teams who are ambitious about solving real problems. I'm particularly interested in AI-native products, automation and new ways of building and delivering professional services."
     ],
-    "email": "hello@example.com",
-    "phone": "+1-555-0199",
-    "website": "https://example.com",
+    "email": "harsh.work.8055@gmail.com",
+    "phone": "",
+    "website": "",
     "socials": {
-      "linkedin": "https://linkedin.com",
-      "x": "https://x.com",
-      "github": "https://github.com",
-      "substack": "https://substack.com"
+      "linkedin": "",
+      "x": "",
+      "github": ""
     },
     "officeHours": {
       "title": "Office Hours",
       "duration": "30 min",
-      "helpedCount": "42 builders helped",
-      "subtitle": "Pick a weekday slot to chat about product, engineering, or side projects."
+      "helpedCount": "Book a conversation",
+      "subtitle": "Open to conversations about products, AI and startups."
     }
   },
   "switcherApps": [
     {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "color": "#0a66c2",
+      "glyph": "in",
+      "url": "",
+      "links": [
+        { "title": "Professional updates", "meta": "Profile URL pending", "url": "" },
+        { "title": "Product experience", "meta": "Profile URL pending", "url": "" },
+        { "title": "Career journey", "meta": "Profile URL pending", "url": "" },
+        { "title": "Product opinions", "meta": "Profile URL pending", "url": "" }
+      ]
+    },
+    {
+      "id": "x",
+      "name": "X / Twitter",
+      "color": "#111116",
+      "glyph": "𝕏",
+      "url": "",
+      "links": [
+        { "title": "AI observations", "meta": "Profile URL pending", "url": "" },
+        { "title": "Product thoughts", "meta": "Profile URL pending", "url": "" },
+        { "title": "Startup discussions", "meta": "Profile URL pending", "url": "" },
+        { "title": "Interesting ideas", "meta": "Profile URL pending", "url": "" }
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "color": "#24292f",
+      "glyph": "GH",
+      "url": "",
+      "links": [
+        { "title": "Experiments", "meta": "Profile URL pending", "url": "" },
+        { "title": "AI workflows", "meta": "Profile URL pending", "url": "" },
+        { "title": "Technical projects", "meta": "Profile URL pending", "url": "" },
+        { "title": "Open-source contributions", "meta": "Profile URL pending", "url": "" }
+      ]
+    },
+    {
       "id": "notion",
       "name": "Notion",
-      "color": "#111111",
+      "color": "#191919",
       "glyph": "N",
+      "url": "",
       "links": [
-        { "title": "Product Spec Template", "meta": "Workspace", "url": "/projects/" },
-        { "title": "2026 Reading & Learning OS", "meta": "Database", "url": "/books/" },
-        { "title": "Weekly Review Checklist", "meta": "Playbook", "url": "/writing/" },
-        { "title": "Design System Tokens", "meta": "Docs", "url": "/about/" },
-        { "title": "Side Project Tracker", "meta": "Board", "url": "/projects/" }
+        { "title": "Product frameworks", "meta": "Profile URL pending", "url": "" },
+        { "title": "Research notes", "meta": "Profile URL pending", "url": "" },
+        { "title": "Planning resources", "meta": "Profile URL pending", "url": "" },
+        { "title": "Knowledge library", "meta": "Profile URL pending", "url": "" }
       ]
     },
     {
-      "id": "arc",
-      "name": "Arc",
-      "color": "#5e5ce6",
-      "glyph": "A",
+      "id": "figma",
+      "name": "Figma",
+      "color": "#a259ff",
+      "glyph": "F",
+      "url": "",
       "links": [
-        { "title": "Live Site Telemetry", "meta": "Dashboard", "url": "/activity/" },
-        { "title": "Design Inspiration Vault", "meta": "Folder", "url": "/projects/" },
-        { "title": "AI Engineering Bookmarks", "meta": "Folder", "url": "/writing/" },
-        { "title": "Minimalist Web Directory", "meta": "Curated", "url": "/about/" },
-        { "title": "Performance Benchmarks", "meta": "Metrics", "url": "/activity/" }
-      ]
-    },
-    {
-      "id": "gumroad",
-      "name": "Gumroad",
-      "color": "#ff90e8",
-      "glyph": "G",
-      "links": [
-        { "title": "Bento Portfolio Kit", "meta": "Template", "url": "/projects/" },
-        { "title": "Micro-SaaS Launch Guide", "meta": "eBook", "url": "/writing/" },
-        { "title": "Figma Component Pack", "meta": "UI Kit", "url": "/projects/" },
-        { "title": "CLI Productivity Scripts", "meta": "Tools", "url": "/projects/" },
-        { "title": "Starter Worker Recipes", "meta": "Code", "url": "/projects/" }
-      ]
-    },
-    {
-      "id": "substack",
-      "name": "Substack",
-      "color": "#ff6719",
-      "glyph": "S",
-      "links": [
-        { "title": "Issue #12: Building Without Frameworks", "meta": "Newsletter", "url": "/newsletter/" },
-        { "title": "Issue #11: The Craft of Micro-Interactions", "meta": "Newsletter", "url": "/newsletter/" },
-        { "title": "Issue #10: Shipping in Public", "meta": "Newsletter", "url": "/newsletter/" },
-        { "title": "Issue #09: Edge-First Architecture", "meta": "Newsletter", "url": "/newsletter/" },
-        { "title": "Subscribe to Notes", "meta": "Archive", "url": "/newsletter/" }
-      ]
-    },
-    {
-      "id": "podcasts",
-      "name": "Podcasts",
-      "color": "#af52de",
-      "glyph": "P",
-      "links": [
-        { "title": "Ep. 14 — Designing Tactile Web Apps", "meta": "Guest", "url": "/about/" },
-        { "title": "Ep. 09 — Indie Hacking & Craft", "meta": "Interview", "url": "/writing/" },
-        { "title": "Ep. 05 — Why Vanilla JS Still Wins", "meta": "Panel", "url": "/writing/" },
-        { "title": "Ep. 03 — Zero-Dependency Tooling", "meta": "Talk", "url": "/projects/" },
-        { "title": "Ep. 01 — Getting Started as a Maker", "meta": "Podcast", "url": "/about/" }
+        { "title": "Product explorations", "meta": "Profile URL pending", "url": "" },
+        { "title": "Wireframes", "meta": "Profile URL pending", "url": "" },
+        { "title": "Product concepts", "meta": "Profile URL pending", "url": "" },
+        { "title": "Design experiments", "meta": "Profile URL pending", "url": "" }
       ]
     }
   ],
   "newsletter": {
-    "name": "Builder's Dispatch",
-    "subscriberBadge": "1,400+",
+    "name": "The Product Inbox",
+    "subtitle": "Notes from building products, working with AI and figuring out growth.",
+    "categories": [
+      "Product experiments",
+      "AI discoveries",
+      "Business observations",
+      "Things I'm learning"
+    ],
     "issues": [
-      { "id": "issue-12", "title": "Building Without Heavy Frameworks", "preview": "Why vanilla HTML, CSS, and ES modules still feel magical in 2026...", "date": "Nov 2026", "unread": true },
-      { "id": "issue-11", "title": "The Craft of Micro-Interactions", "preview": "Easing curves, Web Audio clicks, and tactile feedback...", "date": "Oct 2026", "unread": true },
-      { "id": "issue-10", "title": "Shipping Fast on the Edge", "preview": "Combining static assets with lightweight Cloudflare Workers...", "date": "Sep 2026", "unread": false },
-      { "id": "issue-09", "title": "Designing Calm Interfaces", "preview": "Removing clutter while keeping personality front and centre...", "date": "Aug 2026", "unread": false }
+      { "id": "draft-1", "title": "Building with AI: From idea to working product", "preview": "Draft — editorial backlog", "status": "Draft", "unread": true },
+      { "id": "draft-2", "title": "What I learned launching a financial product", "preview": "Draft — editorial backlog", "status": "Draft", "unread": true },
+      { "id": "draft-3", "title": "The difference between acquiring users and activating users", "preview": "Draft — editorial backlog", "status": "Draft", "unread": false },
+      { "id": "draft-4", "title": "Why product managers should understand distribution", "preview": "Draft — editorial backlog", "status": "Draft", "unread": false }
     ],
     "chatIntro": [
-      "Hey! Welcome to Builder's Dispatch.",
-      "Every other week I send one concise note on product craft, engineering, and indie projects.",
-      "Drop your email below to join, or tap a quick question."
+      "Hey, I'm Harsh. I spend a lot of time thinking about products, AI, startups and how businesses grow.",
+      "This is where I'll share interesting ideas, experiments, lessons and things I'm building.",
+      "Ask me something or explore the latest notes."
     ],
     "quickReplies": [
-      { "q": "What do you write about?", "a": "Mostly hands-on lessons from building software: UI craft, edge architecture, AI tooling, and shipping side projects." },
-      { "q": "How often do you send?", "a": "Twice a month—short, practical, and zero spam. You can unsubscribe in one click." },
-      { "q": "Can I read past issues?", "a": "Yes! All past issues are linked in the Writing and Newsletter archives." }
+      {
+        "q": "What do you work on?",
+        "a": "I work across product strategy, AI-powered products, product launches, growth and automation. I enjoy taking ideas from discovery to execution and measuring the outcomes."
+      },
+      {
+        "q": "Are you available to help early-stage startups?",
+        "a": "I'm interested in conversations with founders working on meaningful product problems, particularly around AI, product discovery, MVP development and growth."
+      },
+      {
+        "q": "What's the best way to reach you?",
+        "a": "Email me at harsh.work.8055@gmail.com with a short description of what you're building and what you need help with."
+      }
     ]
   },
   "careerTimeline": [
-    { "id": "c1", "type": "card", "x": 20, "y": 24, "year": "2024–Now", "title": "Staff Product Engineer", "org": "Acme Labs", "color": "blue" },
-    { "id": "c2", "type": "sticky", "x": 220, "y": 18, "text": "Shipped AI workflow engine to 50k+ users", "paper": "yellow" },
-    { "id": "c3", "type": "card", "x": 380, "y": 42, "year": "2021–2024", "title": "Senior Frontend Lead", "org": "Studio North", "color": "green" },
-    { "id": "c4", "type": "sticky", "x": 120, "y": 140, "text": "Open-sourced 4 developer tools", "paper": "pink" },
-    { "id": "c5", "type": "card", "x": 300, "y": 148, "year": "2018–2021", "title": "Product Designer & Dev", "org": "Indie Studio", "color": "purple" },
-    { "id": "c6", "type": "sticky", "x": 490, "y": 130, "text": "1st hackathon win!", "paper": "orange" }
+    { "id": "c1", "type": "card", "x": 16, "y": 20, "year": "Jun–Jul 2024", "title": "Product Management Intern", "org": "Spring Money" },
+    { "id": "c2", "type": "card", "x": 200, "y": 20, "year": "Jan–Jun 2025", "title": "Product Management Intern", "org": "GoSats" },
+    { "id": "c3", "type": "card", "x": 384, "y": 20, "year": "Jul–Sep 2025", "title": "Associate PM Trainee", "org": "HelioAI" },
+    { "id": "c4", "type": "card", "x": 568, "y": 20, "year": "Aug 2025–Present", "title": "Associate Product Manager", "org": "HCL GUVI" },
+    { "id": "s1", "type": "sticky", "x": 24, "y": 136, "text": "Scaled a hackathon platform from zero to 500K+ users.", "paper": "yellow" },
+    { "id": "s2", "type": "sticky", "x": 182, "y": 136, "text": "Supported 200+ hackathons and 200K+ participants.", "paper": "green" },
+    { "id": "s3", "type": "sticky", "x": 340, "y": 136, "text": "Launched Gold SIP, generating ₹50L+ in first-month investments.", "paper": "blue" },
+    { "id": "s4", "type": "sticky", "x": 498, "y": 136, "text": "Acquired 1,000+ users for AI Resume Builder in first 2 months.", "paper": "pink" },
+    { "id": "s5", "type": "sticky", "x": 656, "y": 136, "text": "Independent: Orderly (SaaS) & ProjectSet (AI automation)", "paper": "purple" }
   ],
   "photos": [
-    { "caption": "Golden Gate fog at dawn", "date": "Oct 14, 2026", "camera": "iPhone 17 Pro", "lens": "24mm f/1.78", "mp": "48 MP", "gradient": "linear-gradient(135deg, #1d3557, #457b9d, #e63946)" },
-    { "caption": "Late night desk setup", "date": "Sep 28, 2026", "camera": "Fujifilm X100VI", "lens": "23mm f/2", "mp": "40 MP", "gradient": "linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)" },
-    { "caption": "Pacific coast highway", "date": "Aug 19, 2026", "camera": "iPhone 17 Pro", "lens": "77mm f/2.8", "mp": "12 MP", "gradient": "linear-gradient(135deg, #2b5876, #4e4376, #ff9966)" },
-    { "caption": "Morning espresso ritual", "date": "Jul 04, 2026", "camera": "Leica Q3", "lens": "28mm f/1.7", "mp": "60 MP", "gradient": "linear-gradient(135deg, #3c2a21, #1a120b, #d5cea3)" }
+    { "category": "Work", "caption": "Building and brainstorming (photo pending)", "date": "Pending", "camera": "Real EXIF pending", "lens": "Pending" },
+    { "category": "Travel", "caption": "Places and experiences (photo pending)", "date": "Pending", "camera": "Real EXIF pending", "lens": "Pending" },
+    { "category": "People", "caption": "Friends and meaningful moments (photo pending)", "date": "Pending", "camera": "Real EXIF pending", "lens": "Pending" },
+    { "category": "Events", "caption": "Professional gatherings and meetups (photo pending)", "date": "Pending", "camera": "Real EXIF pending", "lens": "Pending" },
+    { "category": "Experiments", "caption": "Behind-the-scenes creative work (photo pending)", "date": "Pending", "camera": "Real EXIF pending", "lens": "Pending" }
   ],
   "playlists": [
-    { "id": "deep-focus", "title": "Deep Focus Code", "tracks": 42, "glow": "#2fd08a", "coverBg": "linear-gradient(135deg, #134e5e, #71b280)", "url": "https://open.spotify.com" },
-    { "id": "late-night", "title": "Late Night Synth", "tracks": 28, "glow": "#8d9fff", "coverBg": "linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b)", "url": "https://open.spotify.com" },
-    { "id": "weekend-walk", "title": "Sunday Morning Walk", "tracks": 35, "glow": "#ff9500", "coverBg": "linear-gradient(135deg, #f12711, #f5af19)", "url": "https://open.spotify.com" },
-    { "id": "acoustic", "title": "Acoustic Studio", "tracks": 19, "glow": "#30b0c7", "coverBg": "linear-gradient(135deg, #00b4db, #0083b0)", "url": "https://open.spotify.com" }
+    { "id": "deep-work", "title": "Deep Work", "subtitle": "Focus and concentration", "tracks": null, "glow": "#2fd08a", "coverBg": "linear-gradient(135deg, #134e5e, #71b280)", "url": "" },
+    { "id": "builders-playlist", "title": "The Builder's Playlist", "subtitle": "Energy for creating and shipping", "tracks": null, "glow": "#007aff", "coverBg": "linear-gradient(135deg, #1e3c72, #2a5298)", "url": "" },
+    { "id": "late-night", "title": "Late Night Thoughts", "subtitle": "Relaxed, reflective music", "tracks": null, "glow": "#af52de", "coverBg": "linear-gradient(135deg, #3a1c71, #d76d77)", "url": "" },
+    { "id": "weekend-mode", "title": "Weekend Mode", "subtitle": "Travel, friends and good times", "tracks": null, "glow": "#ff9500", "coverBg": "linear-gradient(135deg, #f12711, #f5af19)", "url": "" }
   ],
   "featuredProject": {
     "badge": "FEATURED PROJECT",
-    "title": "RetroGrid OS",
-    "subtitle": "Interactive desktop-in-the-browser experiment built with zero dependencies.",
-    "cta": "GET",
-    "url": "/projects/"
+    "title": "Hackathon Platform — HCL GUVI",
+    "subtitle": "Helped scale an institutional hackathon platform from zero to 500K+ users, supporting 200+ hackathons and 200K+ participants.",
+    "metrics": ["500K+ users", "200+ hackathons", "200K+ participants", "99.9% uptime"],
+    "cta": "EXPLORE PROJECT",
+    "url": "/projects/#hackathon-platform"
   },
-  "books": [
-    { "slug": "the-design-of-everyday-things", "title": "The Design of Everyday Things", "author": "Don Norman", "topic": "Design", "year": 2013, "color": "#2fd08a", "summary": "Foundational thinking on affordances, signifiers, and human-centered design." },
-    { "slug": "working-in-public", "title": "Working in Public", "author": "Nadia Eghbal", "topic": "Software", "year": 2020, "color": "#007aff", "summary": "How modern open-source communities and solo creators build and sustain software." },
-    { "slug": "the-creative-act", "title": "The Creative Act", "author": "Rick Rubin", "topic": "Creativity", "year": 2023, "color": "#ff9500", "summary": "Short meditations on noticing, taste, and finishing creative work." },
-    { "slug": "high-output-management", "title": "High Output Management", "author": "Andy Grove", "topic": "Product", "year": 1983, "color": "#af52de", "summary": "Timeless frameworks for leverage, execution, and building high-performing teams." },
-    { "slug": "shape-up", "title": "Shape Up", "author": "Ryan Singer", "topic": "Product", "year": 2019, "color": "#ff2d55", "summary": "Fixed time, variable scope: how small teams ship meaningful product cycles." },
-    { "slug": "a-pattern-language", "title": "A Pattern Language", "author": "Christopher Alexander", "topic": "Design", "year": 1977, "color": "#30b0c7", "summary": "Architectural patterns that inspired software design systems and modular thinking." }
+  "books": [],
+  "bookCategories": [
+    "Product Management",
+    "Business & Strategy",
+    "Psychology & Human Behavior",
+    "Technology & AI",
+    "Biographies & Entrepreneurship"
   ],
   "writing": [
-    { "slug": "zero-framework-bento", "title": "Why I Built My Portfolio With Zero Frameworks", "date": "2026-11-15", "year": "2026", "topic": "Engineering", "readTime": "5 min", "summary": "Exploring native CSS View Transitions, ES modules, and Web Audio synthesis." },
-    { "slug": "tactile-interfaces", "title": "Making Web Apps Feel Tactile", "date": "2026-09-22", "year": "2026", "topic": "Design", "readTime": "4 min", "summary": "Spring curves, subtle haptics, and micro-sounds that bring interfaces to life." },
-    { "slug": "edge-first-analytics", "title": "Privacy-First Analytics on Cloudflare Workers", "date": "2026-06-10", "year": "2026", "topic": "Engineering", "readTime": "6 min", "summary": "Replacing heavy client-side trackers with a 50-line edge worker." },
-    { "slug": "product-taste", "title": "Developing Product Taste", "date": "2025-12-03", "year": "2025", "topic": "Product", "readTime": "5 min", "summary": "How studying native OS conventions sharpens your web product instincts." }
+    { "slug": "worth-building-ai-product", "title": "What makes an AI product worth building?", "status": "Proposed", "topic": "AI Product Strategy", "summary": "Proposed editorial topic — not yet published." },
+    { "slug": "lessons-launching-gold-sip", "title": "From 0 to 1: Lessons from launching Gold SIP", "status": "Proposed", "topic": "Product Launch", "summary": "Proposed editorial topic — not yet published." },
+    { "slug": "acquisition-vs-growth", "title": "Why user acquisition is not product growth", "status": "Proposed", "topic": "Growth", "summary": "Proposed editorial topic — not yet published." },
+    { "slug": "ai-first-world", "title": "Building products in an AI-first world", "status": "Proposed", "topic": "AI", "summary": "Proposed editorial topic — not yet published." },
+    { "slug": "pm-as-business-operator", "title": "The product manager as a business operator", "status": "Proposed", "topic": "Product Management", "summary": "Proposed editorial topic — not yet published." },
+    { "slug": "scaling-hackathon-platform", "title": "What scaling a hackathon platform taught me", "status": "Proposed", "topic": "Product Execution", "summary": "Proposed editorial topic — not yet published." },
+    { "slug": "ai-generalists-to-experts", "title": "AI that turns generalists into experts", "status": "Proposed", "topic": "AI & Business", "summary": "Proposed editorial topic — not yet published." }
   ],
   "projects": [
-    { "slug": "retrogrid-os", "title": "RetroGrid OS", "role": "Creator", "period": "2026", "topic": "Web", "summary": "A browser-based desktop environment with draggable windows, sound synthesis, and keyboard-first navigation.", "url": "https://github.com" },
-    { "slug": "edge-pulse", "title": "EdgePulse Analytics", "role": "Lead Engineer", "period": "2025", "topic": "Infrastructure", "summary": "Lightweight, cookie-free visitor telemetry powered by Cloudflare Workers and KV.", "url": "https://github.com" },
-    { "slug": "spark-notes", "title": "SparkNotes AI", "role": "Product & Engineering", "period": "2024", "topic": "AI", "summary": "Local-first voice memo summarizer and semantic search tool for builders.", "url": "https://github.com" },
-    { "slug": "bento-kit", "title": "Apple-Style Bento Kit", "role": "Creator", "period": "2026", "topic": "Design", "summary": "This open-source, customizable portfolio architecture reverse-engineered and modularized.", "url": "https://github.com" }
+    {
+      "slug": "hackathon-platform",
+      "title": "Hackathon Platform",
+      "company": "HCL GUVI",
+      "role": "Associate Product Manager",
+      "topic": "Platform scaling / EdTech",
+      "summary": "Worked on a hackathon platform used by educational institutions to organize and manage large-scale hackathons. Scaled from zero to 500K+ users, supporting 200+ hackathons and 200K+ participants.",
+      "outcomes": ["500K+ users", "200+ hackathons", "200K+ participants", "99.9% uptime"],
+      "sections": ["Problem and context", "User and institutional needs", "Product architecture and workflows", "Prioritization and decisions", "Adoption and growth", "Operational scalability", "Results and lessons"]
+    },
+    {
+      "slug": "gold-sip",
+      "title": "Gold SIP",
+      "company": "GoSats",
+      "role": "Product Management Intern",
+      "topic": "Fintech / Investment product",
+      "summary": "Worked on launching a Gold Systematic Investment Plan, helping users invest in gold through a recurring investment experience.",
+      "outcomes": ["₹50L+ first-month investments/revenue", "75%+ MoM retention"],
+      "sections": ["Problem", "Investment behavior", "Product proposition", "Recurring investment experience", "Launch strategy", "Adoption and retention", "Learnings"]
+    },
+    {
+      "slug": "ai-resume-builder",
+      "title": "AI Resume Builder",
+      "company": "HCL GUVI",
+      "role": "Associate Product Manager",
+      "topic": "AI / EdTech / GTM",
+      "summary": "Contributed to the launch and growth of an AI-powered resume creation product, focusing on acquisition, completion and conversion.",
+      "outcomes": ["1,000+ users in first 2 months", "Acquisition & activation targets achieved"],
+      "sections": ["User problem", "Product experience", "Acquisition strategy", "Landing page and distribution", "Activation funnel", "Resume completion", "Conversion optimization"]
+    },
+    {
+      "slug": "helioai",
+      "title": "HelioAI",
+      "company": "HelioAI",
+      "role": "Associate Product Manager Trainee",
+      "topic": "AI SaaS / Shopify",
+      "summary": "Worked on a B2B AI-powered marketing platform for Shopify brands, exploring customer communication, RCS, helpdesk and AI workflows.",
+      "outcomes": ["10+ competitor benchmarks", "50+ prototype screens", "AI customer workflows"],
+      "sections": ["Business context", "Customer pain points", "Competitive landscape", "AI feature discovery", "Prototype and validation", "Product opportunities"]
+    },
+    {
+      "slug": "loan-assist",
+      "title": "Loan Assist",
+      "company": "Spring Money",
+      "role": "Product Management Intern",
+      "topic": "Fintech / Lending",
+      "summary": "Contributed to product improvements around the Loan Assist experience.",
+      "outcomes": ["~30% reported engagement improvement"],
+      "sections": ["Problem and context", "Lending workflow", "Engagement improvements"]
+    },
+    {
+      "slug": "orderly",
+      "title": "Orderly",
+      "company": "Independent Initiative",
+      "role": "Product Builder",
+      "topic": "SaaS / AI / Business Automation",
+      "summary": "An independent product-building initiative focused on developing a scalable SaaS business.",
+      "outcomes": ["Independent SaaS initiative"],
+      "sections": ["Market problem", "Customer segment", "Product proposition", "Workflow and feature design", "Pricing and monetization", "GTM strategy", "Product roadmap"]
+    }
   ],
   "about": [
-    { "id": "background", "title": "Background", "body": "I started building on the web by taking apart sites I admired and rebuilding them from scratch. Over the years I've worked across product engineering, design systems, and developer tools." },
-    { "id": "current-role", "title": "Current Role", "body": "Currently building AI-assisted workflows and fast web applications. Outside of work, I tinker with hardware, photography, and minimalist software." },
-    { "id": "skills", "title": "Skills & Stack", "body": "HTML5, Modern CSS (Grid, View Transitions, Custom Properties), Vanilla JavaScript / TypeScript, Cloudflare Workers, Node.js, Design Systems, and Product Strategy." },
-    { "id": "interests", "title": "Interests", "body": "Typography, native macOS/iOS craft, street photography, specialty coffee, and long walks with good playlists." }
+    {
+      "id": "background",
+      "title": "Background",
+      "body": "I'm Harsh Raj, a product professional with an engineering background from IIIT Guwahati. My journey has taken me across fintech, EdTech and AI-powered SaaS products. I've worked with early-stage teams, contributed to new product launches and helped improve products through structured experimentation and data-driven decisions. I'm particularly interested in understanding how technology can solve real business problems and how products can achieve sustainable growth."
+    },
+    {
+      "id": "current-focus",
+      "title": "Current Focus",
+      "body": "My current focus is building deeper expertise in AI-native product development, product strategy and growth. I'm interested in helping founders translate business ideas into viable products, identifying valuable AI opportunities and building systems that make teams more effective."
+    },
+    {
+      "id": "skills",
+      "title": "Skills & Stack",
+      "groups": [
+        { "name": "Product", "items": ["Product strategy", "Product discovery", "Roadmapping", "User research", "Prioritization", "Product analytics", "Go-to-market strategy"] },
+        { "name": "AI & Automation", "items": ["AI product discovery", "LLM-powered applications", "AI workflows", "Automation architecture", "AI implementation planning", "n8n"] },
+        { "name": "Growth", "items": ["User acquisition", "Activation", "Retention", "Conversion optimization", "Growth experimentation", "Monetization"] },
+        { "name": "Tools", "items": ["Figma", "Jira", "Notion", "Mixpanel", "Amplitude", "SQL", "React", "TypeScript", "Vercel", "Claude", "ChatGPT", "Sora"] }
+      ]
+    },
+    {
+      "id": "interests",
+      "title": "Interests",
+      "items": [
+        "AI-native businesses",
+        "Product-led growth",
+        "Startup building",
+        "Behavioral psychology",
+        "Business models",
+        "Automation",
+        "Technology and entrepreneurship",
+        "Building useful things from scratch"
+      ]
+    }
   ]
 }

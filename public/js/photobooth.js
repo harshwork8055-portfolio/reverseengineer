@@ -14,6 +14,11 @@ export function initPhotoBooth() {
   const canvas = backdrop.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const statusEl = backdrop.querySelector('.pb-status');
+  const countdownEl = backdrop.querySelector('.pb-countdown');
+  const snapBtn = backdrop.querySelector('[data-pb-snap]');
+  const retakeBtn = backdrop.querySelector('[data-pb-retake]');
+  const downloadBtn = backdrop.querySelector('[data-pb-download]');
+
   const video = document.createElement('video');
   video.autoplay = true;
   video.playsInline = true;
@@ -21,9 +26,10 @@ export function initPhotoBooth() {
   let stream = null;
   let rafId = null;
   let activeFilter = 'normal';
+  let frozen = false;
 
   const drawFrame = () => {
-    if (!stream) return;
+    if (!stream || frozen) return;
     if (video.readyState >= 2) {
       canvas.width = video.videoWidth || 640;
       canvas.height = video.videoHeight || 480;
@@ -39,6 +45,10 @@ export function initPhotoBooth() {
 
   const openModal = async () => {
     backdrop.classList.add('open');
+    frozen = false;
+    if (retakeBtn) retakeBtn.style.display = 'none';
+    if (downloadBtn) downloadBtn.style.display = 'none';
+    if (snapBtn) snapBtn.style.display = 'inline-flex';
     statusEl.textContent = 'Requesting camera…';
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
@@ -72,9 +82,45 @@ export function initPhotoBooth() {
     });
   });
 
-  backdrop.querySelector('[data-pb-snap]')?.addEventListener('click', () => {
+  // 3-second countdown before capture
+  snapBtn?.addEventListener('click', () => {
+    if (!stream || frozen) return;
+    let count = 3;
+    snapBtn.disabled = true;
+    if (countdownEl) {
+      countdownEl.style.display = 'flex';
+      countdownEl.textContent = String(count);
+    }
+    const timer = setInterval(() => {
+      count -= 1;
+      if (count > 0) {
+        if (countdownEl) countdownEl.textContent = String(count);
+      } else {
+        clearInterval(timer);
+        if (countdownEl) countdownEl.style.display = 'none';
+        frozen = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        statusEl.textContent = 'Captured';
+        snapBtn.disabled = false;
+        snapBtn.style.display = 'none';
+        if (retakeBtn) retakeBtn.style.display = 'inline-flex';
+        if (downloadBtn) downloadBtn.style.display = 'inline-flex';
+      }
+    }, 1000);
+  });
+
+  retakeBtn?.addEventListener('click', () => {
+    frozen = false;
+    statusEl.textContent = 'Live';
+    retakeBtn.style.display = 'none';
+    downloadBtn.style.display = 'none';
+    snapBtn.style.display = 'inline-flex';
+    drawFrame();
+  });
+
+  downloadBtn?.addEventListener('click', () => {
     const a = document.createElement('a');
-    a.download = `photobooth-${Date.now()}.png`;
+    a.download = `harsh-photobooth-${Date.now()}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
   });

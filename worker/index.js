@@ -26,9 +26,10 @@ function jsonResponse(data, status = 200, cacheControl = 'no-store') {
 function defaultStats() {
   return {
     now: new Date().toISOString(),
-    today: { now: 18, before: 12, series: [2, 5, 7, 11, 14, 18] },
-    countries: { now: 24, before: 19, series: [14, 16, 18, 20, 22, 24] },
-    week: { now: 342, before: 289, series: [42, 88, 145, 201, 268, 310, 342] },
+    total: { now: 0 },
+    today: { now: 0, before: 0, series: [0] },
+    countries: { now: 0, before: 0, series: [0] },
+    week: { now: 0, before: 0, series: [0] },
   };
 }
 
