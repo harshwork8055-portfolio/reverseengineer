@@ -55,24 +55,25 @@
 /* Intro Tile */
 .tile--intro {
   justify-content: space-between;
+  overflow-y: auto;
 }
 
 .intro-title {
   margin: 0;
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: clamp(26px, 2.7vw, 40px);
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.08;
+  line-height: 1.1;
 }
 
 .intro-copy {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: clamp(15px, 1.35vw, 19px);
-  line-height: 1.5;
+  gap: 10px;
+  font-size: clamp(13.5px, 1.05vw, 15.5px);
+  line-height: 1.48;
   color: var(--body-text);
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .intro-copy p {
