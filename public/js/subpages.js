@@ -114,7 +114,7 @@ export async function initArticle() {
         <p class="art-hero-lead">${escapeHtml(article.summary)}</p>
       </div>
       <div class="art-author">
-        <div class="art-author-badge">HR</div>
+        <img class="art-author-badge" src="/assets/profile.jpg" alt="${escapeHtml(cfg.person.name)}" style="object-fit:cover;object-position:center 15%" />
         <div>
           <div style="font-size:14px;font-weight:600">${escapeHtml(cfg.person.name)}</div>
           <div class="label">${escapeHtml(article.date || 'Pending')} ${article.readTime ? `· ${escapeHtml(article.readTime)}` : ''}</div>

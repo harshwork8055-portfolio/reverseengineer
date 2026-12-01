@@ -56,11 +56,15 @@ export async function initHome() {
   // 02. Avatar / Siri Memoji — 1x1 (Click reveals About Me popover)
   const avatarTile = document.querySelector('[data-tile="avatar"]');
   if (avatarTile) {
-    let isMemoji = readStorage('sam-look') === 'memoji';
+    let isMemoji = readStorage('sam-look') !== 'pixel';
     let popoverOpen = false;
     const renderAvatar = () => {
       const art = avatarTile.querySelector('.avatar-art');
-      if (art) art.innerHTML = isMemoji ? AVATAR_MEMOJI_SVG : AVATAR_PIXEL_SVG;
+      if (art) {
+        art.innerHTML = isMemoji
+          ? `<img src="/assets/profile.jpg" alt="${escapeHtml(person.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block" />`
+          : AVATAR_PIXEL_SVG;
+      }
       const pop = avatarTile.querySelector('.avatar-popover');
       if (pop) pop.classList.toggle('open', popoverOpen);
     };
