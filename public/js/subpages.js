@@ -71,14 +71,17 @@ export async function initWriting() {
     const items = active === 'All' ? cfg.writing : cfg.writing.filter((w) => w.topic === active);
     gridEl.innerHTML = items
       .map(
-        (w) => `<article class="archive-card" id="${escapeHtml(w.slug)}">
+        (w) => `<a class="archive-card" id="${escapeHtml(w.slug)}" href="/writing/${escapeHtml(w.slug)}/">
           <div>
             <span class="label">${escapeHtml(w.topic)} · ${escapeHtml(w.status || 'Draft')}</span>
             <h2 style="margin:8px 0 6px;font-size:20px">${escapeHtml(w.title)}</h2>
             <p class="small">${escapeHtml(w.summary)}</p>
           </div>
-          <div class="label">Editorial backlog</div>
-        </article>`
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="label">${escapeHtml(w.date || 'Editorial backlog')}</span>
+            <span class="label" style="color:var(--sys-blue)">${w.readTime ? `${escapeHtml(w.readTime)} →` : 'Read →'}</span>
+          </div>
+        </a>`
       )
       .join('');
     chipsEl.querySelectorAll('.filter-chip').forEach((b) => {
@@ -89,6 +92,104 @@ export async function initWriting() {
     });
   };
   render();
+}
+
+export async function initArticle() {
+  const root = document.querySelector('[data-article-root]');
+  if (!root) return;
+  const cfg = await loadConfig();
+  const pathParts = window.location.pathname.split('/').filter(Boolean);
+  const slug = new URLSearchParams(window.location.search).get('slug') || (pathParts[0] === 'writing' && pathParts[1] !== 'article.html' ? pathParts[1] : '');
+  const article = cfg.writing.find((w) => w.slug === slug) || cfg.writing[0];
+  if (!article) return;
+
+  document.title = `${article.title} · ${cfg.person.name}`;
+
+  const heroEl = root.querySelector('.art-hero');
+  heroEl.innerHTML = `
+    <div class="art-hero-card">
+      <div>
+        <span class="label">${escapeHtml(article.topic)} · ${escapeHtml(article.status || 'Published')}</span>
+        <h1 class="art-hero-title">${escapeHtml(article.title)}</h1>
+        <p class="art-hero-lead">${escapeHtml(article.summary)}</p>
+      </div>
+      <div class="art-author">
+        <div class="art-author-badge">HR</div>
+        <div>
+          <div style="font-size:14px;font-weight:600">${escapeHtml(cfg.person.name)}</div>
+          <div class="label">${escapeHtml(article.date || 'Pending')} ${article.readTime ? `· ${escapeHtml(article.readTime)}` : ''}</div>
+        </div>
+      </div>
+    </div>
+    <div class="art-cover" style="${article.coverBg ? `background:${article.coverBg}` : ''}">
+      ${
+        article.coverImage
+          ? `<img src="${escapeHtml(article.coverImage)}" alt="${escapeHtml(article.title)}" style="width:100%;height:100%;object-fit:cover"/>`
+          : `<div style="padding:32px;text-align:center;color:#1b1614">
+               <div style="font-size:56px;margin-bottom:8px">🧭</div>
+               <div style="font-weight:700;font-size:18px;max-width:280px">${escapeHtml(article.topic)}</div>
+             </div>`
+      }
+    </div>
+  `;
+
+  const blocks = article.content || [
+    { type: 'p', text: article.summary },
+  ];
+  const headings = blocks.filter((b) => b.type === 'h2');
+
+  const asideEl = root.querySelector('.art-aside');
+  asideEl.innerHTML = `
+    ${
+      headings.length
+        ? `<div class="art-toc">
+             <span class="label">In this article</span>
+             ${headings.map((h, i) => `<a href="#sec-${i}">${escapeHtml(h.text)}</a>`).join('')}
+           </div>`
+        : ''
+    }
+    <button class="ff-btn" data-copy-art style="padding:10px 14px;text-align:center">Copy article link</button>
+  `;
+  asideEl.querySelector('[data-copy-art]')?.addEventListener('click', async (e) => {
+    await navigator.clipboard?.writeText(window.location.href);
+    e.target.textContent = 'Copied ✓';
+    setTimeout(() => (e.target.textContent = 'Copy article link'), 1800);
+  });
+
+  let hIdx = 0;
+  const proseEl = root.querySelector('.art-prose');
+  proseEl.innerHTML = blocks
+    .map((b) => {
+      if (b.type === 'h2') return `<h2 id="sec-${hIdx++}">${escapeHtml(b.text)}</h2>`;
+      if (b.type === 'ul') return `<ul>${(b.items || []).map((it) => `<li>${escapeHtml(it)}</li>`).join('')}</ul>`;
+      if (b.type === 'quote') return `<blockquote>${escapeHtml(b.text)}</blockquote>`;
+      if (b.type === 'callout') {
+        return `<div class="art-media-frame"><div class="art-media-inner">
+          <div class="label" style="margin-bottom:6px">${escapeHtml(b.label || 'Key Takeaway')}</div>
+          <div style="font-size:15px;color:var(--text)">${escapeHtml(b.text)}</div>
+        </div></div>`;
+      }
+      return `<p>${escapeHtml(b.text)}</p>`;
+    })
+    .join('');
+
+  const others = cfg.writing.filter((w) => w.slug !== article.slug).slice(0, 3);
+  root.querySelector('.art-keep-reading').innerHTML = `
+    <span class="label">Keep Reading</span>
+    <div class="art-keep-grid">
+      ${others
+        .map(
+          (w) => `<a class="archive-card" href="/writing/${escapeHtml(w.slug)}/">
+            <div>
+              <span class="label">${escapeHtml(w.topic)}</span>
+              <h3 style="margin:8px 0 6px;font-size:17px">${escapeHtml(w.title)}</h3>
+            </div>
+            <span class="label" style="color:var(--sys-blue)">${escapeHtml(w.status || 'Read')} →</span>
+          </a>`
+        )
+        .join('')}
+    </div>
+  `;
 }
 
 export async function initProjects() {

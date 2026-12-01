@@ -131,6 +131,9 @@ const server = http.createServer(async (req, res) => {
 
   // Static files
   let target = resolve(pub, '.' + pathname);
+  if (pathname.startsWith('/writing/') && pathname !== '/writing/' && !pathname.includes('.')) {
+    target = resolve(pub, 'writing/article.html');
+  }
   if (!target.startsWith(pub)) {
     res.writeHead(403);
     return res.end('Forbidden');

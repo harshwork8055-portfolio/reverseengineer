@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article · Harsh Raj</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/glass.css" />
+  <link rel="stylesheet" href="/css/spotlight.css" />
+  <link rel="stylesheet" href="/css/subpages.css" />
+  <link rel="stylesheet" href="/css/article.css" />
+</head>
+<body data-page="article">
+  <button class="theme-toggle" aria-label="Toggle theme"></button>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" data-nav="home">Home</a>
+    <a href="/about/" data-nav="about">About</a>
+    <a href="/writing/" data-nav="writing" aria-current="page">Writing</a>
+    <a href="/projects/" data-nav="projects">Projects</a>
+    <a href="/newsletter/" data-nav="newsletter">Newsletter</a>
+    <span class="nav-divider" aria-hidden="true"></span>
+    <button class="nav-search" data-open-spotlight aria-label="Search">🔍</button>
+  </nav>
+
+  <main class="page" data-article-root>
+    <div style="margin-bottom:18px">
+      <a href="/writing/" class="label" style="display:inline-flex;align-items:center;gap:6px">← Back to Writing</a>
+    </div>
+    <section class="art-hero"></section>
+    <section class="art-layout">
+      <aside class="art-aside"></aside>
+      <article class="art-prose"></article>
+    </section>
+    <section class="art-keep-reading"></section>
+  </main>
+
+  <script type="module" src="/js/boot.js"></script>
+</body>
+</html>

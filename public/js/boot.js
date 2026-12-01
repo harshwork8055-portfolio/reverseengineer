@@ -7,7 +7,7 @@ import { initHome } from './home.js';
 import { initFreeform } from './freeform.js';
 import { initPhotoBooth } from './photobooth.js';
 import { initRearrange } from './rearrange.js';
-import { initAbout, initWriting, initProjects, initNewsletterPage, initBooks, initActivity } from './subpages.js';
+import { initAbout, initWriting, initArticle, initProjects, initNewsletterPage, initBooks, initActivity } from './subpages.js';
 
 initGlass();
 initTheme();
@@ -25,6 +25,8 @@ if (page === 'home') {
   initAbout();
 } else if (page === 'writing') {
   initWriting();
+} else if (page === 'article') {
+  initArticle();
 } else if (page === 'projects') {
   initProjects();
 } else if (page === 'newsletter') {
