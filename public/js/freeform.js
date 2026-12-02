@@ -1,6 +1,6 @@
 import { loadConfig, escapeHtml, readJSON, writeJSON, removeStorage } from './utils.js';
 
-const SAVE_KEY = 'freeform-board-v3';
+const SAVE_KEY = 'freeform-board-v4';
 const PAPERS = ['yellow', 'green', 'blue', 'pink', 'purple', 'orange'];
 const ORG_COLORS = {
   'Spring Money': '#007aff',
@@ -156,7 +156,7 @@ export async function initFreeform() {
 
     tile.querySelector('[data-expand]')?.addEventListener('click', () => {
       expanded = !expanded;
-      zoom = expanded ? 0.88 : 0.72;
+      zoom = expanded ? 0.76 : 0.72;
       render();
     });
 

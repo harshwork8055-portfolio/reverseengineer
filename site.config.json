@@ -134,10 +134,10 @@
     { "id": "s2", "type": "sticky", "x": 236, "y": 286, "text": "Launched Gold SIP, generating ₹50L+ in first-month investments.", "paper": "blue" },
     { "id": "s3", "type": "sticky", "x": 236, "y": 388, "text": "75%+ MoM retention on recurring Gold SIP.", "paper": "orange" },
     { "id": "s4", "type": "sticky", "x": 440, "y": 286, "text": "10+ competitor benchmarks & 50+ prototype screens.", "paper": "purple" },
-    { "id": "s5", "type": "sticky", "x": 644, "y": 286, "text": "Scaled hackathon platform from zero to 500K+ users.", "paper": "yellow" },
-    { "id": "s6", "type": "sticky", "x": 644, "y": 388, "text": "Supported 200+ hackathons & 200K+ participants.", "paper": "green" },
-    { "id": "s7", "type": "sticky", "x": 824, "y": 388, "text": "Acquired 1,000+ users for AI Resume Builder in first 2 months.", "paper": "pink" },
-    { "id": "s8", "type": "sticky", "x": 824, "y": 286, "text": "Independent: Orderly (SaaS) & ProjectSet (AI automation)", "paper": "purple" }
+    { "id": "s5", "type": "sticky", "x": 440, "y": 388, "text": "Independent: Orderly (SaaS) & ProjectSet (AI automation)", "paper": "purple" },
+    { "id": "s6", "type": "sticky", "x": 644, "y": 286, "text": "Scaled hackathon platform from zero to 500K+ users.", "paper": "yellow" },
+    { "id": "s7", "type": "sticky", "x": 644, "y": 388, "text": "Supported 200+ hackathons & 200K+ participants.", "paper": "green" },
+    { "id": "s8", "type": "sticky", "x": 644, "y": 490, "text": "Acquired 1,000+ users for AI Resume Builder in first 2 months.", "paper": "pink" }
   ],
   "photos": [
     { "category": "Work", "caption": "Building and brainstorming (photo pending)", "date": "Pending", "camera": "Real EXIF pending", "lens": "Pending" },
