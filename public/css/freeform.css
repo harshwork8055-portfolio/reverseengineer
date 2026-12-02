@@ -1,4 +1,4 @@
-/* Apple Freeform Interactive Career Timeline */
+/* Apple Freeform / Miro Interactive Career Board */
 .tile--freeform {
   padding: 0;
   transition: grid-row 0.35s var(--ease-arrive);
@@ -14,7 +14,8 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background-image: radial-gradient(var(--outline) 1px, transparent 1px);
+  background-color: var(--tile);
+  background-image: radial-gradient(rgba(127, 127, 140, 0.28) 1.1px, transparent 1.1px);
   background-size: 18px 18px;
 }
 
@@ -23,17 +24,58 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--line);
   background: var(--glass);
-  backdrop-filter: blur(10px);
-  z-index: 2;
+  backdrop-filter: blur(12px);
+  z-index: 4;
+}
+
+.ff-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ff-light {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
 }
 
 .ff-tools {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+}
+
+.ff-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--body-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.ff-icon-btn:hover {
+  background: var(--card);
+  color: var(--text);
+}
+
+.ff-icon-btn.active {
+  background: rgba(0, 122, 255, 0.16);
+  border-color: var(--sys-blue);
+  color: var(--sys-blue);
+}
+
+.ff-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .ff-btn {
@@ -50,12 +92,88 @@
   flex: 1;
   overflow: hidden;
   min-height: 220px;
+  cursor: grab;
+}
+
+.ff-canvas.panning {
+  cursor: grabbing;
+}
+
+.ff-canvas.drawing {
+  cursor: crosshair;
 }
 
 .ff-board {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 960px;
+  height: 440px;
   transform-origin: 0 0;
+}
+
+.ff-draw-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ff-canvas.drawing .ff-draw-layer {
+  pointer-events: auto;
+}
+
+.ff-timeline {
+  position: absolute;
+  left: 24px;
+  right: 40px;
+  top: 230px;
+  pointer-events: none;
+}
+
+.ff-track-bars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.ff-track-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ff-track-line {
+  position: relative;
+  height: 2px;
+  background: var(--outline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ff-year-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.ff-year-dot span {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .ff-node {
@@ -64,6 +182,7 @@
   user-select: none;
   border-radius: 14px;
   transition: box-shadow 0.2s;
+  z-index: 2;
 }
 
 .ff-node:active {
@@ -71,40 +190,86 @@
   z-index: 10;
 }
 
-.ff-card {
-  width: 170px;
-  padding: 12px;
-  background: var(--card);
-  border: 1px solid var(--outline);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+.ff-node.selected {
+  outline: 2px solid var(--sys-blue);
+  outline-offset: 2px;
 }
 
-.ff-card-year {
+.ff-node-del {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: var(--sys-red);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.ff-node.selected .ff-node-del {
+  display: inline-flex;
+}
+
+.ff-card {
+  width: 185px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.ff-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ff-card-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: #ffffff;
   font-size: 11px;
-  font-weight: 700;
-  color: var(--sys-blue);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .ff-card-title {
   font-size: 13px;
   font-weight: 600;
-  margin-top: 2px;
+  line-height: 1.25;
 }
 
 .ff-card-org {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
 }
 
+.ff-card-year {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
 .ff-sticky {
-  width: 140px;
-  min-height: 90px;
-  padding: 12px;
+  width: 152px;
+  min-height: 82px;
+  padding: 11px;
   color: #1a1a1d;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.35;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
 }
 
 .ff-sticky[data-paper='yellow'] { background: #ffe680; }
@@ -114,14 +279,52 @@
 .ff-sticky[data-paper='purple'] { background: #ddcdff; }
 .ff-sticky[data-paper='orange'] { background: #ffd4a8; }
 
-.ff-zoom {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 4px 10px;
+.ff-shape {
+  min-width: 120px;
+  padding: 10px 14px;
   border-radius: 999px;
+  border: 2px solid var(--sys-blue);
+  background: rgba(0, 122, 255, 0.12);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ff-text-node {
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  background: transparent;
+}
+
+.ff-zoom-bar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 6px;
+  border-radius: 10px;
   background: var(--card);
   border: 1px solid var(--line);
   font-size: 11px;
   font-weight: 600;
+}
+
+.ff-zoom-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--body-text);
+  font-weight: 700;
+}
+
+.ff-zoom-btn:hover {
+  background: var(--tile);
+  color: var(--text);
 }
