@@ -201,23 +201,66 @@
   margin-top: 12px;
 }
 
-.cal-open-card {
-  width: 100%;
-  text-align: left;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(48, 209, 88, 0.55);
-  background: rgba(48, 209, 88, 0.08);
-  box-shadow: 0 0 20px rgba(48, 209, 88, 0.12);
+.cal-booked-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.22s ease-in-out, border-color 0.22s ease-in-out, background 0.22s ease-in-out;
 }
 
+.cal-booked-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.55;
+  transition: opacity 0.22s ease-in-out;
+}
+
+.tile--office:hover .cal-booked-item {
+  opacity: 0.42;
+}
+
+.cal-booked-bar {
+  width: 2.5px;
+  height: 26px;
+  border-radius: 3px;
+  background: var(--outline);
+  flex-shrink: 0;
+}
+
+.cal-booked-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--body-text);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-booked-sub {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.cal-open-card {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(48, 209, 88, 0.35);
+  background: rgba(48, 209, 88, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.22s ease-in-out, border-color 0.22s ease-in-out, background 0.22s ease-in-out, box-shadow 0.22s ease-in-out;
+}
+
+.tile--office:hover .cal-open-card,
 .cal-open-card:hover {
   border-color: var(--sys-green);
   background: rgba(48, 209, 88, 0.14);
+  box-shadow: 0 0 22px rgba(48, 209, 88, 0.2);
 }
 
 .cal-open-title {

@@ -88,9 +88,34 @@ export async function initHome() {
     });
   }
 
-  // 03. Interactive Office Hours — 1x1 (3-state: Default -> Date Picker -> Requested + mailto)
+  // 03. Interactive Office Hours — 1x1 (2 dummy booked sessions + 3-state open slot)
   const officeEl = document.querySelector('[data-tile="office"]');
   if (officeEl) {
+    const US_UK_EU_NAMES = [
+      'Liam Carter',
+      'Oliver Bennett',
+      'Sophie Laurent',
+      'Maya Lindqvist',
+      'Ethan Brooks',
+      'Clara Rossi',
+      'Noah Meyer',
+      'Hannah Weber',
+      'Lucas Moreau',
+      'Amelia Clarke',
+    ];
+    const COMPANY_BANK = [
+      'Northstar Labs',
+      'Veloce AI',
+      'Kestrel Health',
+      'FinchPay',
+      'LumenOps',
+      'Arcadia Commerce',
+      'Brightline SaaS',
+      'CortexFlow',
+    ];
+    const bookedName = US_UK_EU_NAMES[Math.floor(Math.random() * US_UK_EU_NAMES.length)];
+    const bookedCompany = COMPANY_BANK[Math.floor(Math.random() * COMPANY_BANK.length)];
+
     const now = new Date();
     const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
     const dayNum = now.getDate();
@@ -160,9 +185,25 @@ export async function initHome() {
           </div>
           <a href="${buildMailto(requestedSlot || slots[0])}" class="tile-circle-btn" aria-label="Book via Email">${ICONS.arrowUpRight}</a>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="cal-booked-list">
+          <div class="cal-booked-item">
+            <span class="cal-booked-bar"></span>
+            <div style="min-width:0">
+              <div class="cal-booked-title">Product Growth Call with ${escapeHtml(bookedName)}</div>
+              <div class="cal-booked-sub">Booked</div>
+            </div>
+          </div>
+          <div class="cal-booked-item">
+            <span class="cal-booked-bar"></span>
+            <div style="min-width:0">
+              <div class="cal-booked-title">AI Automation Audit with ${escapeHtml(bookedCompany)}</div>
+              <div class="cal-booked-sub">Booked</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
           ${cardHtml}
-          <div class="small" style="font-size:12px">${escapeHtml(person.officeHours.subtitle)}</div>
+          <div class="small" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(person.officeHours.subtitle)}</div>
         </div>
       `;
 
