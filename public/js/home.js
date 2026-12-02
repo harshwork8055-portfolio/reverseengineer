@@ -46,44 +46,91 @@ export async function initHome() {
     `;
   }
 
-  // 02. Interactive Avatar — 1x1 (Default: Pixel-art, Alternate: 3D Memoji)
+  // 02. Interactive Avatar — Apple Intelligence Siri Morph (Pixel-art <-> 3D Memoji)
   const avatarTile = document.querySelector('[data-tile="avatar"]');
   if (avatarTile) {
     let isMemoji = readStorage('sam-look') === 'memoji';
-    let hasToggled = false;
+    let animating = false;
     const pixelImg = avatarTile.querySelector('[data-avatar="pixel"]');
     const memojiImg = avatarTile.querySelector('[data-avatar="memoji"]');
-    const siriBtn = avatarTile.querySelector('.siri-pill');
+    const siriLabel = avatarTile.querySelector('.siri-label');
+    const askBar = avatarTile.querySelector('.siri-ask-bar');
+    const askText = avatarTile.querySelector('.siri-ask-text');
+    const sendBtn = avatarTile.querySelector('.siri-send-btn');
     const stage = avatarTile.querySelector('.avatar-stage');
 
     const syncAvatar = () => {
       pixelImg?.classList.toggle('active', !isMemoji);
       memojiImg?.classList.toggle('active', isMemoji);
-      if (siriBtn) {
-        siriBtn.textContent = isMemoji
-          ? '✨ Back to pixel art'
-          : hasToggled
-            ? '✨ View Memoji'
-            : '✨ Change my look';
+      if (siriLabel) {
+        siriLabel.textContent = isMemoji ? 'Change me back' : 'Memoji me';
       }
     };
     syncAvatar();
 
-    const toggleLook = () => {
-      hasToggled = true;
-      avatarTile.classList.add('siri-active');
-      playChime(523.25, 987.77);
-      isMemoji = !isMemoji;
-      writeStorage('sam-look', isMemoji ? 'memoji' : 'pixel');
-      syncAvatar();
-      setTimeout(() => avatarTile.classList.remove('siri-active'), 900);
+    const triggerSiriMorph = () => {
+      if (animating) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        isMemoji = !isMemoji;
+        writeStorage('sam-look', isMemoji ? 'memoji' : 'pixel');
+        syncAvatar();
+        return;
+      }
+
+      animating = true;
+      const promptStr = isMemoji ? 'Change me back' : 'Turn me into a Memoji';
+
+      avatarTile.classList.add('siri-active', 'siri-prompting');
+      if (askText) {
+        askText.textContent = 'Ask Siri...';
+        askText.classList.add('placeholder');
+      }
+      sendBtn?.classList.remove('ready');
+      askBar?.classList.add('visible');
+      playChime(523.25, 880);
+
+      // Type prompt character by character
+      let idx = 0;
+      setTimeout(() => {
+        if (askText) {
+          askText.textContent = '';
+          askText.classList.remove('placeholder');
+        }
+        const typer = setInterval(() => {
+          idx += 1;
+          if (askText) askText.textContent = promptStr.slice(0, idx);
+          if (idx >= promptStr.length) {
+            clearInterval(typer);
+            sendBtn?.classList.add('ready');
+
+            // Submit -> blur & morph -> unblur
+            setTimeout(() => {
+              askBar?.classList.remove('visible');
+              avatarTile.classList.add('siri-blur');
+              playChime(659.25, 1046.5);
+
+              setTimeout(() => {
+                isMemoji = !isMemoji;
+                writeStorage('sam-look', isMemoji ? 'memoji' : 'pixel');
+                syncAvatar();
+
+                setTimeout(() => {
+                  avatarTile.classList.remove('siri-blur', 'siri-prompting', 'siri-active');
+                  animating = false;
+                }, 380);
+              }, 420);
+            }, 260);
+          }
+        }, 38);
+      }, 220);
     };
 
-    stage?.addEventListener('click', toggleLook);
+    stage?.addEventListener('click', triggerSiriMorph);
     stage?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleLook();
+        triggerSiriMorph();
       }
     });
   }
