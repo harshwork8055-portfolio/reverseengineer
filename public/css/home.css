@@ -60,7 +60,7 @@
 
 .intro-title {
   margin: 0;
-  font-size: clamp(32px, 3.5vw, 54px);
+  font-size: clamp(42px, 4.55vw, 70px);
   font-weight: 450;
   letter-spacing: -0.03em;
   line-height: 1.06;
