@@ -55,15 +55,15 @@
 /* Intro Tile */
 .tile--intro {
   display: block;
-  padding: 36px;
+  padding: 32px;
 }
 
 .intro-title {
   margin: 0;
-  font-size: clamp(36px, 3.95vw, 58px);
+  font-size: clamp(32px, 3.5vw, 54px);
   font-weight: 450;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.06;
   color: var(--text);
 }
 
@@ -76,7 +76,7 @@
   height: 1px;
   border: none;
   background: var(--line);
-  margin: 28px 0 30px;
+  margin: 22px 0 24px;
 }
 
 :root[data-theme='dark'] .intro-divider {
@@ -86,8 +86,8 @@
 .intro-copy {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  font-size: clamp(17px, 1.38vw, 21px);
+  gap: 14px;
+  font-size: clamp(15.5px, 1.3vw, 20px);
   font-weight: 400;
   line-height: 1.45;
   color: #c4c4cc;
@@ -1092,26 +1092,36 @@
   border-color: var(--sys-blue);
 }
 
-/* Session iMessage Toast */
+/* Session macOS Notification Banner */
 .imessage-toast {
   position: fixed;
   top: 24px;
   right: 24px;
   z-index: 90;
-  width: min(340px, calc(100vw - 24px));
+  width: min(370px, calc(100vw - 24px));
   padding: 14px 16px;
   border-radius: 20px;
-  background: var(--glass);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--outline);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
-  transform: translateX(120%);
-  transition: transform 0.45s var(--ease-arrive);
+  background: rgba(26, 26, 30, 0.88);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
+  transform: translateX(calc(100% + 40px));
+  opacity: 0;
+  transition: transform 0.5s var(--ease-arrive), opacity 0.35s ease;
   font-family: var(--font-system);
+  color: #f2f2f4;
+}
+
+:root[data-theme='light'] .imessage-toast {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--line);
+  color: #111116;
 }
 
 .imessage-toast.open {
   transform: translateX(0);
+  opacity: 1;
 }
 
 /* Responsive Bento Grid */

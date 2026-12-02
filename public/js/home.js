@@ -38,7 +38,7 @@ export async function initHome() {
   const introEl = document.querySelector('[data-tile="intro"]');
   if (introEl) {
     introEl.innerHTML = `
-      <h1 class="intro-title">Harsh <span class="intro-muted">is an AI Product Manager &amp;</span> Product Builder <span class="intro-muted">in India</span></h1>
+      <h1 class="intro-title">Harsh <span class="intro-muted">is an AI Product Manager &amp;</span> AI Automation Consultant <span class="intro-muted">in India.</span></h1>
       <hr class="intro-divider" />
       <div class="intro-copy">
         ${person.bioParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
@@ -46,11 +46,10 @@ export async function initHome() {
     `;
   }
 
-  // 02. Avatar / Siri Memoji — 1x1 (Click reveals About Me popover)
+  // 02. Avatar / Siri Memoji — 1x1
   const avatarTile = document.querySelector('[data-tile="avatar"]');
   if (avatarTile) {
     let isMemoji = readStorage('sam-look') !== 'pixel';
-    let popoverOpen = false;
     const renderAvatar = () => {
       const art = avatarTile.querySelector('.avatar-art');
       if (art) {
@@ -58,16 +57,8 @@ export async function initHome() {
           ? `<img src="/assets/profile.jpg" alt="${escapeHtml(person.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block" />`
           : AVATAR_PIXEL_SVG;
       }
-      const pop = avatarTile.querySelector('.avatar-popover');
-      if (pop) pop.classList.toggle('open', popoverOpen);
     };
     renderAvatar();
-
-    avatarTile.querySelector('.avatar-stage')?.addEventListener('click', (e) => {
-      if (e.target.closest('.siri-pill')) return;
-      popoverOpen = !popoverOpen;
-      renderAvatar();
-    });
 
     const siriBtn = avatarTile.querySelector('.siri-pill');
     const promptBar = avatarTile.querySelector('.siri-prompt-bar');
@@ -460,5 +451,27 @@ export async function initHome() {
     };
     loadStats();
     setInterval(loadStats, 300000);
+  }
+
+  // 16. macOS Top-Right Sliding Message Popup (appears after scrolling a bit)
+  const toast = document.querySelector('.imessage-toast');
+  if (toast) {
+    toast.querySelector('[data-close-toast]')?.addEventListener('click', () => {
+      toast.classList.remove('open');
+    });
+    if (!sessionStorage.getItem('imessage-seen')) {
+      let triggered = false;
+      const onScroll = () => {
+        if (triggered || window.scrollY < 200) return;
+        triggered = true;
+        window.removeEventListener('scroll', onScroll);
+        setTimeout(() => {
+          sessionStorage.setItem('imessage-seen', '1');
+          toast.classList.add('open');
+          playChime(659.25, 987.77);
+        }, 450);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
   }
 }
