@@ -207,7 +207,8 @@ export async function initHome() {
         </div>
       `;
 
-      officeEl.querySelector('[data-open-slots]')?.addEventListener('click', () => {
+      officeEl.querySelector('[data-open-slots]')?.addEventListener('click', (e) => {
+        e.stopPropagation();
         mode = 'pick';
         renderOffice();
       });
@@ -220,6 +221,14 @@ export async function initHome() {
         });
       });
     };
+
+    document.addEventListener('click', (e) => {
+      if (mode === 'pick' && !officeEl.contains(e.target)) {
+        mode = 'idle';
+        renderOffice();
+      }
+    });
+
     renderOffice();
   }
 
