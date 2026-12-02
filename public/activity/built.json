@@ -1,6 +1,6 @@
 {
-  "commits": 5,
+  "commits": 8,
   "files": 35,
-  "builtAt": "2026-12-01T10:25:56.116Z",
+  "builtAt": "2026-12-02T00:25:35.205Z",
   "stack": "Vanilla HTML/CSS/ES Modules + Cloudflare Worker"
 }
