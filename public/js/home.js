@@ -232,73 +232,86 @@ export async function initHome() {
     renderOffice();
   }
 
-  // 04. Interactive Application Dock — 2x1
+  // 04. Interactive Application Dock — 2x1 (Unfolds on hover, click, or keyboard focus)
   const switcherEl = document.querySelector('[data-tile="switcher"]');
   if (switcherEl) {
     let activeId = cfg.switcherApps[0]?.id || 'linkedin';
-    const renderSwitcher = (focusAppId = null) => {
-      const activeApp = cfg.switcherApps.find((a) => a.id === activeId) || cfg.switcherApps[0];
-      switcherEl.innerHTML = `
-        <div class="switcher-head">
-          <div>
-            <h2 class="tile-heading">Where to find me</h2>
-            <div class="small" style="font-size:12px">A few places where I work, learn and share.</div>
-          </div>
-          <span class="label">${escapeHtml(activeApp.name)}</span>
-        </div>
-        <div class="switcher-links">
-          ${activeApp.links
-            .map((l) =>
-              l.url
-                ? `<a class="switcher-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
-                    <span class="switcher-link-title">${escapeHtml(l.title)}</span>
-                    <span class="switcher-link-meta">${escapeHtml(l.meta)} ↗</span>
-                  </a>`
-                : `<div class="switcher-link" style="opacity:.86;cursor:default">
-                    <span class="switcher-link-title">${escapeHtml(l.title)}</span>
-                    <span class="switcher-link-meta">${escapeHtml(l.meta)}</span>
-                  </div>`
-            )
-            .join('')}
-        </div>
-        <div class="dock" role="tablist" aria-label="Applications">
-          ${cfg.switcherApps
-            .map(
-              (app) => `<button type="button" role="tab" aria-selected="${app.id === activeId}" class="dock-btn ${app.id === activeId ? 'active' : ''}" data-app="${escapeHtml(app.id)}" style="background:${escapeHtml(app.color)}" aria-label="${escapeHtml(app.name)}">
-                <span>${escapeHtml(app.glyph)}</span>
-                <span class="dock-tooltip">${escapeHtml(app.name)}</span>
-              </button>`
-            )
-            .join('')}
-        </div>
-      `;
 
-      const dockBtns = [...switcherEl.querySelectorAll('.dock-btn')];
-      dockBtns.forEach((btn, idx) => {
-        btn.addEventListener('click', () => {
-          activeId = btn.dataset.app;
-          renderSwitcher(activeId);
-        });
-        btn.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            const next = dockBtns[(idx + 1) % dockBtns.length];
-            activeId = next.dataset.app;
-            renderSwitcher(activeId);
-          } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            const prev = dockBtns[(idx - 1 + dockBtns.length) % dockBtns.length];
-            activeId = prev.dataset.app;
-            renderSwitcher(activeId);
-          }
-        });
-      });
+    const renderPreviewCards = (app) =>
+      app.links
+        .map((l) =>
+          l.url
+            ? `<a class="switcher-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
+                <span class="switcher-link-title">${escapeHtml(l.title)}</span>
+                <span class="switcher-link-meta">${escapeHtml(l.meta)} ↗</span>
+              </a>`
+            : `<div class="switcher-link" style="opacity:.86;cursor:default">
+                <span class="switcher-link-title">${escapeHtml(l.title)}</span>
+                <span class="switcher-link-meta">${escapeHtml(l.meta)}</span>
+              </div>`
+        )
+        .join('');
 
-      if (focusAppId) {
-        switcherEl.querySelector(`.dock-btn[data-app="${focusAppId}"]`)?.focus();
+    const initialApp = cfg.switcherApps.find((a) => a.id === activeId) || cfg.switcherApps[0];
+    switcherEl.innerHTML = `
+      <div class="switcher-head">
+        <div>
+          <h2 class="tile-heading">Where to find me</h2>
+          <div class="small" style="font-size:12px">Hover or select an app to explore.</div>
+        </div>
+        <span class="label" data-switcher-label>${escapeHtml(initialApp.name)}</span>
+      </div>
+      <div class="switcher-links" data-switcher-links>
+        ${renderPreviewCards(initialApp)}
+      </div>
+      <div class="dock" role="tablist" aria-label="Applications">
+        ${cfg.switcherApps
+          .map(
+            (app) => `<button type="button" role="tab" aria-selected="${app.id === activeId}" class="dock-btn ${app.id === activeId ? 'active' : ''}" data-app="${escapeHtml(app.id)}" style="background:${escapeHtml(app.color)}" aria-label="${escapeHtml(app.name)}">
+              <span>${escapeHtml(app.glyph)}</span>
+              <span class="dock-tooltip">${escapeHtml(app.name)}</span>
+            </button>`
+          )
+          .join('')}
+      </div>
+    `;
+
+    const linksWrap = switcherEl.querySelector('[data-switcher-links]');
+    const labelEl = switcherEl.querySelector('[data-switcher-label]');
+    const dockBtns = [...switcherEl.querySelectorAll('.dock-btn')];
+
+    const activateApp = (nextId, focusBtn = false) => {
+      if (nextId === activeId && !focusBtn) return;
+      activeId = nextId;
+      const app = cfg.switcherApps.find((a) => a.id === activeId) || cfg.switcherApps[0];
+      if (labelEl) labelEl.textContent = app.name;
+      if (linksWrap) {
+        linksWrap.style.animation = 'none';
+        void linksWrap.offsetWidth;
+        linksWrap.style.animation = '';
+        linksWrap.innerHTML = renderPreviewCards(app);
       }
+      dockBtns.forEach((b) => {
+        const isSel = b.dataset.app === activeId;
+        b.classList.toggle('active', isSel);
+        b.setAttribute('aria-selected', String(isSel));
+        if (isSel && focusBtn) b.focus();
+      });
     };
-    renderSwitcher();
+
+    dockBtns.forEach((btn, idx) => {
+      btn.addEventListener('mouseenter', () => activateApp(btn.dataset.app));
+      btn.addEventListener('click', () => activateApp(btn.dataset.app));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          activateApp(dockBtns[(idx + 1) % dockBtns.length].dataset.app, true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activateApp(dockBtns[(idx - 1 + dockBtns.length) % dockBtns.length].dataset.app, true);
+        }
+      });
+    });
   }
 
   // 05. The Product Inbox / Mail Tile — 2x1 (No artificial subscriber count)
