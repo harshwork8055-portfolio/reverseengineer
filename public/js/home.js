@@ -38,17 +38,10 @@ export async function initHome() {
   const introEl = document.querySelector('[data-tile="intro"]');
   if (introEl) {
     introEl.innerHTML = `
-      <div>
-        <span class="label">${escapeHtml(person.eyebrow)}</span>
-        <h1 class="intro-title" style="margin-top:10px">${escapeHtml(person.headline)}</h1>
-      </div>
+      <h1 class="intro-title">Harsh <span class="intro-muted">is an AI Product Manager &amp;</span> Product Builder <span class="intro-muted">in India</span></h1>
+      <hr class="intro-divider" />
       <div class="intro-copy">
         ${person.bioParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
-        <div style="display:flex;flex-wrap:wrap;gap:14px;padding-top:4px;font-size:14px;font-weight:600">
-          <a href="/projects/">Explore my projects →</a>
-          <a href="/writing/">Read my thinking →</a>
-          <a href="mailto:${escapeHtml(person.email)}?subject=${encodeURIComponent('Product Conversation')}">Get in touch →</a>
-        </div>
       </div>
     `;
   }
