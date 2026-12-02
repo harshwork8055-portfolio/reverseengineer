@@ -88,56 +88,94 @@ export async function initHome() {
     });
   }
 
-  // 03. Interactive Office Hours — 1x1 (Honest email-based booking)
+  // 03. Interactive Office Hours — 1x1 (3-state: Default -> Date Picker -> Requested + mailto)
   const officeEl = document.querySelector('[data-tile="office"]');
   if (officeEl) {
     const now = new Date();
     const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
     const dayNum = now.getDate();
     const slots = getNextWeekdays(3).map((d) => ({
-      date: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
-      time: 'Flexible (30 min)',
+      wk: d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase(),
+      num: d.getDate(),
+      shortLabel: d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }),
+      fullLabel: d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' }),
     }));
-    let selectedIdx = 0;
+
+    let mode = 'idle'; // 'idle' | 'pick' | 'requested'
+    let requestedSlot = null;
 
     const buildMailto = (slot) => {
       const subject = 'Product Conversation — Harsh Raj';
-      const body = `Hi Harsh,\n\nI'd like to book a 30-minute conversation.\n\nPreferred date: ${slot.date}\nPreferred time: ${slot.time}\nTopic:\n\nLooking forward to connecting.`;
+      const body = `Hi Harsh,\n\nI'd like to book a 30-minute conversation.\n\nPreferred date: ${slot ? slot.fullLabel : ''}\nPreferred time:\nTopic:\n\nLooking forward to connecting.`;
       return `mailto:${encodeURIComponent(person.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
 
     const renderOffice = () => {
-      const activeSlot = slots[selectedIdx];
-      officeEl.innerHTML = `
-        <div>
-          <div class="cal-head">
+      let cardHtml = '';
+      if (mode === 'idle') {
+        cardHtml = `
+          <button type="button" class="cal-open-card" data-open-slots>
+            <div class="cal-open-title">Open slot · 30 min</div>
+            <div class="cal-open-sub">Book it →</div>
+          </button>
+        `;
+      } else if (mode === 'pick') {
+        cardHtml = `
+          <div class="cal-open-card">
             <div>
-              <div class="cal-day">${escapeHtml(dayName)}</div>
-              <div class="cal-date">${dayNum}</div>
+              <div class="cal-open-title">Open slot · 30 min</div>
+              <div class="cal-open-sub">Pick a preferred day</div>
             </div>
-            <a href="${buildMailto(activeSlot)}" class="tile-circle-btn" aria-label="Book via Email">${ICONS.arrowUpRight}</a>
+            <div class="cal-day-grid">
+              ${slots
+                .map(
+                  (s, i) => `<a class="cal-day-pill" href="${buildMailto(s)}" data-pick-day="${i}">
+                    <span class="cal-day-pill-wk">${escapeHtml(s.wk)}</span>
+                    <span class="cal-day-pill-num">${s.num}</span>
+                  </a>`
+                )
+                .join('')}
+            </div>
           </div>
-          <div class="small" style="font-size:12px;margin-top:6px">${escapeHtml(person.officeHours.subtitle)}</div>
+        `;
+      } else if (mode === 'requested' && requestedSlot) {
+        cardHtml = `
+          <button type="button" class="cal-open-card" data-open-slots title="Pick another day">
+            <div class="cal-requested">
+              <div>
+                <div class="cal-open-title">${escapeHtml(requestedSlot.shortLabel)} requested</div>
+                <div class="cal-open-sub">Harsh will reply by email</div>
+              </div>
+              <span class="cal-check">✓</span>
+            </div>
+          </button>
+        `;
+      }
+
+      officeEl.innerHTML = `
+        <div class="cal-head">
+          <div>
+            <div class="cal-day">${escapeHtml(dayName)}</div>
+            <div class="cal-date">${dayNum}</div>
+          </div>
+          <a href="${buildMailto(requestedSlot || slots[0])}" class="tile-circle-btn" aria-label="Book via Email">${ICONS.arrowUpRight}</a>
         </div>
-        <div class="cal-slots">
-          ${slots
-            .map(
-              (s, i) => `<button type="button" class="cal-slot ${i === selectedIdx ? 'selected' : ''}" data-slot="${i}">
-                <span class="cal-slot-left"><span class="cal-bar"></span><span>${escapeHtml(s.date)}</span></span>
-                <span class="cal-pill">30 min</span>
-              </button>`
-            )
-            .join('')}
-        </div>
-        <div class="cal-book-row">
-          <span class="label" style="font-size:10px">${escapeHtml(activeSlot.date)} · ${escapeHtml(activeSlot.time)}</span>
-          <a class="cal-book-btn" href="${buildMailto(activeSlot)}">Book via Email</a>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${cardHtml}
+          <div class="small" style="font-size:12px">${escapeHtml(person.officeHours.subtitle)}</div>
         </div>
       `;
-      officeEl.querySelectorAll('[data-slot]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedIdx = Number(btn.dataset.slot);
-          renderOffice();
+
+      officeEl.querySelector('[data-open-slots]')?.addEventListener('click', () => {
+        mode = 'pick';
+        renderOffice();
+      });
+
+      officeEl.querySelectorAll('[data-pick-day]').forEach((a) => {
+        a.addEventListener('click', () => {
+          requestedSlot = slots[Number(a.dataset.pickDay)];
+          mode = 'requested';
+          setTimeout(renderOffice, 80);
         });
       });
     };
