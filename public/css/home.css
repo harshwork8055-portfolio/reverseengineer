@@ -414,9 +414,12 @@
   transition: transform 0.22s ease-in-out, border-color 0.22s ease-in-out;
 }
 
-.switcher-link:hover {
+.switcher-link:hover,
+.switcher-link:focus-visible {
   transform: translateY(-2px);
-  border-color: var(--outline);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 8px 20px rgba(47, 208, 138, 0.14);
+  outline: none;
 }
 
 .switcher-link-title {

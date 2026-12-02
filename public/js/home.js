@@ -1,5 +1,5 @@
 import { loadConfig, escapeHtml, readStorage, writeStorage } from './utils.js';
-import { playChime } from './audio.js';
+import { playChime, playClick } from './audio.js';
 import { ICONS, AVATAR_PIXEL_SVG, AVATAR_MEMOJI_SVG, getPhotoScene } from './icons.js';
 
 function getNextWeekdays(count = 3) {
@@ -283,6 +283,7 @@ export async function initHome() {
     const activateApp = (nextId, focusBtn = false) => {
       if (nextId === activeId && !focusBtn) return;
       activeId = nextId;
+      playClick();
       const app = cfg.switcherApps.find((a) => a.id === activeId) || cfg.switcherApps[0];
       if (labelEl) labelEl.textContent = app.name;
       if (linksWrap) {
