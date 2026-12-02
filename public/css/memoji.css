@@ -1,8 +1,61 @@
-/* Apple Intelligence Siri Morph Animation */
+/* Interactive Avatar + Apple Intelligence Gradient Border */
 @property --siri-spin {
   syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
+}
+
+.tile--avatar {
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.28s ease-in-out, box-shadow 0.28s ease-in-out;
+}
+
+.tile--avatar:hover {
+  box-shadow: 0 12px 32px rgba(141, 159, 255, 0.22);
+}
+
+.avatar-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+.avatar-img.active {
+  opacity: 1;
+}
+
+.tile--avatar:hover .avatar-img.active {
+  transform: scale(1.03);
+}
+
+.avatar-speech {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 4;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(18, 18, 24, 0.78);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
 }
 
 .siri-pill {
@@ -21,19 +74,22 @@
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
-  transition: transform 0.2s var(--ease-spring);
+  transition: transform 0.24s ease-in-out, background 0.24s ease-in-out, border-color 0.24s ease-in-out;
 }
 
+.tile--avatar:hover .siri-pill,
 .siri-pill:hover {
-  transform: scale(1.05);
+  transform: scale(1.04);
+  background: rgba(24, 24, 34, 0.94);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
-.tile--avatar.siri-active::before {
+.tile--avatar::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: var(--radius);
-  padding: 3px;
+  padding: 2.5px;
   background: conic-gradient(
     from var(--siri-spin),
     #bc82f3,
@@ -47,9 +103,16 @@
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: siri-rotate 2.4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.28s ease-in-out;
   z-index: 5;
   pointer-events: none;
+}
+
+.tile--avatar:hover::before,
+.tile--avatar.siri-active::before {
+  opacity: 1;
+  animation: siri-rotate 3s linear infinite;
 }
 
 @keyframes siri-rotate {
@@ -58,25 +121,15 @@
   }
 }
 
-.siri-prompt-bar {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 56px;
-  z-index: 4;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: rgba(18, 18, 24, 0.85);
-  backdrop-filter: blur(12px);
-  color: #ffffff;
-  font-size: 12px;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.25s, transform 0.25s;
-  pointer-events: none;
-}
-
-.siri-prompt-bar.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  .tile--avatar,
+  .avatar-img,
+  .siri-pill,
+  .tile--avatar::before {
+    transition: none;
+    animation: none;
+  }
+  .tile--avatar:hover .avatar-img.active {
+    transform: none;
+  }
 }

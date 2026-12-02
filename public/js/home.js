@@ -46,79 +46,109 @@ export async function initHome() {
     `;
   }
 
-  // 02. Avatar / Siri Memoji — 1x1
+  // 02. Interactive Avatar — 1x1 (Default: Pixel-art, Alternate: 3D Memoji)
   const avatarTile = document.querySelector('[data-tile="avatar"]');
   if (avatarTile) {
-    let isMemoji = readStorage('sam-look') !== 'pixel';
-    const renderAvatar = () => {
-      const art = avatarTile.querySelector('.avatar-art');
-      if (art) {
-        art.innerHTML = isMemoji
-          ? `<img src="/assets/profile.jpg" alt="${escapeHtml(person.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block" />`
-          : AVATAR_PIXEL_SVG;
+    let isMemoji = readStorage('sam-look') === 'memoji';
+    let hasToggled = false;
+    const pixelImg = avatarTile.querySelector('[data-avatar="pixel"]');
+    const memojiImg = avatarTile.querySelector('[data-avatar="memoji"]');
+    const siriBtn = avatarTile.querySelector('.siri-pill');
+    const stage = avatarTile.querySelector('.avatar-stage');
+
+    const syncAvatar = () => {
+      pixelImg?.classList.toggle('active', !isMemoji);
+      memojiImg?.classList.toggle('active', isMemoji);
+      if (siriBtn) {
+        siriBtn.textContent = isMemoji
+          ? '✨ Back to pixel art'
+          : hasToggled
+            ? '✨ View Memoji'
+            : '✨ Change my look';
       }
     };
-    renderAvatar();
+    syncAvatar();
 
-    const siriBtn = avatarTile.querySelector('.siri-pill');
-    const promptBar = avatarTile.querySelector('.siri-prompt-bar');
-    siriBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
+    const toggleLook = () => {
+      hasToggled = true;
       avatarTile.classList.add('siri-active');
       playChime(523.25, 987.77);
-      if (promptBar) {
-        promptBar.textContent = isMemoji ? '“Switch back to Pixel Art”' : '“Turn me into a Memoji”';
-        promptBar.classList.add('visible');
+      isMemoji = !isMemoji;
+      writeStorage('sam-look', isMemoji ? 'memoji' : 'pixel');
+      syncAvatar();
+      setTimeout(() => avatarTile.classList.remove('siri-active'), 900);
+    };
+
+    stage?.addEventListener('click', toggleLook);
+    stage?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleLook();
       }
-      setTimeout(() => {
-        isMemoji = !isMemoji;
-        writeStorage('sam-look', isMemoji ? 'memoji' : 'pixel');
-        renderAvatar();
-        avatarTile.classList.remove('siri-active');
-        promptBar?.classList.remove('visible');
-      }, 1100);
     });
   }
 
-  // 03. Office Hours — 1x1
+  // 03. Interactive Office Hours — 1x1 (Honest email-based booking)
   const officeEl = document.querySelector('[data-tile="office"]');
   if (officeEl) {
     const now = new Date();
     const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
     const dayNum = now.getDate();
-    const slots = getNextWeekdays(3);
-    const mailHref = `mailto:${encodeURIComponent(person.email)}?subject=${encodeURIComponent('Product Conversation')}`;
-    officeEl.innerHTML = `
-      <div>
-        <div class="cal-head">
-          <div>
-            <div class="cal-day">${escapeHtml(dayName)}</div>
-            <div class="cal-date">${dayNum}</div>
+    const slots = getNextWeekdays(3).map((d) => ({
+      date: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
+      time: 'Flexible (30 min)',
+    }));
+    let selectedIdx = 0;
+
+    const buildMailto = (slot) => {
+      const subject = 'Product Conversation — Harsh Raj';
+      const body = `Hi Harsh,\n\nI'd like to book a 30-minute conversation.\n\nPreferred date: ${slot.date}\nPreferred time: ${slot.time}\nTopic:\n\nLooking forward to connecting.`;
+      return `mailto:${encodeURIComponent(person.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+
+    const renderOffice = () => {
+      const activeSlot = slots[selectedIdx];
+      officeEl.innerHTML = `
+        <div>
+          <div class="cal-head">
+            <div>
+              <div class="cal-day">${escapeHtml(dayName)}</div>
+              <div class="cal-date">${dayNum}</div>
+            </div>
+            <a href="${buildMailto(activeSlot)}" class="tile-circle-btn" aria-label="Book via Email">${ICONS.arrowUpRight}</a>
           </div>
-          <a href="${mailHref}" class="cal-pill" style="text-decoration:none">${escapeHtml(person.officeHours.helpedCount)}</a>
+          <div class="small" style="font-size:12px;margin-top:6px">${escapeHtml(person.officeHours.subtitle)}</div>
         </div>
-        <div class="small" style="font-size:12px;margin-top:6px">${escapeHtml(person.officeHours.subtitle)}</div>
-      </div>
-      <div class="cal-slots">
-        ${slots
-          .map((d) => {
-            const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-            const slotMail = `mailto:${encodeURIComponent(person.email)}?subject=${encodeURIComponent('Product Conversation — ' + label)}`;
-            return `<a class="cal-slot" href="${slotMail}">
-              <span class="cal-slot-left"><span class="cal-bar"></span><span>${escapeHtml(label)}</span></span>
-              <span class="cal-pill">${escapeHtml(person.officeHours.duration)}</span>
-            </a>`;
-          })
-          .join('')}
-      </div>
-    `;
+        <div class="cal-slots">
+          ${slots
+            .map(
+              (s, i) => `<button type="button" class="cal-slot ${i === selectedIdx ? 'selected' : ''}" data-slot="${i}">
+                <span class="cal-slot-left"><span class="cal-bar"></span><span>${escapeHtml(s.date)}</span></span>
+                <span class="cal-pill">30 min</span>
+              </button>`
+            )
+            .join('')}
+        </div>
+        <div class="cal-book-row">
+          <span class="label" style="font-size:10px">${escapeHtml(activeSlot.date)} · ${escapeHtml(activeSlot.time)}</span>
+          <a class="cal-book-btn" href="${buildMailto(activeSlot)}">Book via Email</a>
+        </div>
+      `;
+      officeEl.querySelectorAll('[data-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedIdx = Number(btn.dataset.slot);
+          renderOffice();
+        });
+      });
+    };
+    renderOffice();
   }
 
-  // 04. Where to Find Me / App Switcher — 2x1
+  // 04. Interactive Application Dock — 2x1
   const switcherEl = document.querySelector('[data-tile="switcher"]');
   if (switcherEl) {
-    let activeId = cfg.switcherApps[0]?.id;
-    const renderSwitcher = () => {
+    let activeId = cfg.switcherApps[0]?.id || 'linkedin';
+    const renderSwitcher = (focusAppId = null) => {
       const activeApp = cfg.switcherApps.find((a) => a.id === activeId) || cfg.switcherApps[0];
       switcherEl.innerHTML = `
         <div class="switcher-head">
@@ -128,7 +158,7 @@ export async function initHome() {
           </div>
           <span class="label">${escapeHtml(activeApp.name)}</span>
         </div>
-        <div class="switcher-links" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div class="switcher-links">
           ${activeApp.links
             .map((l) =>
               l.url
@@ -136,27 +166,49 @@ export async function initHome() {
                     <span class="switcher-link-title">${escapeHtml(l.title)}</span>
                     <span class="switcher-link-meta">${escapeHtml(l.meta)} ↗</span>
                   </a>`
-                : `<div class="switcher-link" style="opacity:.82;cursor:default">
+                : `<div class="switcher-link" style="opacity:.86;cursor:default">
                     <span class="switcher-link-title">${escapeHtml(l.title)}</span>
                     <span class="switcher-link-meta">${escapeHtml(l.meta)}</span>
                   </div>`
             )
             .join('')}
         </div>
-        <div class="dock">
+        <div class="dock" role="tablist" aria-label="Applications">
           ${cfg.switcherApps
             .map(
-              (app) => `<button class="dock-btn ${app.id === activeId ? 'active' : ''}" data-app="${escapeHtml(app.id)}" style="background:${escapeHtml(app.color)}" title="${escapeHtml(app.name)}">${escapeHtml(app.glyph)}</button>`
+              (app) => `<button type="button" role="tab" aria-selected="${app.id === activeId}" class="dock-btn ${app.id === activeId ? 'active' : ''}" data-app="${escapeHtml(app.id)}" style="background:${escapeHtml(app.color)}" aria-label="${escapeHtml(app.name)}">
+                <span>${escapeHtml(app.glyph)}</span>
+                <span class="dock-tooltip">${escapeHtml(app.name)}</span>
+              </button>`
             )
             .join('')}
         </div>
       `;
-      switcherEl.querySelectorAll('.dock-btn').forEach((btn) => {
+
+      const dockBtns = [...switcherEl.querySelectorAll('.dock-btn')];
+      dockBtns.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
           activeId = btn.dataset.app;
-          renderSwitcher();
+          renderSwitcher(activeId);
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = dockBtns[(idx + 1) % dockBtns.length];
+            activeId = next.dataset.app;
+            renderSwitcher(activeId);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = dockBtns[(idx - 1 + dockBtns.length) % dockBtns.length];
+            activeId = prev.dataset.app;
+            renderSwitcher(activeId);
+          }
         });
       });
+
+      if (focusAppId) {
+        switcherEl.querySelector(`.dock-btn[data-app="${focusAppId}"]`)?.focus();
+      }
     };
     renderSwitcher();
   }

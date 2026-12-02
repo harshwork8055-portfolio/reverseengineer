@@ -24,8 +24,8 @@
     "officeHours": {
       "title": "Office Hours",
       "duration": "30 min",
-      "helpedCount": "Book a conversation",
-      "subtitle": "Open to conversations about products, AI and startups."
+      "helpedCount": "Book via email",
+      "subtitle": "Open for product, AI and startup conversations."
     }
   },
   "switcherApps": [
@@ -38,51 +38,17 @@
       "links": [
         {
           "title": "Professional updates",
-          "meta": "Profile URL pending",
+          "meta": "LinkedIn · URL pending",
           "url": ""
         },
         {
           "title": "Product experience",
-          "meta": "Profile URL pending",
+          "meta": "LinkedIn · URL pending",
           "url": ""
         },
         {
-          "title": "Career journey",
-          "meta": "Profile URL pending",
-          "url": ""
-        },
-        {
-          "title": "Product opinions",
-          "meta": "Profile URL pending",
-          "url": ""
-        }
-      ]
-    },
-    {
-      "id": "x",
-      "name": "X / Twitter",
-      "color": "#111116",
-      "glyph": "𝕏",
-      "url": "",
-      "links": [
-        {
-          "title": "AI observations",
-          "meta": "Profile URL pending",
-          "url": ""
-        },
-        {
-          "title": "Product thoughts",
-          "meta": "Profile URL pending",
-          "url": ""
-        },
-        {
-          "title": "Startup discussions",
-          "meta": "Profile URL pending",
-          "url": ""
-        },
-        {
-          "title": "Interesting ideas",
-          "meta": "Profile URL pending",
+          "title": "Career highlights",
+          "meta": "LinkedIn · URL pending",
           "url": ""
         }
       ]
@@ -95,23 +61,18 @@
       "url": "",
       "links": [
         {
-          "title": "Experiments",
-          "meta": "Profile URL pending",
+          "title": "AI experiments",
+          "meta": "GitHub · URL pending",
           "url": ""
         },
         {
-          "title": "AI workflows",
-          "meta": "Profile URL pending",
+          "title": "Automation projects",
+          "meta": "GitHub · URL pending",
           "url": ""
         },
         {
-          "title": "Technical projects",
-          "meta": "Profile URL pending",
-          "url": ""
-        },
-        {
-          "title": "Open-source contributions",
-          "meta": "Profile URL pending",
+          "title": "Technical explorations",
+          "meta": "GitHub · URL pending",
           "url": ""
         }
       ]
@@ -125,51 +86,65 @@
       "links": [
         {
           "title": "Product frameworks",
-          "meta": "Profile URL pending",
+          "meta": "Notion · URL pending",
           "url": ""
         },
         {
           "title": "Research notes",
-          "meta": "Profile URL pending",
-          "url": ""
-        },
-        {
-          "title": "Planning resources",
-          "meta": "Profile URL pending",
+          "meta": "Notion · URL pending",
           "url": ""
         },
         {
           "title": "Knowledge library",
-          "meta": "Profile URL pending",
+          "meta": "Notion · URL pending",
           "url": ""
         }
       ]
     },
     {
-      "id": "figma",
-      "name": "Figma",
-      "color": "#a259ff",
-      "glyph": "F",
+      "id": "substack",
+      "name": "Substack",
+      "color": "#ff6719",
+      "glyph": "S",
       "url": "",
       "links": [
         {
-          "title": "Product explorations",
-          "meta": "Profile URL pending",
+          "title": "Latest articles",
+          "meta": "Substack · URL pending",
           "url": ""
         },
         {
-          "title": "Wireframes",
-          "meta": "Profile URL pending",
+          "title": "Product observations",
+          "meta": "Substack · URL pending",
           "url": ""
         },
         {
-          "title": "Product concepts",
-          "meta": "Profile URL pending",
+          "title": "AI experiments",
+          "meta": "Substack · URL pending",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "color": "#1db954",
+      "glyph": "♫",
+      "url": "",
+      "links": [
+        {
+          "title": "Deep Work",
+          "meta": "Spotify · URL pending",
           "url": ""
         },
         {
-          "title": "Design experiments",
-          "meta": "Profile URL pending",
+          "title": "Builder's Playlist",
+          "meta": "Spotify · URL pending",
+          "url": ""
+        },
+        {
+          "title": "Weekend Mode",
+          "meta": "Spotify · URL pending",
           "url": ""
         }
       ]

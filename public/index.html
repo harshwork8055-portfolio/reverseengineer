@@ -42,15 +42,11 @@
       <section class="tile tile--intro span-2x2" data-tile="intro"></section>
 
       <section class="tile tile--avatar" data-tile="avatar">
-        <div class="avatar-stage">
-          <div class="avatar-art"></div>
-          <div class="avatar-photo-badge">
-            <span style="font-size:28px">👋</span>
-            <span class="label" style="color:#fff">Hey, I'm Harsh.</span>
-          </div>
-          <div style="position:absolute;left:14px;bottom:16px;z-index:4;padding:5px 10px;border-radius:999px;background:rgba(18,18,24,0.72);color:#fff;font-size:12px;font-weight:600">Hey, I'm Harsh.</div>
-          <div class="siri-prompt-bar"></div>
-          <button class="siri-pill" type="button">✨ Ask Siri</button>
+        <div class="avatar-stage" role="button" tabindex="0" aria-label="Toggle portrait look">
+          <img class="avatar-img active" data-avatar="pixel" src="/assets/profile-pixel.jpg" alt="Harsh Raj pixel-art portrait" />
+          <img class="avatar-img" data-avatar="memoji" src="/assets/profile.jpg" alt="Harsh Raj 3D Memoji portrait" />
+          <div class="avatar-speech">Hey, I'm Harsh.</div>
+          <button class="siri-pill" type="button">✨ Change my look</button>
         </div>
       </section>
 

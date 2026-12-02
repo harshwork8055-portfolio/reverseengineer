@@ -202,20 +202,49 @@
 }
 
 .cal-slot {
+  width: 100%;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--line);
   font-size: 13px;
-  transition: transform 0.2s var(--ease-spring), border-color 0.2s;
+  transition: transform 0.22s ease-in-out, border-color 0.22s ease-in-out, background 0.22s ease-in-out;
 }
 
 .cal-slot:hover {
   transform: translateY(-1px);
   border-color: var(--sys-green);
+}
+
+.cal-slot.selected {
+  border-color: var(--sys-green);
+  background: rgba(48, 209, 88, 0.12);
+}
+
+.cal-book-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cal-book-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--sys-green);
+  color: #0b0b0c;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.2s ease-in-out, opacity 0.2s;
+}
+
+.cal-book-btn:hover {
+  transform: scale(1.03);
 }
 
 .cal-slot-left {
@@ -251,11 +280,36 @@
   justify-content: space-between;
 }
 
+@keyframes dockFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .switcher-links {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 14px 0;
+  animation: dockFadeUp 0.26s ease-in-out;
+}
+
+@media (max-width: 640px) {
+  .switcher-links {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 4px;
+  }
+  .switcher-link {
+    min-width: 170px;
+    scroll-snap-align: start;
+  }
 }
 
 .switcher-link {
@@ -267,7 +321,7 @@
   background: var(--card);
   border: 1px solid var(--line);
   min-height: 92px;
-  transition: transform 0.2s var(--ease-spring), border-color 0.2s;
+  transition: transform 0.22s ease-in-out, border-color 0.22s ease-in-out;
 }
 
 .switcher-link:hover {
@@ -299,6 +353,8 @@
   background: var(--card);
   border: 1px solid var(--line);
   align-self: center;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .dock-btn {
@@ -313,11 +369,19 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: transform 0.22s var(--ease-spring);
+  flex-shrink: 0;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: transform 0.22s ease-in-out, outline-color 0.22s ease-in-out;
 }
 
-.dock-btn:hover {
-  transform: translateY(-4px) scale(1.08);
+.dock-btn:hover,
+.dock-btn:focus-visible {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.dock-btn.active {
+  outline-color: var(--accent);
 }
 
 .dock-btn.active::after {
@@ -328,6 +392,41 @@
   height: 5px;
   border-radius: 50%;
   background: var(--text);
+}
+
+.dock-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(18, 18, 24, 0.92);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.dock-btn:hover .dock-tooltip,
+.dock-btn:focus-visible .dock-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switcher-links,
+  .switcher-link,
+  .dock-btn,
+  .dock-tooltip,
+  .cal-slot,
+  .cal-book-btn {
+    animation: none;
+    transition: none;
+  }
 }
 
 /* Newsletter / Mail Tile */

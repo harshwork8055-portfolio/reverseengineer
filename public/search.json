@@ -235,160 +235,120 @@
     "g": "Links",
     "t": "Professional updates",
     "u": "",
-    "s": "LinkedIn · Profile URL pending",
-    "w": "LinkedIn Profile URL pending Professional updates",
+    "s": "LinkedIn · LinkedIn · URL pending",
+    "w": "LinkedIn LinkedIn · URL pending Professional updates",
     "i": "link"
   },
   {
     "g": "Links",
     "t": "Product experience",
     "u": "",
-    "s": "LinkedIn · Profile URL pending",
-    "w": "LinkedIn Profile URL pending Product experience",
+    "s": "LinkedIn · LinkedIn · URL pending",
+    "w": "LinkedIn LinkedIn · URL pending Product experience",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Career journey",
+    "t": "Career highlights",
     "u": "",
-    "s": "LinkedIn · Profile URL pending",
-    "w": "LinkedIn Profile URL pending Career journey",
+    "s": "LinkedIn · LinkedIn · URL pending",
+    "w": "LinkedIn LinkedIn · URL pending Career highlights",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Product opinions",
+    "t": "AI experiments",
     "u": "",
-    "s": "LinkedIn · Profile URL pending",
-    "w": "LinkedIn Profile URL pending Product opinions",
+    "s": "GitHub · GitHub · URL pending",
+    "w": "GitHub GitHub · URL pending AI experiments",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "AI observations",
+    "t": "Automation projects",
     "u": "",
-    "s": "X / Twitter · Profile URL pending",
-    "w": "X / Twitter Profile URL pending AI observations",
+    "s": "GitHub · GitHub · URL pending",
+    "w": "GitHub GitHub · URL pending Automation projects",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Product thoughts",
+    "t": "Technical explorations",
     "u": "",
-    "s": "X / Twitter · Profile URL pending",
-    "w": "X / Twitter Profile URL pending Product thoughts",
-    "i": "link"
-  },
-  {
-    "g": "Links",
-    "t": "Startup discussions",
-    "u": "",
-    "s": "X / Twitter · Profile URL pending",
-    "w": "X / Twitter Profile URL pending Startup discussions",
-    "i": "link"
-  },
-  {
-    "g": "Links",
-    "t": "Interesting ideas",
-    "u": "",
-    "s": "X / Twitter · Profile URL pending",
-    "w": "X / Twitter Profile URL pending Interesting ideas",
-    "i": "link"
-  },
-  {
-    "g": "Links",
-    "t": "Experiments",
-    "u": "",
-    "s": "GitHub · Profile URL pending",
-    "w": "GitHub Profile URL pending Experiments",
-    "i": "link"
-  },
-  {
-    "g": "Links",
-    "t": "AI workflows",
-    "u": "",
-    "s": "GitHub · Profile URL pending",
-    "w": "GitHub Profile URL pending AI workflows",
-    "i": "link"
-  },
-  {
-    "g": "Links",
-    "t": "Technical projects",
-    "u": "",
-    "s": "GitHub · Profile URL pending",
-    "w": "GitHub Profile URL pending Technical projects",
-    "i": "link"
-  },
-  {
-    "g": "Links",
-    "t": "Open-source contributions",
-    "u": "",
-    "s": "GitHub · Profile URL pending",
-    "w": "GitHub Profile URL pending Open-source contributions",
+    "s": "GitHub · GitHub · URL pending",
+    "w": "GitHub GitHub · URL pending Technical explorations",
     "i": "link"
   },
   {
     "g": "Links",
     "t": "Product frameworks",
     "u": "",
-    "s": "Notion · Profile URL pending",
-    "w": "Notion Profile URL pending Product frameworks",
+    "s": "Notion · Notion · URL pending",
+    "w": "Notion Notion · URL pending Product frameworks",
     "i": "link"
   },
   {
     "g": "Links",
     "t": "Research notes",
     "u": "",
-    "s": "Notion · Profile URL pending",
-    "w": "Notion Profile URL pending Research notes",
-    "i": "link"
-  },
-  {
-    "g": "Links",
-    "t": "Planning resources",
-    "u": "",
-    "s": "Notion · Profile URL pending",
-    "w": "Notion Profile URL pending Planning resources",
+    "s": "Notion · Notion · URL pending",
+    "w": "Notion Notion · URL pending Research notes",
     "i": "link"
   },
   {
     "g": "Links",
     "t": "Knowledge library",
     "u": "",
-    "s": "Notion · Profile URL pending",
-    "w": "Notion Profile URL pending Knowledge library",
+    "s": "Notion · Notion · URL pending",
+    "w": "Notion Notion · URL pending Knowledge library",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Product explorations",
+    "t": "Latest articles",
     "u": "",
-    "s": "Figma · Profile URL pending",
-    "w": "Figma Profile URL pending Product explorations",
+    "s": "Substack · Substack · URL pending",
+    "w": "Substack Substack · URL pending Latest articles",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Wireframes",
+    "t": "Product observations",
     "u": "",
-    "s": "Figma · Profile URL pending",
-    "w": "Figma Profile URL pending Wireframes",
+    "s": "Substack · Substack · URL pending",
+    "w": "Substack Substack · URL pending Product observations",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Product concepts",
+    "t": "AI experiments",
     "u": "",
-    "s": "Figma · Profile URL pending",
-    "w": "Figma Profile URL pending Product concepts",
+    "s": "Substack · Substack · URL pending",
+    "w": "Substack Substack · URL pending AI experiments",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Design experiments",
+    "t": "Deep Work",
     "u": "",
-    "s": "Figma · Profile URL pending",
-    "w": "Figma Profile URL pending Design experiments",
+    "s": "Spotify · Spotify · URL pending",
+    "w": "Spotify Spotify · URL pending Deep Work",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Builder's Playlist",
+    "u": "",
+    "s": "Spotify · Spotify · URL pending",
+    "w": "Spotify Spotify · URL pending Builder's Playlist",
+    "i": "link"
+  },
+  {
+    "g": "Links",
+    "t": "Weekend Mode",
+    "u": "",
+    "s": "Spotify · Spotify · URL pending",
+    "w": "Spotify Spotify · URL pending Weekend Mode",
     "i": "link"
   }
 ]
