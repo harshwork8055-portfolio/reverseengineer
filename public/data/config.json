@@ -214,8 +214,8 @@
     {
       "id": "c1",
       "type": "card",
-      "x": 16,
-      "y": 20,
+      "x": 24,
+      "y": 78,
       "year": "Jun–Jul 2024",
       "title": "Product Management Intern",
       "org": "Spring Money"
@@ -223,8 +223,8 @@
     {
       "id": "c2",
       "type": "card",
-      "x": 200,
-      "y": 20,
+      "x": 228,
+      "y": 78,
       "year": "Jan–Jun 2025",
       "title": "Product Management Intern",
       "org": "GoSats"
@@ -232,8 +232,8 @@
     {
       "id": "c3",
       "type": "card",
-      "x": 384,
-      "y": 20,
+      "x": 432,
+      "y": 78,
       "year": "Jul–Sep 2025",
       "title": "Associate PM Trainee",
       "org": "HelioAI"
@@ -241,8 +241,8 @@
     {
       "id": "c4",
       "type": "card",
-      "x": 568,
-      "y": 20,
+      "x": 636,
+      "y": 78,
       "year": "Aug 2025–Present",
       "title": "Associate Product Manager",
       "org": "HCL GUVI"
@@ -250,40 +250,64 @@
     {
       "id": "s1",
       "type": "sticky",
-      "x": 24,
-      "y": 136,
-      "text": "Scaled a hackathon platform from zero to 500K+ users.",
+      "x": 32,
+      "y": 286,
+      "text": "~30% engagement improvement on Loan Assist.",
       "paper": "yellow"
     },
     {
       "id": "s2",
       "type": "sticky",
-      "x": 182,
-      "y": 136,
-      "text": "Supported 200+ hackathons and 200K+ participants.",
-      "paper": "green"
-    },
-    {
-      "id": "s3",
-      "type": "sticky",
-      "x": 340,
-      "y": 136,
+      "x": 236,
+      "y": 286,
       "text": "Launched Gold SIP, generating ₹50L+ in first-month investments.",
       "paper": "blue"
     },
     {
+      "id": "s3",
+      "type": "sticky",
+      "x": 236,
+      "y": 388,
+      "text": "75%+ MoM retention on recurring Gold SIP.",
+      "paper": "orange"
+    },
+    {
       "id": "s4",
       "type": "sticky",
-      "x": 498,
-      "y": 136,
-      "text": "Acquired 1,000+ users for AI Resume Builder in first 2 months.",
-      "paper": "pink"
+      "x": 440,
+      "y": 286,
+      "text": "10+ competitor benchmarks & 50+ prototype screens.",
+      "paper": "purple"
     },
     {
       "id": "s5",
       "type": "sticky",
-      "x": 656,
-      "y": 136,
+      "x": 644,
+      "y": 286,
+      "text": "Scaled hackathon platform from zero to 500K+ users.",
+      "paper": "yellow"
+    },
+    {
+      "id": "s6",
+      "type": "sticky",
+      "x": 644,
+      "y": 388,
+      "text": "Supported 200+ hackathons & 200K+ participants.",
+      "paper": "green"
+    },
+    {
+      "id": "s7",
+      "type": "sticky",
+      "x": 824,
+      "y": 388,
+      "text": "Acquired 1,000+ users for AI Resume Builder in first 2 months.",
+      "paper": "pink"
+    },
+    {
+      "id": "s8",
+      "type": "sticky",
+      "x": 824,
+      "y": 286,
       "text": "Independent: Orderly (SaaS) & ProjectSet (AI automation)",
       "paper": "purple"
     }

@@ -1,6 +1,6 @@
 import { loadConfig, escapeHtml, readJSON, writeJSON, removeStorage } from './utils.js';
 
-const SAVE_KEY = 'freeform-board-v2';
+const SAVE_KEY = 'freeform-board-v3';
 const PAPERS = ['yellow', 'green', 'blue', 'pink', 'purple', 'orange'];
 const ORG_COLORS = {
   'Spring Money': '#007aff',
@@ -22,12 +22,7 @@ const FF_ICONS = {
 };
 
 function defaultNodes(cfg) {
-  return structuredClone(cfg.careerTimeline).map((n, i) => {
-    if (n.type === 'card') {
-      return { ...n, x: 24 + i * 204, y: 88 };
-    }
-    return { ...n, x: 28 + (i - 4) * 168, y: 290 };
-  });
+  return structuredClone(cfg.careerTimeline);
 }
 
 export async function initFreeform() {
