@@ -564,7 +564,7 @@ export async function initHome() {
           <a class="contact-btn" href="mailto:${escapeHtml(person.email)}">${ICONS.mail}<span>Mail</span></a>
           ${
             person.socials.linkedin
-              ? `<a class="contact-btn" href="${escapeHtml(person.socials.linkedin)}" target="_blank" rel="noopener" title="New LinkedIn — my original account got hacked in a very funny way!">${ICONS.linkedin}<span>LinkedIn</span></a>`
+              ? `<a class="contact-btn" href="${escapeHtml(person.socials.linkedin)}" target="_blank" rel="noopener" title="New LinkedIn — my OG account got hacked and is probably endorsing bots for 'Synergy' now">${ICONS.linkedin}<span>LinkedIn</span></a>`
               : `<span class="contact-btn" style="opacity:.48;cursor:default" title="Profile URL pending">${ICONS.linkedin}<span>Pending</span></span>`
           }
           ${
