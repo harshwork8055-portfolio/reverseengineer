@@ -17,7 +17,7 @@
     "phone": "",
     "website": "",
     "socials": {
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/harsh-raj-8b351b36a/",
       "x": "",
       "github": ""
     },
@@ -34,22 +34,22 @@
       "name": "LinkedIn",
       "color": "#0a66c2",
       "glyph": "in",
-      "url": "",
+      "url": "https://www.linkedin.com/in/harsh-raj-8b351b36a/",
       "links": [
         {
-          "title": "Professional updates",
-          "meta": "LinkedIn · URL pending",
-          "url": ""
+          "title": "New LinkedIn Profile",
+          "meta": "OG account got hacked in a very funny way",
+          "url": "https://www.linkedin.com/in/harsh-raj-8b351b36a/"
         },
         {
           "title": "Product experience",
-          "meta": "LinkedIn · URL pending",
-          "url": ""
+          "meta": "LinkedIn",
+          "url": "https://www.linkedin.com/in/harsh-raj-8b351b36a/"
         },
         {
           "title": "Career highlights",
-          "meta": "LinkedIn · URL pending",
-          "url": ""
+          "meta": "LinkedIn",
+          "url": "https://www.linkedin.com/in/harsh-raj-8b351b36a/"
         }
       ]
     },

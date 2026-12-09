@@ -562,8 +562,16 @@ export async function initHome() {
         <button class="ff-btn" data-copy-email style="width:100%;margin-bottom:10px;padding:9px 12px">${escapeHtml(person.email)} · Copy</button>
         <div class="contact-actions">
           <a class="contact-btn" href="mailto:${escapeHtml(person.email)}">${ICONS.mail}<span>Mail</span></a>
-          <span class="contact-btn" style="opacity:.48;cursor:default" title="Profile URL pending">${ICONS.linkedin}<span>Pending</span></span>
-          <span class="contact-btn" style="opacity:.48;cursor:default" title="Profile URL pending">${ICONS.x}<span>Pending</span></span>
+          ${
+            person.socials.linkedin
+              ? `<a class="contact-btn" href="${escapeHtml(person.socials.linkedin)}" target="_blank" rel="noopener" title="New LinkedIn — my original account got hacked in a very funny way!">${ICONS.linkedin}<span>LinkedIn</span></a>`
+              : `<span class="contact-btn" style="opacity:.48;cursor:default" title="Profile URL pending">${ICONS.linkedin}<span>Pending</span></span>`
+          }
+          ${
+            person.socials.x
+              ? `<a class="contact-btn" href="${escapeHtml(person.socials.x)}" target="_blank" rel="noopener">${ICONS.x}<span>X</span></a>`
+              : `<span class="contact-btn" style="opacity:.48;cursor:default" title="Profile URL pending">${ICONS.x}<span>Pending</span></span>`
+          }
           <a class="contact-btn" href="/assets/contact.vcf" download="harsh-raj.vcf">${ICONS.download}<span>vCard</span></a>
         </div>
       </div>
