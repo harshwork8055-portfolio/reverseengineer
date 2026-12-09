@@ -226,6 +226,13 @@ export async function initProjects() {
       .map(
         (p) => `<article class="archive-card" id="${escapeHtml(p.slug)}">
           <div>
+            ${
+              p.previewImage
+                ? `<div style="margin-bottom:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line)">
+                     <img src="${escapeHtml(p.previewImage)}" alt="${escapeHtml(p.title)}" style="width:100%;height:160px;object-fit:cover;object-position:top;display:block" loading="lazy" />
+                   </div>`
+                : ''
+            }
             <span class="label">${escapeHtml(p.company)} · ${escapeHtml(p.topic)}</span>
             <h2 style="margin:8px 0 4px;font-size:21px">${escapeHtml(p.title)}</h2>
             <div class="label" style="margin-bottom:10px">${escapeHtml(p.role)}</div>
@@ -233,6 +240,13 @@ export async function initProjects() {
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
               ${(p.outcomes || []).map((o) => `<span class="cal-pill">${escapeHtml(o)}</span>`).join('')}
             </div>
+            ${
+              p.links?.length
+                ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+                     ${p.links.map((l) => `<a class="pb-selfie-pill" href="${escapeHtml(l.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--sys-blue)">${escapeHtml(l.label)} ↗</a>`).join('')}
+                   </div>`
+                : ''
+            }
             ${
               p.press?.length
                 ? `<div style="margin-top:14px">

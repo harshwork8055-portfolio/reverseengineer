@@ -1098,6 +1098,16 @@
         "200K+ participants",
         "99.9% uptime"
       ],
+      "links": [
+        {
+          "label": "Live Platform",
+          "url": "https://www.guvi.in/mlp/india_AI_impact_buildathon"
+        },
+        {
+          "label": "Product Demo Video",
+          "url": "https://youtu.be/g99nV_lY9x0?si=30lQdSo-b5723cyT"
+        }
+      ],
       "sections": [
         "Problem and context",
         "User and institutional needs",
@@ -1164,15 +1174,22 @@
     },
     {
       "slug": "helioai",
-      "title": "HelioAI",
-      "company": "HelioAI",
+      "title": "YourLio AI (HelioAI)",
+      "company": "YourLio AI / HelioAI",
       "role": "Associate Product Manager Trainee",
       "topic": "AI SaaS / Shopify",
-      "summary": "Worked on a B2B AI-powered marketing platform for Shopify brands, exploring customer communication, RCS, helpdesk and AI workflows.",
+      "previewImage": "/assets/projects/yourlio-ai.jpg",
+      "summary": "Worked on a B2B AI-powered marketing platform for Shopify brands, exploring customer communication, email/RCS channels, helpdesk and AI workflows.",
       "outcomes": [
         "10+ competitor benchmarks",
         "50+ prototype screens",
         "AI customer workflows"
+      ],
+      "links": [
+        {
+          "label": "YourLio AI Channels",
+          "url": "https://yourlio.com/channels/email"
+        }
       ],
       "sections": [
         "Business context",
