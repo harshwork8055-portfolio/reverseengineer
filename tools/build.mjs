@@ -43,6 +43,16 @@ const searchEntries = [
     w: `${p.topic} ${p.title} ${p.role} ${p.company}`,
     i: 'projects',
   })),
+  ...config.projects.flatMap((p) =>
+    (p.press || []).map((m) => ({
+      g: 'Press',
+      t: `${p.title} — ${m.outlet}`,
+      u: m.url,
+      s: m.title,
+      w: `press media ${p.title} ${m.outlet} ${m.title}`,
+      i: 'link',
+    }))
+  ),
   ...config.careerTimeline
     .filter((c) => c.type === 'card')
     .map((c) => ({

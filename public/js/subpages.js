@@ -233,6 +233,16 @@ export async function initProjects() {
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
               ${(p.outcomes || []).map((o) => `<span class="cal-pill">${escapeHtml(o)}</span>`).join('')}
             </div>
+            ${
+              p.press?.length
+                ? `<div style="margin-top:14px">
+                     <div class="label" style="margin-bottom:6px">Press &amp; Media</div>
+                     <div style="display:flex;flex-wrap:wrap;gap:8px">
+                       ${p.press.map((m) => `<a class="pb-selfie-pill" href="${escapeHtml(m.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--sys-blue)">${escapeHtml(m.outlet)} ↗</a>`).join('')}
+                     </div>
+                   </div>`
+                : ''
+            }
           </div>
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
             <div class="label" style="margin-bottom:6px">Case study outline</div>
