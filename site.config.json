@@ -380,7 +380,7 @@
       "summary": "Worked on a hackathon platform used by educational institutions to organize and manage large-scale hackathons. Scaled from zero to 500K+ users, supporting 200+ hackathons and 200K+ participants.",
       "outcomes": ["500K+ users", "200+ hackathons", "200K+ participants", "99.9% uptime"],
       "links": [
-        { "label": "Live Platform", "url": "https://www.guvi.in/mlp/india_AI_impact_buildathon" },
+        { "label": "India AI Impact Buildathon (Event Hosted)", "url": "https://www.guvi.in/mlp/india_AI_impact_buildathon" },
         { "label": "Product Demo Video", "url": "https://youtu.be/g99nV_lY9x0?si=30lQdSo-b5723cyT" }
       ],
       "sections": ["Problem and context", "User and institutional needs", "Product architecture and workflows", "Prioritization and decisions", "Adoption and growth", "Operational scalability", "Results and lessons"]
