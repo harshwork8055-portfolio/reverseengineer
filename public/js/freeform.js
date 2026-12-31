@@ -1,12 +1,20 @@
 import { loadConfig, escapeHtml, readJSON, writeJSON, removeStorage } from './utils.js';
 
-const SAVE_KEY = 'freeform-board-v4';
+const SAVE_KEY = 'freeform-board-v5';
 const PAPERS = ['yellow', 'green', 'blue', 'pink', 'purple', 'orange'];
 const ORG_COLORS = {
   'Spring Money': '#007aff',
   GoSats: '#ff9500',
   HelioAI: '#af52de',
   'HCL GUVI': '#2fd08a',
+  ProjectSet: '#2563eb',
+};
+const ORG_LOGOS = {
+  'Spring Money': '/assets/logos/springmoney.png',
+  GoSats: '/assets/logos/gosats.png',
+  HelioAI: '/assets/logos/yourlio.png',
+  'HCL GUVI': '/assets/logos/guvi.png',
+  ProjectSet: '/assets/logos/projectset.png',
 };
 
 const FF_ICONS = {
@@ -100,7 +108,8 @@ export async function initFreeform() {
                 <span class="ff-track-pill" style="background:#007aff;width:196px">Spring Money · PM Intern</span>
                 <span class="ff-track-pill" style="background:#ff9500;width:196px">GoSats · PM Intern</span>
                 <span class="ff-track-pill" style="background:#af52de;width:196px">HelioAI · APM Trainee</span>
-                <span class="ff-track-pill" style="background:#1c7c54;width:240px">HCL GUVI · Associate PM</span>
+                <span class="ff-track-pill" style="background:#1c7c54;width:210px">HCL GUVI · Associate PM</span>
+                <span class="ff-track-pill" style="background:#2563eb;width:210px">ProjectSet · AI Product Builder</span>
               </div>
               <div class="ff-track-line">
                 <div class="ff-year-dot"><span>2024</span></div>
@@ -123,11 +132,16 @@ export async function initFreeform() {
                   return `<div class="ff-node ff-text-node ${selClass}" data-id="${escapeHtml(n.id)}" style="left:${n.x}px;top:${n.y}px">${delBtn}<span>${escapeHtml(n.text)}</span></div>`;
                 }
                 const bg = ORG_COLORS[n.org] || '#007aff';
+                const logo = ORG_LOGOS[n.org];
                 const initials = (n.org || 'HR').slice(0, 2).toUpperCase();
+                const badgeStyle = logo ? `background:#ffffff;padding:${n.org === 'ProjectSet' ? '3px' : '0'}` : `background:${bg}`;
+                const badgeInner = logo
+                  ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(n.org)}" style="width:100%;height:100%;object-fit:${n.org === 'ProjectSet' ? 'contain' : 'cover'};border-radius:inherit;display:block" />`
+                  : escapeHtml(initials);
                 return `<div class="ff-node ff-card ${selClass}" data-id="${escapeHtml(n.id)}" style="left:${n.x}px;top:${n.y}px">
                   ${delBtn}
                   <div class="ff-card-top">
-                    <span class="ff-card-badge" style="background:${bg}">${escapeHtml(initials)}</span>
+                    <span class="ff-card-badge" style="${badgeStyle};overflow:hidden">${badgeInner}</span>
                     <div>
                       <div class="ff-card-title">${escapeHtml(n.title)}</div>
                       <div class="ff-card-org">${escapeHtml(n.org)}</div>

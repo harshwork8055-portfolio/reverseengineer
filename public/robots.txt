@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Set SITE_URL or person.website before deploy for absolute Sitemap URL
+Sitemap: /sitemap.xml

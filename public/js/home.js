@@ -397,8 +397,9 @@ export async function initHome() {
   const pbTile = document.querySelector('[data-tile="photobooth"]');
   if (pbTile) {
     pbTile.innerHTML = `
+      <img class="pb-bg-img" src="/assets/projects/gosats-shopping-ai.jpg" alt="Photo Booth" loading="lazy" />
+      <span class="pb-scrim" aria-hidden="true"></span>
       <div class="pb-header">${ICONS.photoboothMini}<span>Photo Booth</span></div>
-      <div class="pb-center">${ICONS.photobooth}</div>
       <div class="pb-footer">
         <span class="tile-circle-btn">${ICONS.arrowUpRight}</span>
         <span class="pb-selfie-pill">📸 A little break from strategy</span>
@@ -455,50 +456,82 @@ export async function initHome() {
   // 09. Personal Playlists / Spotify — 2x2
   const spotifyEl = document.querySelector('[data-tile="spotify"]');
   if (spotifyEl && cfg.playlists?.length) {
+    const SPOTIFY_ART = {
+      bolt: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2L5 16h8l-2 10 12-14h-8l0-10z" fill="currentColor" fill-opacity="0.22"/></svg>`,
+      prism: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="14,4 25,23 3,23"/><path d="M2 15l8-2M18 13l8 2" stroke-width="1.6"/></svg>`,
+      vinyl: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="3"/><path d="M14 4v2M14 22v2"/></svg>`,
+      wave: `<svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v0M9 9v10M14 5v18M19 9v10M24 14v0"/></svg>`
+    };
+    const tracks = cfg.favoriteTracks || [];
     let activeIdx = 0;
+    let activeTrackIdx = 0;
     const renderSpotify = () => {
       const pl = cfg.playlists[activeIdx];
-      spotifyEl.style.background = `linear-gradient(180deg, ${pl.glow}2e 0%, var(--tile) 58%)`;
+      const tr = tracks[activeTrackIdx] || { title: pl.featuredTrack || pl.title, artist: pl.artist || pl.subtitle };
+      spotifyEl.style.background = `linear-gradient(180deg, ${pl.glow}36 0%, var(--tile) 62%)`;
       spotifyEl.innerHTML = `
         <div>
           <div class="spotify-top">
-            <span style="display:inline-flex;align-items:center;gap:8px">${ICONS.spotify}<span>Personal Playlists</span></span>
-            <span style="color:var(--muted);font-size:12px">${pl.url ? `<a href="${escapeHtml(pl.url)}" target="_blank" rel="noopener">Open in Spotify ↗</a>` : 'Spotify handle pending'}</span>
+            <span style="display:inline-flex;align-items:center;gap:8px">${ICONS.spotify}<span>Heavy Rotation</span></span>
+            <span class="spotify-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           </div>
           <div class="spotify-hero">
-            <div style="display:flex;align-items:center;gap:14px">
-              <div class="spotify-cover" style="background:${pl.coverBg}">🎵</div>
-              <div>
-                <div style="font-size:12px;color:var(--muted)">The soundtrack to building things</div>
-                <div style="font-size:20px;font-weight:700;letter-spacing:-0.01em">${escapeHtml(pl.title)}</div>
-                <div style="font-size:12px;color:var(--muted)">${escapeHtml(pl.subtitle)} · ${pl.tracks ? `${pl.tracks} songs` : 'Song count pending'}</div>
+            <div style="display:flex;align-items:center;gap:14px;min-width:0">
+              <div class="spotify-cover" style="background:${pl.coverBg};color:#fff">${SPOTIFY_ART[pl.icon] || SPOTIFY_ART.vinyl}</div>
+              <div style="min-width:0">
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">Soundtrack</div>
+                <div style="font-size:20px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(pl.title)}</div>
+                <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(pl.subtitle)}</div>
               </div>
             </div>
-            <span class="spotify-play-circle" aria-hidden="true">▶</span>
+            <span class="spotify-play-circle" aria-hidden="true">♫</span>
           </div>
         </div>
         <div class="spotify-list">
           ${cfg.playlists
             .map(
-              (item, i) => `<button class="spotify-item ${i === activeIdx ? 'active' : ''}" data-pl="${i}">
-                <span style="width:28px;height:28px;border-radius:8px;background:${item.coverBg};flex-shrink:0"></span>
+              (item, i) => `<button class="spotify-item ${i === activeIdx ? 'active' : ''}" data-pl="${i}" type="button">
+                <span class="spotify-item-art" style="background:${item.coverBg};color:#fff">${SPOTIFY_ART[item.icon] || SPOTIFY_ART.vinyl}</span>
                 <span style="overflow:hidden">
                   <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(item.title)}</div>
-                  <div style="font-size:11px;color:var(--muted)">${escapeHtml(item.subtitle)}</div>
+                  <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(item.subtitle)}</div>
                 </span>
               </button>`
             )
             .join('')}
         </div>
+        ${
+          tracks.length
+            ? `<div class="spotify-tracks">
+                ${tracks
+                  .map(
+                    (t, ti) => `<button class="spotify-track-pill ${ti === activeTrackIdx ? 'active' : ''}" data-tr="${ti}" type="button">
+                      <span>♪ ${escapeHtml(t.title)}</span>
+                    </button>`
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
         <div class="spotify-mini">
-          <span class="label">Spotify URL pending</span>
-          <div class="spotify-progress"><div class="spotify-progress-fill" style="width:0%"></div></div>
-          <span class="label">—</span>
+          <span class="label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56%">${escapeHtml(tr.title)} · ${escapeHtml(tr.artist)}</span>
+          <div class="spotify-progress"><div class="spotify-progress-fill" style="width:${35 + ((activeTrackIdx * 19) % 55)}%;background:${pl.glow}"></div></div>
+          <span class="label">ON REPEAT</span>
         </div>
       `;
       spotifyEl.querySelectorAll('[data-pl]').forEach((b) => {
         b.addEventListener('click', () => {
           activeIdx = Number(b.dataset.pl);
+          const matchTrack = tracks.findIndex((t) => t.plIndex === activeIdx);
+          if (matchTrack >= 0) activeTrackIdx = matchTrack;
+          renderSpotify();
+        });
+      });
+      spotifyEl.querySelectorAll('[data-tr]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeTrackIdx = Number(b.dataset.tr);
+          const t = tracks[activeTrackIdx];
+          if (typeof t?.plIndex === 'number') activeIdx = t.plIndex;
           renderSpotify();
         });
       });
@@ -605,9 +638,10 @@ export async function initHome() {
     `;
   }
 
-  // 13. Bookshelf — 2x1 (Honest awaiting state — no invented books)
+  // 13. Bookshelf — 2x1
   const booksEl = document.querySelector('[data-tile="books"]');
   if (booksEl) {
+    const books = cfg.books || [];
     booksEl.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
@@ -616,11 +650,18 @@ export async function initHome() {
         </div>
         <a class="ff-btn" href="/books/">Open Shelf →</a>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-        <p class="small" style="margin:0">Personal reading list coming soon — awaiting confirmed picks.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">
-          ${cfg.bookCategories.map((c) => `<span class="pb-selfie-pill" style="font-size:11px">${escapeHtml(c)}</span>`).join('')}
-        </div>
+      <div class="bookshelf-row">
+        ${books
+          .map(
+            (b) => `<a class="book-thumb" href="/books/#${escapeHtml(b.slug)}" title="${escapeHtml(b.title)} — ${escapeHtml(b.author)}">
+              <div class="book-thumb-cover">
+                <img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)} by ${escapeHtml(b.author)}" loading="lazy" />
+              </div>
+              <span class="book-thumb-title">${escapeHtml(b.title)}</span>
+              <span class="book-thumb-author">${escapeHtml(b.author)}</span>
+            </a>`
+          )
+          .join('')}
       </div>
     `;
   }

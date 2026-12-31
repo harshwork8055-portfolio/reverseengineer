@@ -145,4 +145,125 @@ writeJSON('activity/built.json', {
   stack: 'Vanilla HTML/CSS/ES Modules + Cloudflare Worker',
 });
 
-console.log(`Built search.json (${searchEntries.length} entries), config.json, contact.vcf, route.json, and activity metadata.`);
+// 6. Generate static SEO-ready HTML for published articles, sitemap.xml, and robots.txt
+const siteOrigin = (process.env.SITE_URL || config.person.website || '').replace(/\/$/, '');
+const esc = (s) =>
+  String(s ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+const publishedArticles = config.writing.filter((w) => w.status === 'Published' && w.content?.length);
+for (const art of publishedArticles) {
+  const relUrl = `/writing/${art.slug}/`;
+  const fullUrl = siteOrigin ? `${siteOrigin}${relUrl}` : relUrl;
+  const seoTitle = art.seoTitle || `${art.title} · ${config.person.name}`;
+  const metaDesc = art.metaDescription || art.summary || '';
+  const ogImg = art.coverImage ? (siteOrigin ? `${siteOrigin}${art.coverImage}` : art.coverImage) : '';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: art.title,
+    description: metaDesc,
+    datePublished: art.date,
+    author: {
+      '@type': 'Person',
+      name: config.person.name,
+    },
+    ...(ogImg ? { image: ogImg } : {}),
+    mainEntityOfPage: fullUrl,
+  };
+
+  const articleHtml = `<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(seoTitle)}</title>
+  <meta name="description" content="${esc(metaDesc)}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="${esc(fullUrl)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${esc(seoTitle)}" />
+  <meta property="og:description" content="${esc(metaDesc)}" />
+  <meta property="og:url" content="${esc(fullUrl)}" />
+  ${ogImg ? `<meta property="og:image" content="${esc(ogImg)}" />` : ''}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(seoTitle)}" />
+  <meta name="twitter:description" content="${esc(metaDesc)}" />
+  ${ogImg ? `<meta name="twitter:image" content="${esc(ogImg)}" />` : ''}
+  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/glass.css" />
+  <link rel="stylesheet" href="/css/spotlight.css" />
+  <link rel="stylesheet" href="/css/subpages.css" />
+  <link rel="stylesheet" href="/css/article.css" />
+</head>
+<body data-page="article">
+  <button class="theme-toggle" aria-label="Toggle theme"></button>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" data-nav="home">Home</a>
+    <a href="/about/" data-nav="about">About</a>
+    <a href="/writing/" data-nav="writing" aria-current="page">Writing</a>
+    <a href="/projects/" data-nav="projects">Projects</a>
+    <a href="/newsletter/" data-nav="newsletter">Newsletter</a>
+    <span class="nav-divider" aria-hidden="true"></span>
+    <button class="nav-search" data-open-spotlight aria-label="Search">🔍</button>
+  </nav>
+
+  <main class="page" data-article-root>
+    <div style="margin-bottom:18px">
+      <a href="/writing/" class="label" style="display:inline-flex;align-items:center;gap:6px">← Back to Writing</a>
+    </div>
+    <section class="art-hero">
+      <div class="art-hero-card">
+        <div>
+          <span class="label">${esc(art.topic)} · ${esc(art.status)}</span>
+          <h1 class="art-hero-title">${esc(art.title)}</h1>
+          <p class="art-hero-lead">${esc(art.summary)}</p>
+        </div>
+      </div>
+    </section>
+    <section class="art-layout">
+      <aside class="art-aside"></aside>
+      <article class="art-prose"></article>
+    </section>
+    <section class="art-keep-reading"></section>
+  </main>
+
+  <script type="module" src="/js/boot.js"></script>
+</body>
+</html>
+`;
+  const artDir = resolve(pub, `writing/${art.slug}`);
+  mkdirSync(artDir, { recursive: true });
+  writeFileSync(resolve(artDir, 'index.html'), articleHtml, 'utf8');
+}
+
+const sitemapRoutes = [
+  '/',
+  '/about/',
+  '/writing/',
+  '/projects/',
+  '/newsletter/',
+  '/books/',
+  '/activity/',
+  ...publishedArticles.map((a) => `/writing/${a.slug}/`),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapRoutes.map((r) => `  <url><loc>${esc(siteOrigin ? `${siteOrigin}${r}` : r)}</loc><lastmod>${builtAt.slice(0, 10)}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+writeFileSync(resolve(pub, 'sitemap.xml'), sitemapXml, 'utf8');
+
+const robotsTxt = `User-agent: *
+Allow: /
+${siteOrigin ? `Sitemap: ${siteOrigin}/sitemap.xml\n` : '# Set SITE_URL or person.website before deploy for absolute Sitemap URL\nSitemap: /sitemap.xml\n'}`;
+writeFileSync(resolve(pub, 'robots.txt'), robotsTxt, 'utf8');
+
+console.log(`Built search.json (${searchEntries.length} entries), config.json, contact.vcf, route.json, ${publishedArticles.length} static article page(s), sitemap.xml, robots.txt, and activity metadata.`);

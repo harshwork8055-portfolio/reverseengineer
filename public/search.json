@@ -57,6 +57,14 @@
   },
   {
     "g": "Writing",
+    "t": "How to Build an MVP for a Startup: From Idea Validation to First Launch",
+    "u": "/writing/#how-to-build-an-mvp-for-a-startup",
+    "s": "Product Strategy · Published · Learn how to validate a startup idea, prioritise MVP features, choose the right development approach and launch a product that solves a real customer problem.",
+    "w": "Product Strategy How to Build an MVP for a Startup: From Idea Validation to First Launch",
+    "i": "writing"
+  },
+  {
+    "g": "Writing",
     "t": "Product Management Is Not About Managing Features. It's About Making Better Decisions.",
     "u": "/writing/#pm-making-better-decisions",
     "s": "Product Management · Published · Why shipping every roadmap item doesn't guarantee product success—and the six interconnected decisions that separate feature factories from outcome-driven teams.",
@@ -137,6 +145,14 @@
   },
   {
     "g": "Projects",
+    "t": "GoSats Shopping AI Agent",
+    "u": "/projects/#gosats-shopping-ai",
+    "s": "Product Management Intern (GoSats) · Worked on GoSats's Shopping AI Agent experience during my Product Management internship, helping users discover rewards and shop smarter.",
+    "w": "AI / Fintech / Shopping Agent GoSats Shopping AI Agent Product Management Intern GoSats",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
     "t": "AI Resume Builder",
     "u": "/projects/#ai-resume-builder",
     "s": "Associate Product Manager (HCL GUVI) · Contributed to the launch and growth of an AI-powered resume creation product, focusing on acquisition, completion and conversion.",
@@ -155,7 +171,7 @@
     "g": "Projects",
     "t": "Loan Assist",
     "u": "/projects/#loan-assist",
-    "s": "Product Management Intern (Spring Money) · Contributed to product improvements around the Loan Assist experience.",
+    "s": "Product Management Intern (Spring Money) · Contributed to product improvements around the Loan Assist experience (June 2024 live project with Spring Money & Product Space).",
     "w": "Fintech / Lending Loan Assist Product Management Intern Spring Money",
     "i": "projects"
   },
@@ -165,6 +181,94 @@
     "u": "/projects/#orderly",
     "s": "Product Builder (Independent Initiative) · An independent product-building initiative focused on developing a scalable SaaS business.",
     "w": "SaaS / AI / Business Automation Orderly Product Builder Independent Initiative",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "ProjectSet AI Mentor",
+    "u": "/projects/#projectset",
+    "s": "AI Product Builder (ProjectSet) · Built a contextual AI Mentor for project-based learning that explains unfamiliar concepts in-context without revealing confidential project data.",
+    "w": "AI / EdTech / Contextual Mentor ProjectSet AI Mentor AI Product Builder ProjectSet",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "GoSats Onboarding & Activation",
+    "u": "/projects/#gosats-onboarding",
+    "s": "Product Case Study (GoSats Live Project) · Simplified the GoSats user onboarding experience and drove activation via streamlined sign-up, gamified 3-transaction challenges, enhanced payment options, and real-time reward visibility.",
+    "w": "Fintech / Activation GoSats Onboarding & Activation Product Case Study GoSats Live Project",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "FintAI",
+    "u": "/projects/#fintai",
+    "s": "Product Builder (Concept / AI Fintech) · Personal finance product targeted at Indian users featuring an AI-powered personal finance advisor chatbot to improve financial literacy and track portfolios by risk appetite.",
+    "w": "AI / Personal Finance FintAI Product Builder Concept / AI Fintech",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "Product Space Growth Capstone",
+    "u": "/projects/#product-space-growth",
+    "s": "Product Management Fellow (Product Space) · Conducted market research, competitive analysis, and growth experimentation design, culminating in a strategic growth plan.",
+    "w": "Growth / Strategy Product Space Growth Capstone Product Management Fellow Product Space",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "Cleartrip Multi-Modal Route PRD",
+    "u": "/projects/#cleartrip-prd",
+    "s": "Product Spec (PRD) (Product Case Study) · Comprehensive PRD enabling Cleartrip users to plan end-to-end trips with best-mode route suggestions across Cabs, Trains, Flights, and Buses.",
+    "w": "Travel / Product Discovery Cleartrip Multi-Modal Route PRD Product Spec (PRD) Product Case Study",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "Flipkart Cart Decline RCA",
+    "u": "/projects/#flipkart-rca",
+    "s": "Root Cause Analysis (Product Case Study) · Root cause analysis investigating a decline in add-to-cart rates on Flipkart and proposing actionable product fixes.",
+    "w": "E-Commerce / Analytics Flipkart Cart Decline RCA Root Cause Analysis Product Case Study",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "Flipkart Grid API Security Shield",
+    "u": "/projects/#flipkart-grid-api-security",
+    "s": "Product Concept (Flipkart Grid) · API Security Shield automating API discovery, monitoring, and OWASP-compliant protection using ML and real-time threat detection.",
+    "w": "Security / Infrastructure Flipkart Grid API Security Shield Product Concept Flipkart Grid",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "MyFitnessPal Engagement & Retention",
+    "u": "/projects/#myfitnesspal-improvement",
+    "s": "Product Teardown (Product Case Study) · Product teardown and improvement proposals focused on boosting daily engagement, retention, and premium conversion.",
+    "w": "HealthTech / Retention MyFitnessPal Engagement & Retention Product Teardown Product Case Study",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "HealthifyMe User Engagement",
+    "u": "/projects/#healthifyme-engagement",
+    "s": "Team Lead (Product Case Study) · Identified feature optimizations and engagement loops to increase retention and daily active usage in a competitive fitness market.",
+    "w": "HealthTech / Engagement HealthifyMe User Engagement Team Lead Product Case Study",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "PhonePe Growth & Segmentation",
+    "u": "/projects/#phonepe-growth-case-study",
+    "s": "Product Analyst (Product Case Study) · In-depth analysis of user demographics, transaction behaviors, and engagement patterns to inform targeted growth and CLV strategies.",
+    "w": "Fintech / Growth PhonePe Growth & Segmentation Product Analyst Product Case Study",
+    "i": "projects"
+  },
+  {
+    "g": "Projects",
+    "t": "Employee Cafeteria App",
+    "u": "/projects/#cafeteria-app",
+    "s": "Product Designer (Product Design) · Designed an employee-centric cafeteria ordering app focused on personalization, menu discovery, feedback, and reduced wait times.",
+    "w": "Consumer / Workplace Employee Cafeteria App Product Designer Product Design",
     "i": "projects"
   },
   {
@@ -216,6 +320,54 @@
     "i": "career"
   },
   {
+    "g": "Career",
+    "t": "AI Product Builder — ProjectSet",
+    "u": "/#freeform",
+    "s": "Independent",
+    "w": "AI Product Builder ProjectSet Independent",
+    "i": "career"
+  },
+  {
+    "g": "Books",
+    "t": "The Autobiography of Benjamin Franklin",
+    "u": "/books/#autobiography-of-benjamin-franklin",
+    "s": "Benjamin Franklin · Biographies & Entrepreneurship",
+    "w": "Benjamin Franklin Biographies & Entrepreneurship The Autobiography of Benjamin Franklin",
+    "i": "books"
+  },
+  {
+    "g": "Books",
+    "t": "Zero to One",
+    "u": "/books/#zero-to-one",
+    "s": "Peter Thiel · Business & Strategy",
+    "w": "Peter Thiel Business & Strategy Zero to One",
+    "i": "books"
+  },
+  {
+    "g": "Books",
+    "t": "Meditations",
+    "u": "/books/#meditations",
+    "s": "Marcus Aurelius · Psychology & Human Behavior",
+    "w": "Marcus Aurelius Psychology & Human Behavior Meditations",
+    "i": "books"
+  },
+  {
+    "g": "Books",
+    "t": "The Singularity Is Near",
+    "u": "/books/#the-singularity-is-near",
+    "s": "Ray Kurzweil · Technology & AI",
+    "w": "Ray Kurzweil Technology & AI The Singularity Is Near",
+    "i": "books"
+  },
+  {
+    "g": "Product Inbox",
+    "t": "How to Build an MVP for a Startup: From Idea Validation to First Launch",
+    "u": "/newsletter/#mvp-guide",
+    "s": "Published · Published · 14 min read — Validate, prioritise, choose, launch, and decide + free PDF worksheet.",
+    "w": "inbox How to Build an MVP for a Startup: From Idea Validation to First Launch",
+    "i": "mail"
+  },
+  {
     "g": "Product Inbox",
     "t": "Product Management Is Not About Managing Features. It's About Making Better Decisions.",
     "u": "/newsletter/#pm-decisions",
@@ -237,14 +389,6 @@
     "u": "/newsletter/#draft-2",
     "s": "Draft · Draft — editorial backlog",
     "w": "inbox What I learned launching a financial product",
-    "i": "mail"
-  },
-  {
-    "g": "Product Inbox",
-    "t": "The difference between acquiring users and activating users",
-    "u": "/newsletter/#draft-3",
-    "s": "Draft · Draft — editorial backlog",
-    "w": "inbox The difference between acquiring users and activating users",
     "i": "mail"
   },
   {
@@ -297,26 +441,26 @@
   },
   {
     "g": "Links",
-    "t": "Product frameworks",
-    "u": "",
-    "s": "Notion · Notion · URL pending",
-    "w": "Notion Notion · URL pending Product frameworks",
+    "t": "Cleartrip Multi-Modal Route PRD",
+    "u": "https://harshcreation.notion.site/CLEARTRIP-PRD-Let-users-plan-their-trip-and-suggest-the-best-possible-routes-2e11e3d45d9746c49567285defeefd95?pvs=4",
+    "s": "Notion · Notion · Product Spec",
+    "w": "Notion Notion · Product Spec Cleartrip Multi-Modal Route PRD",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Research notes",
-    "u": "",
-    "s": "Notion · Notion · URL pending",
-    "w": "Notion Notion · URL pending Research notes",
+    "t": "Flipkart Cart Decline RCA",
+    "u": "https://harshcreation.notion.site/RCA-FLIPKART-by-HARSH-09ce2848a6b0423fa419f4863a2cf53d?pvs=4",
+    "s": "Notion · Notion · Root Cause Analysis",
+    "w": "Notion Notion · Root Cause Analysis Flipkart Cart Decline RCA",
     "i": "link"
   },
   {
     "g": "Links",
-    "t": "Knowledge library",
-    "u": "",
-    "s": "Notion · Notion · URL pending",
-    "w": "Notion Notion · URL pending Knowledge library",
+    "t": "MyFitnessPal Engagement",
+    "u": "https://harshcreation.notion.site/Product-Improvement-by-Harsh-e6b009891e104febaccef9acce3f77fa?pvs=4",
+    "s": "Notion · Notion · Product Improvement",
+    "w": "Notion Notion · Product Improvement MyFitnessPal Engagement",
     "i": "link"
   },
   {

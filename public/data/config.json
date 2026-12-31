@@ -82,22 +82,22 @@
       "name": "Notion",
       "color": "#191919",
       "glyph": "N",
-      "url": "",
+      "url": "https://harshcreation.notion.site/CLEARTRIP-PRD-Let-users-plan-their-trip-and-suggest-the-best-possible-routes-2e11e3d45d9746c49567285defeefd95?pvs=4",
       "links": [
         {
-          "title": "Product frameworks",
-          "meta": "Notion · URL pending",
-          "url": ""
+          "title": "Cleartrip Multi-Modal Route PRD",
+          "meta": "Notion · Product Spec",
+          "url": "https://harshcreation.notion.site/CLEARTRIP-PRD-Let-users-plan-their-trip-and-suggest-the-best-possible-routes-2e11e3d45d9746c49567285defeefd95?pvs=4"
         },
         {
-          "title": "Research notes",
-          "meta": "Notion · URL pending",
-          "url": ""
+          "title": "Flipkart Cart Decline RCA",
+          "meta": "Notion · Root Cause Analysis",
+          "url": "https://harshcreation.notion.site/RCA-FLIPKART-by-HARSH-09ce2848a6b0423fa419f4863a2cf53d?pvs=4"
         },
         {
-          "title": "Knowledge library",
-          "meta": "Notion · URL pending",
-          "url": ""
+          "title": "MyFitnessPal Engagement",
+          "meta": "Notion · Product Improvement",
+          "url": "https://harshcreation.notion.site/Product-Improvement-by-Harsh-e6b009891e104febaccef9acce3f77fa?pvs=4"
         }
       ]
     },
@@ -161,6 +161,14 @@
     ],
     "issues": [
       {
+        "id": "mvp-guide",
+        "title": "How to Build an MVP for a Startup: From Idea Validation to First Launch",
+        "preview": "Published · 14 min read — Validate, prioritise, choose, launch, and decide + free PDF worksheet.",
+        "status": "Published",
+        "url": "/writing/how-to-build-an-mvp-for-a-startup/",
+        "unread": true
+      },
+      {
         "id": "pm-decisions",
         "title": "Product Management Is Not About Managing Features. It's About Making Better Decisions.",
         "preview": "Published · 7 min read — The 6 decisions every PM must get right.",
@@ -173,18 +181,11 @@
         "title": "Building with AI: From idea to working product",
         "preview": "Draft — editorial backlog",
         "status": "Draft",
-        "unread": true
+        "unread": false
       },
       {
         "id": "draft-2",
         "title": "What I learned launching a financial product",
-        "preview": "Draft — editorial backlog",
-        "status": "Draft",
-        "unread": false
-      },
-      {
-        "id": "draft-3",
-        "title": "The difference between acquiring users and activating users",
         "preview": "Draft — editorial backlog",
         "status": "Draft",
         "unread": false
@@ -246,6 +247,15 @@
       "year": "Aug 2025–Present",
       "title": "Associate Product Manager",
       "org": "HCL GUVI"
+    },
+    {
+      "id": "c5",
+      "type": "card",
+      "x": 840,
+      "y": 78,
+      "year": "Independent",
+      "title": "AI Product Builder",
+      "org": "ProjectSet"
     },
     {
       "id": "s1",
@@ -351,40 +361,66 @@
   ],
   "playlists": [
     {
-      "id": "deep-work",
-      "title": "Deep Work",
-      "subtitle": "Focus and concentration",
-      "tracks": null,
-      "glow": "#2fd08a",
-      "coverBg": "linear-gradient(135deg, #134e5e, #71b280)",
-      "url": ""
+      "id": "acdc",
+      "title": "AC/DC",
+      "subtitle": "Classic Hard Rock",
+      "featuredTrack": "Highway to Hell",
+      "artist": "AC/DC",
+      "glow": "#ff453a",
+      "coverBg": "linear-gradient(135deg, #3a0808, #b91c1c, #f97316)",
+      "icon": "bolt"
     },
     {
-      "id": "builders-playlist",
-      "title": "The Builder's Playlist",
-      "subtitle": "Energy for creating and shipping",
-      "tracks": null,
-      "glow": "#007aff",
-      "coverBg": "linear-gradient(135deg, #1e3c72, #2a5298)",
-      "url": ""
-    },
-    {
-      "id": "late-night",
-      "title": "Late Night Thoughts",
-      "subtitle": "Relaxed, reflective music",
-      "tracks": null,
+      "id": "pink-floyd",
+      "title": "Pink Floyd",
+      "subtitle": "Another Brick in the Wall · High Hopes",
+      "featuredTrack": "Another Brick in the Wall",
+      "artist": "Pink Floyd",
       "glow": "#af52de",
-      "coverBg": "linear-gradient(135deg, #3a1c71, #d76d77)",
-      "url": ""
+      "coverBg": "linear-gradient(135deg, #09090b, #312e81, #ec4899)",
+      "icon": "prism"
     },
     {
-      "id": "weekend-mode",
-      "title": "Weekend Mode",
-      "subtitle": "Travel, friends and good times",
-      "tracks": null,
-      "glow": "#ff9500",
-      "coverBg": "linear-gradient(135deg, #f12711, #f5af19)",
-      "url": ""
+      "id": "guns-n-roses",
+      "title": "Guns N' Roses",
+      "subtitle": "Arena Rock & Guitar Solos",
+      "featuredTrack": "High Hopes",
+      "artist": "Pink Floyd",
+      "glow": "#ff9f0a",
+      "coverBg": "linear-gradient(135deg, #1f1609, #92400e, #f59e0b)",
+      "icon": "vinyl"
+    },
+    {
+      "id": "dhh-india",
+      "title": "DHH India",
+      "subtitle": "Desi Hip Hop & Indian Rap",
+      "featuredTrack": "Desi Hip Hop",
+      "artist": "DHH India",
+      "glow": "#1db954",
+      "coverBg": "linear-gradient(135deg, #052e16, #15803d, #1db954)",
+      "icon": "wave"
+    }
+  ],
+  "favoriteTracks": [
+    {
+      "title": "Highway to Hell",
+      "artist": "AC/DC",
+      "plIndex": 0
+    },
+    {
+      "title": "tv off",
+      "artist": "Kendrick Lamar",
+      "plIndex": null
+    },
+    {
+      "title": "Another Brick in the Wall",
+      "artist": "Pink Floyd",
+      "plIndex": 1
+    },
+    {
+      "title": "High Hopes",
+      "artist": "Pink Floyd",
+      "plIndex": 1
     }
   ],
   "featuredProject": {
@@ -400,7 +436,40 @@
     "cta": "EXPLORE PROJECT",
     "url": "/projects/#hackathon-platform"
   },
-  "books": [],
+  "books": [
+    {
+      "slug": "autobiography-of-benjamin-franklin",
+      "title": "The Autobiography of Benjamin Franklin",
+      "author": "Benjamin Franklin",
+      "year": 1791,
+      "topic": "Biographies & Entrepreneurship",
+      "cover": "/assets/books/benjamin-franklin.jpg"
+    },
+    {
+      "slug": "zero-to-one",
+      "title": "Zero to One",
+      "author": "Peter Thiel",
+      "year": 2014,
+      "topic": "Business & Strategy",
+      "cover": "/assets/books/zero-to-one.jpg"
+    },
+    {
+      "slug": "meditations",
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "year": 180,
+      "topic": "Psychology & Human Behavior",
+      "cover": "/assets/books/meditations.jpg"
+    },
+    {
+      "slug": "the-singularity-is-near",
+      "title": "The Singularity Is Near",
+      "author": "Ray Kurzweil",
+      "year": 2005,
+      "topic": "Technology & AI",
+      "cover": "/assets/books/singularity-is-near.jpg"
+    }
+  ],
   "bookCategories": [
     "Product Management",
     "Business & Strategy",
@@ -410,13 +479,1926 @@
   ],
   "writing": [
     {
+      "slug": "how-to-build-an-mvp-for-a-startup",
+      "title": "How to Build an MVP for a Startup: From Idea Validation to First Launch",
+      "seoTitle": "How to Build an MVP for a Startup: A Practical Guide",
+      "metaDescription": "Learn how to validate a startup idea, prioritise MVP features, choose the right development approach and launch a product that solves a real customer problem.",
+      "status": "Published",
+      "date": "2026-12-14",
+      "readTime": "14 min read",
+      "topic": "Product Strategy",
+      "coverImage": "/assets/writing/mvp-guide/hero-from-idea-to-mvp.jpg",
+      "summary": "Learn how to validate a startup idea, prioritise MVP features, choose the right development approach and launch a product that solves a real customer problem.",
+      "content": [
+        {
+          "type": "p",
+          "text": "You have a startup idea. You have probably thought about its features, imagined what the product could look like and perhaps even discussed it with potential customers."
+        },
+        {
+          "type": "p",
+          "text": "Now comes the difficult question:"
+        },
+        {
+          "type": "quote",
+          "text": "**What should you actually build first?**"
+        },
+        {
+          "type": "p",
+          "text": "For many founders, the instinct is to start developing the product immediately. They create a feature list, hire developers, design screens and begin building what they believe customers will want."
+        },
+        {
+          "type": "p",
+          "text": "A few months and a considerable amount of money later, they launch."
+        },
+        {
+          "type": "p",
+          "text": "Then they discover that customers do not use the product the way they expected. Some features go untouched. The most important workflow is confusing. People sign up but do not return. And the original problem may not have been important enough for customers to pay for in the first place."
+        },
+        {
+          "type": "p",
+          "text": "This is one of the biggest risks of building a startup: spending resources developing a solution before understanding whether it solves a problem people genuinely care about."
+        },
+        {
+          "type": "p",
+          "text": "This is where a Minimum Viable Product (MVP) becomes important."
+        },
+        {
+          "type": "p",
+          "text": "An MVP is not simply a cheaper version of your final product. It is a focused way to test your most important business and product assumptions with real users before investing heavily in development."
+        },
+        {
+          "type": "p",
+          "text": "In this guide, we will walk through a practical five-stage approach:"
+        },
+        {
+          "type": "quote",
+          "text": "**Validate → Prioritise → Choose → Launch → Decide**"
+        },
+        {
+          "type": "p",
+          "text": "We will use a hypothetical startup throughout the article to demonstrate how each stage works in practice."
+        },
+        {
+          "type": "p",
+          "text": "By the end, you will have a framework for deciding what to build, what to leave out, how to choose your development approach and how to determine whether your first product is working."
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/mvp-guide/five-stage-mvp-decision-system.jpg",
+          "alt": "The 5-Stage MVP Decision System: 1 Validate (confirm the problem and demand), 2 Prioritise (decide what to build), 3 Choose (pick the right way to build), 4 Launch (release to real users), and 5 Decide (iterate, pivot or stop with evidence).",
+          "caption": "The 5-Stage MVP Decision System: a practical, evidence-driven path from idea to first launch."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "1. What Is a Minimum Viable Product (MVP)?"
+        },
+        {
+          "type": "p",
+          "text": "A Minimum Viable Product is the smallest version of a product that allows a team to deliver meaningful value to an initial group of users and learn from their behaviour."
+        },
+        {
+          "type": "p",
+          "text": "The important word is not *minimum*. It is *viable*."
+        },
+        {
+          "type": "p",
+          "text": "Your product should be small enough to build and test quickly, but useful enough that someone can actually use it to solve the problem you are targeting."
+        },
+        {
+          "type": "p",
+          "text": "Consider the difference:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A product with only a login screen is small, but it does not solve a meaningful customer problem.",
+            "A product with a working core workflow, even if it has limited features, can deliver value and generate useful feedback."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An MVP should answer an important question about your business."
+        },
+        {
+          "type": "p",
+          "text": "For example:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Do customers actually experience this problem?",
+            "Are they willing to change their existing behaviour to solve it?",
+            "Does this solution make the problem easier to solve?",
+            "Will customers pay for it?",
+            "Can we deliver the solution reliably?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You do not need to answer every question with your first release. You need to identify the most important uncertainty and design a product or experiment that helps reduce it."
+        },
+        {
+          "type": "h3",
+          "text": "MVP vs Prototype vs Proof of Concept vs Full Product"
+        },
+        {
+          "type": "p",
+          "text": "These terms are often used interchangeably, but they serve different purposes."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Concept",
+            "Primary purpose",
+            "What it demonstrates"
+          ],
+          "rows": [
+            [
+              "Proof of Concept (PoC)",
+              "Test technical feasibility",
+              "Can this technically work?"
+            ],
+            [
+              "Prototype",
+              "Explore a solution or user experience",
+              "Does this design or interaction make sense?"
+            ],
+            [
+              "MVP",
+              "Test a real product proposition with users",
+              "Does this solve a meaningful problem?"
+            ],
+            [
+              "Full Product",
+              "Deliver a broader, scalable solution",
+              "Can we serve the market reliably at scale?"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/mvp-guide/mvp-vs-poc-prototype-full-product.jpg",
+          "alt": "Comparison diagram of PoC (can it work technically?), Prototype (does it make sense for users?), MVP (deliver a focused product and test demand), and Full Product (complete, scalable solution).",
+          "caption": "PoC, Prototype, MVP, and Full Product represent distinct stages from proving an idea to serving a broader market."
+        },
+        {
+          "type": "p",
+          "text": "For example, if you are building an appointment management platform:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A proof of concept might test whether calendar availability can be synchronised.",
+            "A prototype might demonstrate how a customer books an appointment.",
+            "An MVP might allow a trainer to publish availability, accept bookings and receive confirmations.",
+            "A full product might add payments, multiple trainers, subscriptions, analytics and integrations."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The right starting point depends on the biggest uncertainty you need to resolve."
+        },
+        {
+          "type": "quote",
+          "text": "**Do not build an MVP simply because every startup is expected to have one. Build one because you need evidence before making a larger investment.**"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "2. Validate: Understand the Problem Before Building"
+        },
+        {
+          "type": "p",
+          "text": "The first stage is not designing the solution. It is understanding the problem."
+        },
+        {
+          "type": "p",
+          "text": "Founders often fall in love with their solution before establishing whether the problem is important enough to solve."
+        },
+        {
+          "type": "p",
+          "text": "They might say:"
+        },
+        {
+          "type": "p",
+          "text": "\"I want to build an app where people can find and book fitness trainers.\""
+        },
+        {
+          "type": "p",
+          "text": "But this statement describes a product idea, not a validated customer problem."
+        },
+        {
+          "type": "p",
+          "text": "A better starting point is to understand the people experiencing the problem, what they currently do and why their existing alternatives are insufficient."
+        },
+        {
+          "type": "h3",
+          "text": "Step 1: Define the problem clearly"
+        },
+        {
+          "type": "p",
+          "text": "Start with a simple problem statement:"
+        },
+        {
+          "type": "p",
+          "text": "\"Our target customers are [specific users] who struggle with [specific problem] because [underlying reason]. Currently, they solve it using [existing alternative], which creates [negative consequence].\""
+        },
+        {
+          "type": "p",
+          "text": "For example:"
+        },
+        {
+          "type": "p",
+          "text": "\"Our target customers are independent fitness trainers who manage appointments through WhatsApp and spreadsheets. They struggle to keep track of availability, avoid booking conflicts and manage changes because their scheduling process is fragmented.\""
+        },
+        {
+          "type": "p",
+          "text": "This gives you something specific to investigate."
+        },
+        {
+          "type": "h3",
+          "text": "Step 2: Identify your initial customer segment"
+        },
+        {
+          "type": "p",
+          "text": "Do not start by targeting everyone."
+        },
+        {
+          "type": "p",
+          "text": "\"People who want to work out\" is too broad to be a useful initial customer segment."
+        },
+        {
+          "type": "p",
+          "text": "\"Independent fitness trainers who manage their own appointments and have recurring clients\" is more specific."
+        },
+        {
+          "type": "p",
+          "text": "A focused customer segment makes it easier to:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Find people to interview.",
+            "Understand their existing workflows.",
+            "Identify repeated problems.",
+            "Test your solution with relevant users.",
+            "Determine whether the product is valuable."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You can expand to other customer segments after establishing that your initial proposition works."
+        },
+        {
+          "type": "h3",
+          "text": "Step 3: Interview potential customers"
+        },
+        {
+          "type": "p",
+          "text": "Speak to people who experience the problem."
+        },
+        {
+          "type": "p",
+          "text": "Avoid asking leading questions such as:"
+        },
+        {
+          "type": "p",
+          "text": "\"Would you use an app that automatically manages your appointments?\""
+        },
+        {
+          "type": "p",
+          "text": "Most people will give you a positive response because the question describes something that sounds useful."
+        },
+        {
+          "type": "p",
+          "text": "Instead, ask about their actual behaviour:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "How do you currently manage appointments?",
+            "What happens when two customers request the same time?",
+            "How frequently do appointments get cancelled or rescheduled?",
+            "How much time do you spend coordinating bookings?",
+            "Have you tried any tools to solve this problem?",
+            "What do you dislike about your current process?",
+            "Have you paid for a solution before?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The objective is to understand existing behaviour, not collect compliments about your idea."
+        },
+        {
+          "type": "quote",
+          "text": "A useful principle: **What customers have already done is generally stronger evidence than what they say they might do.**"
+        },
+        {
+          "type": "h3",
+          "text": "Step 4: Test the problem before developing the solution"
+        },
+        {
+          "type": "p",
+          "text": "You do not always need software to validate a startup idea."
+        },
+        {
+          "type": "p",
+          "text": "Depending on the business, you can test demand through:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A landing page explaining the proposed solution.",
+            "A waitlist with a clear value proposition.",
+            "A manually delivered service.",
+            "A clickable prototype.",
+            "A paid pilot with an initial customer.",
+            "A concierge workflow in which you perform the process manually."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For the fitness trainer example, you could approach ten independent trainers and offer to manage their appointment scheduling manually for two weeks."
+        },
+        {
+          "type": "p",
+          "text": "You could use a spreadsheet, calendar and WhatsApp."
+        },
+        {
+          "type": "p",
+          "text": "If trainers are unwilling to try even a manually delivered solution, that is useful information. You may need to reconsider the problem, customer segment or value proposition before developing software."
+        },
+        {
+          "type": "h3",
+          "text": "What should you have at the end of validation?"
+        },
+        {
+          "type": "p",
+          "text": "Do not move into development with only a collection of interview notes."
+        },
+        {
+          "type": "p",
+          "text": "You should have:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "A clearly defined target customer.",
+            "A specific problem statement.",
+            "Evidence that the problem occurs repeatedly.",
+            "An understanding of current alternatives.",
+            "An initial value proposition.",
+            "A list of assumptions that still need testing."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Not every assumption needs to be resolved before development. But you should know which ones could make the entire business proposition fail."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "3. Prioritise: Decide What Your MVP Should Actually Include"
+        },
+        {
+          "type": "p",
+          "text": "Once you have evidence of a problem, the next challenge is deciding what to build."
+        },
+        {
+          "type": "p",
+          "text": "This is where many MVPs become unnecessarily complicated."
+        },
+        {
+          "type": "p",
+          "text": "A founder starts with one core problem, then adds features for payments, notifications, analytics, social sharing, administration, reporting and future use cases."
+        },
+        {
+          "type": "p",
+          "text": "Before long, the MVP has become a smaller version of the entire product roadmap."
+        },
+        {
+          "type": "p",
+          "text": "The solution is to prioritise around one primary customer problem and one core workflow."
+        },
+        {
+          "type": "h3",
+          "text": "Step 1: Define the core user and outcome"
+        },
+        {
+          "type": "p",
+          "text": "For our hypothetical appointment management product:"
+        },
+        {
+          "type": "p",
+          "text": "**Initial user:** Independent fitness trainer."
+        },
+        {
+          "type": "p",
+          "text": "**Core problem:** Managing appointments manually creates scheduling conflicts and coordination work."
+        },
+        {
+          "type": "p",
+          "text": "**Desired outcome:** A trainer should be able to make availability visible and receive confirmed appointments without coordinating every booking manually."
+        },
+        {
+          "type": "p",
+          "text": "This outcome becomes the foundation for feature prioritisation."
+        },
+        {
+          "type": "h3",
+          "text": "Step 2: Map the core user journey"
+        },
+        {
+          "type": "p",
+          "text": "Before listing features, understand what a user needs to do to achieve the outcome."
+        },
+        {
+          "type": "p",
+          "text": "For example:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "The trainer creates a profile.",
+            "The trainer adds available time slots.",
+            "A customer views available slots.",
+            "The customer requests an appointment.",
+            "The trainer receives the booking.",
+            "The appointment is confirmed."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This is the core workflow."
+        },
+        {
+          "type": "p",
+          "text": "If your MVP cannot support this journey from beginning to end, it probably does not deliver the intended value."
+        },
+        {
+          "type": "h3",
+          "text": "Step 3: Separate essential features from everything else"
+        },
+        {
+          "type": "p",
+          "text": "Use a simple prioritisation framework."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Priority",
+            "Feature",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "Must have",
+              "Trainer profile",
+              "Customers need to identify the trainer"
+            ],
+            [
+              "Must have",
+              "Availability management",
+              "Trainers need to define available slots"
+            ],
+            [
+              "Must have",
+              "Booking flow",
+              "Customers need to request appointments"
+            ],
+            [
+              "Must have",
+              "Booking confirmation",
+              "Both sides need clarity"
+            ],
+            [
+              "Useful later",
+              "Online payments",
+              "Can be tested manually initially"
+            ],
+            [
+              "Useful later",
+              "Automated reminders",
+              "Can be introduced after the core workflow works"
+            ],
+            [
+              "Useful later",
+              "Booking analytics",
+              "Not required to test the initial proposition"
+            ],
+            [
+              "Out of scope",
+              "Social feed",
+              "Does not solve the initial problem"
+            ],
+            [
+              "Out of scope",
+              "Multi-location management",
+              "Adds complexity before demand is established"
+            ],
+            [
+              "Out of scope",
+              "Advanced recommendation engine",
+              "Requires a broader product proposition"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/mvp-guide/mvp-feature-prioritisation-matrix.jpg",
+          "alt": "Impact vs Effort matrix showing Must-have (include in MVP), Nice-to-have (consider later), Can-be-done (if time allows), and Skip for the MVP.",
+          "caption": "Impact vs. Effort prioritisation matrix for separating core MVP capabilities from later additions."
+        },
+        {
+          "type": "p",
+          "text": "The objective is not to build the fewest possible features."
+        },
+        {
+          "type": "p",
+          "text": "It is to build the smallest coherent experience that delivers the promised outcome."
+        },
+        {
+          "type": "h3",
+          "text": "Step 4: Prioritise using impact, confidence and effort"
+        },
+        {
+          "type": "p",
+          "text": "When you have multiple potential features, use a basic prioritisation model."
+        },
+        {
+          "type": "p",
+          "text": "Score each feature on:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Impact:** How much does it contribute to solving the customer problem?",
+            "**Confidence:** How strong is the evidence that users need it?",
+            "**Effort:** How much time and engineering work will it require?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A simple score can be calculated as:"
+        },
+        {
+          "type": "quote",
+          "text": "**Priority score = (Impact × Confidence) ÷ Effort**"
+        },
+        {
+          "type": "p",
+          "text": "For example, booking confirmation might have high impact, strong confidence and low implementation effort. It should therefore be prioritised over an advanced analytics dashboard."
+        },
+        {
+          "type": "p",
+          "text": "This is not a universal product management formula. It is a way to make trade-offs explicit."
+        },
+        {
+          "type": "p",
+          "text": "The scores are only as useful as the evidence behind them."
+        },
+        {
+          "type": "h3",
+          "text": "A practical feature prioritisation rule"
+        },
+        {
+          "type": "p",
+          "text": "For every feature you want to add, ask:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Which customer problem does this solve?",
+            "Is this necessary for the core workflow?",
+            "What evidence suggests customers need it?",
+            "Can we test the same assumption manually?",
+            "What happens if we do not build it now?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If a feature does not contribute to the primary customer outcome or test an important assumption, it probably does not belong in the first release."
+        },
+        {
+          "type": "worksheet_cta"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "4. Choose: Decide How You Should Build Your MVP"
+        },
+        {
+          "type": "p",
+          "text": "After defining what to build, you need to decide how to build it."
+        },
+        {
+          "type": "p",
+          "text": "This decision has a direct impact on cost, delivery time, flexibility and future maintenance."
+        },
+        {
+          "type": "p",
+          "text": "There is no universally correct development approach. The right choice depends on your product's technical requirements, business model, available resources and expected learning."
+        },
+        {
+          "type": "h3",
+          "text": "Option 1: No-code or low-code development"
+        },
+        {
+          "type": "p",
+          "text": "No-code and low-code platforms allow founders to build functional applications using visual interfaces, pre-built components and integrations."
+        },
+        {
+          "type": "p",
+          "text": "They can be useful when:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The product has relatively standard workflows.",
+            "You need to test a business proposition quickly.",
+            "You have limited engineering resources.",
+            "Your initial requirements do not involve complex custom functionality."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For example, a basic appointment booking workflow could potentially be tested using an existing scheduling tool, forms and automation."
+        },
+        {
+          "type": "p",
+          "text": "**Trade-off:** You may encounter limitations around custom functionality, performance, integrations, data ownership or future scalability."
+        },
+        {
+          "type": "h3",
+          "text": "Option 2: AI-assisted development"
+        },
+        {
+          "type": "p",
+          "text": "AI coding tools can help teams accelerate development by generating code, explaining errors, creating tests and assisting with implementation."
+        },
+        {
+          "type": "p",
+          "text": "They can be particularly useful for:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Building initial interfaces.",
+            "Creating standard application components.",
+            "Prototyping workflows.",
+            "Generating test cases.",
+            "Accelerating repetitive development tasks."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "However, AI-generated code is not automatically production-ready."
+        },
+        {
+          "type": "p",
+          "text": "You still need to think about architecture, security, data handling, testing, maintainability and the overall user experience."
+        },
+        {
+          "type": "p",
+          "text": "**Trade-off:** Faster code generation does not eliminate the need for engineering judgment or product validation."
+        },
+        {
+          "type": "h3",
+          "text": "Option 3: Custom software development"
+        },
+        {
+          "type": "p",
+          "text": "Custom development gives you greater control over the product architecture, functionality and integrations."
+        },
+        {
+          "type": "p",
+          "text": "It may be appropriate when:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The product has complex business logic.",
+            "You need specialised integrations.",
+            "Your workflow creates a meaningful competitive advantage.",
+            "Existing tools cannot support the required experience.",
+            "Security, performance or data requirements demand greater control."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Trade-off:** Custom development usually requires more planning, engineering resources and ongoing maintenance."
+        },
+        {
+          "type": "h3",
+          "text": "No-code vs AI-assisted vs custom development"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Factor",
+            "No-code / Low-code",
+            "AI-assisted",
+            "Custom development"
+          ],
+          "rows": [
+            [
+              "Initial speed",
+              "Often high",
+              "Can be high",
+              "Depends on scope"
+            ],
+            [
+              "Flexibility",
+              "Platform-dependent",
+              "High with engineering oversight",
+              "High"
+            ],
+            [
+              "Technical control",
+              "Limited to platform",
+              "Depends on implementation",
+              "High"
+            ],
+            [
+              "Engineering requirement",
+              "Lower",
+              "Still requires technical judgment",
+              "Higher"
+            ],
+            [
+              "Maintenance",
+              "Platform-dependent",
+              "Requires code ownership",
+              "Requires engineering ownership"
+            ],
+            [
+              "Best suited for",
+              "Standard workflows and experiments",
+              "Accelerated product development",
+              "Complex or differentiated products"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/mvp-guide/build-approach-decision-matrix.jpg",
+          "alt": "App Building Approach Decision Matrix matching situations to AI Builder, Expert Build, Figma Prototype, Custom Dev, or Low-Code.",
+          "caption": "Choosing the simplest build approach based on your current stage and technical complexity."
+        },
+        {
+          "type": "h3",
+          "text": "An important alternative: Build, buy, configure or do manually"
+        },
+        {
+          "type": "p",
+          "text": "Founders often assume that every product capability needs to be developed from scratch."
+        },
+        {
+          "type": "p",
+          "text": "That is rarely the most efficient starting point."
+        },
+        {
+          "type": "p",
+          "text": "For each requirement, consider four approaches:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Build:** Develop custom functionality when it is central to your product's differentiation.",
+            "**Buy:** Use an existing third-party product when the capability is standard.",
+            "**Configure:** Adapt an existing platform to your workflow.",
+            "**Do manually:** Perform a task manually when automation is not yet justified."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For our fitness booking product, you may not need to develop a complete notification system or payment infrastructure in the first release."
+        },
+        {
+          "type": "p",
+          "text": "You could use existing services or handle some processes manually while validating demand."
+        },
+        {
+          "type": "p",
+          "text": "The objective is to minimise unnecessary development without compromising the core customer experience."
+        },
+        {
+          "type": "h3",
+          "text": "How should you choose?"
+        },
+        {
+          "type": "p",
+          "text": "Before selecting a development approach, evaluate:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "What is the most important product assumption?",
+            "How quickly do we need to test it?",
+            "What technical complexity is unavoidable?",
+            "Which capabilities already exist?",
+            "What will it cost to maintain the solution?",
+            "Will this approach create problems if the product succeeds?"
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "**Choose the development approach that helps you learn and deliver value efficiently, not the technology that sounds most impressive.**"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "5. Estimate: Understand MVP Development Cost and Timeline"
+        },
+        {
+          "type": "p",
+          "text": "One of the most common questions founders ask is:"
+        },
+        {
+          "type": "p",
+          "text": "\"How much does it cost to build an MVP?\""
+        },
+        {
+          "type": "p",
+          "text": "There is no reliable universal price."
+        },
+        {
+          "type": "p",
+          "text": "A simple internal tool and a multi-sided marketplace with payments, authentication, integrations and complex workflows are very different products."
+        },
+        {
+          "type": "p",
+          "text": "The cost depends on the scope, development approach, team composition and quality requirements."
+        },
+        {
+          "type": "h3",
+          "text": "What determines MVP development cost?"
+        },
+        {
+          "type": "p",
+          "text": "The major cost drivers include:"
+        },
+        {
+          "type": "p",
+          "text": "**1. Product complexity:** A product with a few standard workflows is generally simpler than one involving complex business logic, multiple user roles or real-time interactions."
+        },
+        {
+          "type": "p",
+          "text": "**2. Design requirements:** A basic functional interface has different requirements from a highly customised product with multiple user journeys and advanced interactions."
+        },
+        {
+          "type": "p",
+          "text": "**3. Integrations:** Payments, communication services, external APIs, CRM systems and third-party platforms introduce implementation and testing work."
+        },
+        {
+          "type": "p",
+          "text": "**4. Technology choices:** The selected architecture, infrastructure, development tools and hosting requirements affect initial and ongoing costs."
+        },
+        {
+          "type": "p",
+          "text": "**5. Testing and security:** Authentication, permissions, data protection, reliability and quality assurance should be considered part of development, not optional work after launch."
+        },
+        {
+          "type": "p",
+          "text": "**6. Team structure:** Costs vary depending on whether you work with an internal engineering team, independent developers, a product studio or an agency."
+        },
+        {
+          "type": "h3",
+          "text": "How to estimate your MVP budget"
+        },
+        {
+          "type": "p",
+          "text": "Instead of starting with an arbitrary market price, estimate the work required."
+        },
+        {
+          "type": "p",
+          "text": "Use this structure:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Workstream",
+            "What it includes"
+          ],
+          "rows": [
+            [
+              "Product discovery",
+              "Research, requirements and scope definition"
+            ],
+            [
+              "UX/UI design",
+              "User journeys, wireframes and interface design"
+            ],
+            [
+              "Development",
+              "Frontend, backend and integrations"
+            ],
+            [
+              "Testing",
+              "Functional, usability and reliability testing"
+            ],
+            [
+              "Deployment",
+              "Infrastructure, hosting and release"
+            ],
+            [
+              "Post-launch",
+              "Bug fixes, monitoring and initial improvements"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Then estimate the effort required for each workstream."
+        },
+        {
+          "type": "quote",
+          "text": "**Estimated MVP budget = Discovery + Design + Development + Testing + Deployment + Contingency**"
+        },
+        {
+          "type": "p",
+          "text": "The contingency should reflect the uncertainty and technical risk of the project."
+        },
+        {
+          "type": "p",
+          "text": "Do not forget ongoing costs such as hosting, software subscriptions, third-party APIs, monitoring and maintenance."
+        },
+        {
+          "type": "h3",
+          "text": "How long does MVP development take?"
+        },
+        {
+          "type": "p",
+          "text": "The timeline depends on the scope and complexity."
+        },
+        {
+          "type": "p",
+          "text": "A useful way to estimate it is to work backwards from the first meaningful user test."
+        },
+        {
+          "type": "p",
+          "text": "Ask:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What must be completed before a user can test the product?",
+            "Which features are essential?",
+            "Which tasks can happen in parallel?",
+            "What external dependencies could delay development?",
+            "What needs to be tested before release?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Avoid committing to a delivery date before the core requirements and technical dependencies are understood."
+        },
+        {
+          "type": "p",
+          "text": "A smaller scope with a clear user journey is generally easier to deliver and learn from than an overloaded MVP."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "6. Build: Turn Your Requirements into a Working Product"
+        },
+        {
+          "type": "p",
+          "text": "Once the scope and development approach are clear, you can move into execution."
+        },
+        {
+          "type": "p",
+          "text": "This is where product planning must translate into a usable experience."
+        },
+        {
+          "type": "p",
+          "text": "A good development process does not begin with a large document and disappear until launch."
+        },
+        {
+          "type": "p",
+          "text": "It involves continuous collaboration between product, design and engineering."
+        },
+        {
+          "type": "h3",
+          "text": "Step 1: Write clear product requirements"
+        },
+        {
+          "type": "p",
+          "text": "Document what the product should do and how users will interact with it."
+        },
+        {
+          "type": "p",
+          "text": "For each important feature, define:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The user and their goal.",
+            "The problem being addressed.",
+            "The expected behaviour.",
+            "Important edge cases.",
+            "Acceptance criteria."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For example:"
+        },
+        {
+          "type": "callout",
+          "label": "Example Requirement",
+          "text": "**Feature:** Trainer availability management. **User story:** As a fitness trainer, I want to add my available time slots so that customers can book appointments without contacting me manually. **Acceptance criteria:** The trainer can create, edit, or remove an available slot; customers can see available slots; a confirmed booking prevents the same slot from being booked again."
+        },
+        {
+          "type": "p",
+          "text": "This is much more useful to a development team than simply writing \"Add calendar feature\" in a task list."
+        },
+        {
+          "type": "h3",
+          "text": "Step 2: Design the core user journey"
+        },
+        {
+          "type": "p",
+          "text": "Create wireframes or prototypes for the main workflow."
+        },
+        {
+          "type": "p",
+          "text": "Do not spend excessive time polishing every screen before testing the fundamental experience."
+        },
+        {
+          "type": "p",
+          "text": "Focus on whether users can understand:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What the product does.",
+            "What action they need to take.",
+            "How they complete the core task.",
+            "What happens after completion."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Step 3: Develop in small iterations"
+        },
+        {
+          "type": "p",
+          "text": "Break development into manageable pieces."
+        },
+        {
+          "type": "p",
+          "text": "**Iteration 1:** Trainer profile and availability management."
+        },
+        {
+          "type": "p",
+          "text": "**Iteration 2:** Customer booking workflow."
+        },
+        {
+          "type": "p",
+          "text": "**Iteration 3:** Booking confirmation and basic administration."
+        },
+        {
+          "type": "p",
+          "text": "**Iteration 4:** Testing, bug fixes and release preparation."
+        },
+        {
+          "type": "p",
+          "text": "The exact sequence depends on technical dependencies, but smaller iterations make progress visible and allow earlier feedback."
+        },
+        {
+          "type": "h3",
+          "text": "Step 4: Test the product before launch"
+        },
+        {
+          "type": "p",
+          "text": "Test the actual user journey, not just individual features."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Can a trainer create an account?",
+            "Can the trainer add availability?",
+            "Can a customer find the available slots?",
+            "Can a customer complete a booking?",
+            "Is the booking recorded correctly?",
+            "Can conflicting bookings be prevented?",
+            "Does the confirmation reach the right person?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Also test error states, permissions, data handling and usability."
+        },
+        {
+          "type": "p",
+          "text": "A product that works only in the ideal scenario is not ready for real users."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "7. Launch: Get Your First Real Users"
+        },
+        {
+          "type": "p",
+          "text": "A common mistake is treating launch as a marketing event."
+        },
+        {
+          "type": "p",
+          "text": "For an early-stage startup, the first launch should primarily be a learning exercise."
+        },
+        {
+          "type": "p",
+          "text": "You need to put the product in front of people who experience the problem and observe what happens."
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/mvp-guide/customer-journey-map-booking.jpg",
+          "alt": "Customer Journey Map for a booking app: Open the App, Check Recommendations, View Location and Studio Info, Book the Session, and Attend the Session with pain points and opportunities.",
+          "caption": "Illustrative end-to-end customer journey map highlighting friction points and improvement opportunities across a booking flow."
+        },
+        {
+          "type": "h3",
+          "text": "Start with a narrow customer segment"
+        },
+        {
+          "type": "p",
+          "text": "Do not attempt to launch to the entire market."
+        },
+        {
+          "type": "p",
+          "text": "For our example, start with a small group of independent fitness trainers who already manage appointments manually."
+        },
+        {
+          "type": "p",
+          "text": "You want users who closely match the initial target customer, not just people willing to try a new application."
+        },
+        {
+          "type": "h3",
+          "text": "Onboard users personally"
+        },
+        {
+          "type": "p",
+          "text": "For your first customers, manual onboarding can be valuable."
+        },
+        {
+          "type": "p",
+          "text": "Speak to users while they set up their accounts. Observe where they get stuck. Help them complete their first meaningful task."
+        },
+        {
+          "type": "p",
+          "text": "This creates opportunities to understand:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Which steps are confusing.",
+            "Which features are missing.",
+            "Which assumptions were incorrect.",
+            "What users find valuable.",
+            "Why users might stop using the product."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Manual onboarding is not necessarily a sign of a poor product. At an early stage, it can be an effective way to learn."
+        },
+        {
+          "type": "h3",
+          "text": "Collect feedback in context"
+        },
+        {
+          "type": "p",
+          "text": "Instead of asking users whether they like the product, ask about their experience."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What were you trying to accomplish?",
+            "Where did you experience difficulty?",
+            "What did you expect to happen?",
+            "What did you do instead?",
+            "Would you use this workflow again?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Observe behaviour wherever possible."
+        },
+        {
+          "type": "p",
+          "text": "A user may say that a product is useful but never return to it. Actual usage and repeat behaviour provide a different level of evidence."
+        },
+        {
+          "type": "h3",
+          "text": "Avoid adding every requested feature"
+        },
+        {
+          "type": "p",
+          "text": "Early users will have different needs."
+        },
+        {
+          "type": "p",
+          "text": "One customer may request a payment feature. Another may want WhatsApp notifications. Someone else may want a mobile application."
+        },
+        {
+          "type": "p",
+          "text": "Do not automatically convert every request into a development task."
+        },
+        {
+          "type": "p",
+          "text": "Look for repeated problems across your target segment and determine whether a proposed feature supports the product's core value proposition."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "8. Measure: Understand Whether Your MVP Is Working"
+        },
+        {
+          "type": "p",
+          "text": "Launching your MVP is not the finish line."
+        },
+        {
+          "type": "p",
+          "text": "It is the beginning of a more evidence-driven product development process."
+        },
+        {
+          "type": "p",
+          "text": "You need to determine whether users are getting value and whether the product is showing signs of sustainable demand."
+        },
+        {
+          "type": "p",
+          "text": "Start by defining a small set of meaningful metrics."
+        },
+        {
+          "type": "h3",
+          "text": "Important MVP metrics"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Metric",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "Sign-up conversion",
+              "Whether people are interested enough to register"
+            ],
+            [
+              "Activation rate",
+              "Whether users reach their first meaningful outcome"
+            ],
+            [
+              "Core workflow completion",
+              "Whether users successfully use the main functionality"
+            ],
+            [
+              "Repeat usage",
+              "Whether users return to the product"
+            ],
+            [
+              "Retention",
+              "Whether users continue using it over time"
+            ],
+            [
+              "Conversion to paid",
+              "Whether users demonstrate willingness to pay"
+            ],
+            [
+              "Time to value",
+              "How quickly users experience the product's benefit"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/mvp-guide/mvp-measurement-dashboard-illustrative.jpg",
+          "alt": "Illustrative MVP measurement dashboard mockup showing hypothetical metrics for a yoga booking app including activation funnel, bookings completed, and retention.",
+          "caption": "Illustrative / hypothetical dashboard mockup only. All figures shown (e.g., 29.6K Active Users, 6,083 Bookings, 8.6% Conversion, 44.2% Retention) are fictional examples and not actual customer results or industry benchmarks."
+        },
+        {
+          "type": "p",
+          "text": "For the fitness booking example, you might track:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "How many trainers create profiles.",
+            "How many trainers publish availability.",
+            "How many customers complete a booking.",
+            "How many bookings are completed successfully.",
+            "How often trainers return to manage appointments.",
+            "How many trainers are willing to pay for the service."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Do not treat every metric as equally important."
+        },
+        {
+          "type": "p",
+          "text": "If your core proposition is appointment management, a high number of registrations means little if customers never complete bookings."
+        },
+        {
+          "type": "h3",
+          "text": "Define success before running the experiment"
+        },
+        {
+          "type": "p",
+          "text": "Before launch, decide what evidence would justify further investment."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A meaningful proportion of onboarded trainers publish availability.",
+            "Customers successfully complete the booking workflow.",
+            "Trainers return to manage subsequent appointments.",
+            "Some trainers express willingness to pay or commit to a paid pilot."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The actual thresholds should depend on your customer segment, acquisition channel, pricing and business model."
+        },
+        {
+          "type": "p",
+          "text": "There is no universal activation or retention benchmark that proves an MVP is successful."
+        },
+        {
+          "type": "p",
+          "text": "The purpose of measurement is to make better decisions, not to produce impressive-looking dashboards."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "9. Decide: Iterate, Pivot or Stop"
+        },
+        {
+          "type": "p",
+          "text": "After collecting evidence, you need to decide what happens next."
+        },
+        {
+          "type": "p",
+          "text": "This is one of the most important stages of MVP development."
+        },
+        {
+          "type": "p",
+          "text": "Do not continue building simply because you have already invested time and money."
+        },
+        {
+          "type": "p",
+          "text": "Your next decision should be based on what you have learned."
+        },
+        {
+          "type": "p",
+          "text": "There are three broad possibilities."
+        },
+        {
+          "type": "image",
+          "src": "/assets/writing/mvp-guide/mvp-decision-matrix-iterate-pivot-stop.jpg",
+          "alt": "MVP Decision Matrix mapping Strong vs Weak Evidence and Undesired vs Desired Outcomes across Kill, Scale, Pivot, and Persevere.",
+          "caption": "MVP Decision Matrix: mapping evidence strength and outcome against whether to iterate, persevere, pivot, or stop."
+        },
+        {
+          "type": "h3",
+          "text": "Option 1: Iterate"
+        },
+        {
+          "type": "p",
+          "text": "Continue improving the existing product when users are experiencing value but specific parts of the experience need improvement."
+        },
+        {
+          "type": "p",
+          "text": "For example: trainers successfully receive bookings, but they frequently struggle with rescheduling. You may improve the rescheduling workflow rather than expanding into unrelated functionality."
+        },
+        {
+          "type": "h3",
+          "text": "Option 2: Pivot"
+        },
+        {
+          "type": "p",
+          "text": "Change an important part of your product proposition when the evidence suggests that your original assumption was incomplete or incorrect."
+        },
+        {
+          "type": "p",
+          "text": "You might discover that independent trainers are less interested in a customer-facing booking marketplace and more interested in a simple tool for managing existing clients. That could lead to a different product direction."
+        },
+        {
+          "type": "p",
+          "text": "A pivot should respond to evidence, not simply a founder's changing interests."
+        },
+        {
+          "type": "h3",
+          "text": "Option 3: Stop"
+        },
+        {
+          "type": "p",
+          "text": "Sometimes the evidence suggests that the opportunity is not worth pursuing."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The problem does not occur frequently enough.",
+            "Customers are satisfied with existing alternatives.",
+            "Users are unwilling to change their behaviour.",
+            "The economics of acquiring and serving customers do not work.",
+            "The solution requires more resources than the opportunity justifies."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Stopping an idea after a well-designed experiment can be a good business decision. It prevents further investment in a proposition that has not demonstrated sufficient potential."
+        },
+        {
+          "type": "h3",
+          "text": "A simple decision framework"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Evidence",
+            "Possible decision"
+          ],
+          "rows": [
+            [
+              "Users complete the core workflow and return",
+              "Continue iterating"
+            ],
+            [
+              "Users experience value but struggle with a specific step",
+              "Improve that workflow"
+            ],
+            [
+              "Users consistently prefer a different solution",
+              "Reconsider the product proposition"
+            ],
+            [
+              "Users show interest but will not pay",
+              "Revisit the customer segment, value or business model"
+            ],
+            [
+              "The problem is weak or demand is insufficient",
+              "Consider stopping"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The important point is to make a deliberate decision rather than continuing development without a clear reason."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "10. A Real Product Lesson: Let User Behaviour Change Your Roadmap"
+        },
+        {
+          "type": "p",
+          "text": "A product decision does not become correct simply because it was based on research, a well-written PRD or a carefully designed user journey."
+        },
+        {
+          "type": "p",
+          "text": "The real test begins after users start interacting with the product."
+        },
+        {
+          "type": "p",
+          "text": "I experienced this while working on the [Gold SIP](/projects/#gold-sip) feature at GoSats."
+        },
+        {
+          "type": "p",
+          "text": "The initial product direction was straightforward: make it easier for users to accumulate digital gold through smaller, recurring investments."
+        },
+        {
+          "type": "p",
+          "text": "A Gold SIP offered a structured way to build a gold investment habit without requiring users to make a large purchase upfront."
+        },
+        {
+          "type": "p",
+          "text": "We took the feature from research and product planning through design and launch."
+        },
+        {
+          "type": "p",
+          "text": "But after launch, user behaviour highlighted something important: users were also interested in buying gold in larger, one-time amounts rather than limiting themselves to recurring investments."
+        },
+        {
+          "type": "p",
+          "text": "This was an important product signal. The assumption that recurring investments would be the primary way users wanted to buy gold did not tell the complete story."
+        },
+        {
+          "type": "p",
+          "text": "Instead of treating this as a problem with the original feature, we used it as an opportunity to expand the product."
+        },
+        {
+          "type": "p",
+          "text": "The next iteration introduced two capabilities:"
+        },
+        {
+          "type": "p",
+          "text": "**Lump-sum gold purchases:** Users could invest a larger amount whenever they wanted, rather than relying only on recurring contributions."
+        },
+        {
+          "type": "p",
+          "text": "**Gold price alerts:** Users could stay informed about gold price movements and make purchase decisions with more context."
+        },
+        {
+          "type": "p",
+          "text": "The product evolved from offering one investment behaviour to supporting multiple ways of buying gold."
+        },
+        {
+          "type": "p",
+          "text": "The broader lesson is not that lump-sum purchases are always better than SIPs."
+        },
+        {
+          "type": "p",
+          "text": "It is that product teams should be willing to revisit their assumptions when actual user behaviour reveals a different need."
+        },
+        {
+          "type": "h3",
+          "text": "What startup founders should take away"
+        },
+        {
+          "type": "p",
+          "text": "When you launch an MVP, do not measure success only by sign-ups, downloads or feature usage."
+        },
+        {
+          "type": "p",
+          "text": "Look for evidence that challenges your original assumptions:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Are users completing the workflow you designed?",
+            "Are they using the product in ways you did not anticipate?",
+            "Are they repeatedly asking for an alternative to your core workflow?",
+            "Are they willing to pay for the problem you are solving?",
+            "Does the evidence justify changing your roadmap?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Your first version is a hypothesis made tangible. It is not a commitment to keep building in the same direction."
+        },
+        {
+          "type": "quote",
+          "text": "**Build with a clear hypothesis. Launch to collect evidence. Iterate based on what users actually need.**"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "11. Common MVP Development Mistakes to Avoid"
+        },
+        {
+          "type": "p",
+          "text": "Even with a clear process, founders frequently make mistakes that increase development cost and reduce the quality of learning."
+        },
+        {
+          "type": "p",
+          "text": "Here are some of the most common ones."
+        },
+        {
+          "type": "h3",
+          "text": "Mistake 1: Building too many features"
+        },
+        {
+          "type": "p",
+          "text": "An MVP becomes ineffective when it tries to serve multiple customer segments and use cases simultaneously."
+        },
+        {
+          "type": "p",
+          "text": "**Better approach:** Start with one customer segment, one important problem and one core workflow."
+        },
+        {
+          "type": "h3",
+          "text": "Mistake 2: Confusing customer interest with demand"
+        },
+        {
+          "type": "p",
+          "text": "People saying that an idea sounds interesting does not prove that they will use or pay for it."
+        },
+        {
+          "type": "p",
+          "text": "**Better approach:** Look for behavioural evidence, actual usage, commitments, repeat engagement and willingness to pay."
+        },
+        {
+          "type": "h3",
+          "text": "Mistake 3: Choosing technology before defining the problem"
+        },
+        {
+          "type": "p",
+          "text": "Founders sometimes decide to use a particular framework, AI model or technology stack before establishing what the product needs to do."
+        },
+        {
+          "type": "p",
+          "text": "**Better approach:** Define the product requirements first. Choose technology based on those requirements."
+        },
+        {
+          "type": "h3",
+          "text": "Mistake 4: Treating AI as a shortcut to product-market fit"
+        },
+        {
+          "type": "p",
+          "text": "AI tools can accelerate development, but they cannot automatically validate a business problem or create customer demand."
+        },
+        {
+          "type": "p",
+          "text": "**Better approach:** Use AI where it creates measurable value. Keep the product proposition and user problem at the centre."
+        },
+        {
+          "type": "h3",
+          "text": "Mistake 5: Ignoring onboarding"
+        },
+        {
+          "type": "p",
+          "text": "A product may solve a real problem but still fail because users cannot understand how to get started."
+        },
+        {
+          "type": "p",
+          "text": "**Better approach:** Design and measure the first meaningful user experience from the beginning."
+        },
+        {
+          "type": "h3",
+          "text": "Mistake 6: Launching without success criteria"
+        },
+        {
+          "type": "p",
+          "text": "Without defined success measures, teams may continue developing features without knowing whether the product is improving."
+        },
+        {
+          "type": "p",
+          "text": "**Better approach:** Establish the assumptions, metrics and decision criteria before launch."
+        },
+        {
+          "type": "h3",
+          "text": "Mistake 7: Scaling before understanding retention"
+        },
+        {
+          "type": "p",
+          "text": "Acquiring more users does not fix a product that fails to deliver value after registration."
+        },
+        {
+          "type": "p",
+          "text": "**Better approach:** Understand activation, repeat usage and retention before investing heavily in acquisition."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "12. Your Startup MVP Planning Checklist"
+        },
+        {
+          "type": "p",
+          "text": "Use this checklist before committing significant resources to development."
+        },
+        {
+          "type": "h3",
+          "text": "Validate"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "Have I identified a specific target customer?",
+            "Can I clearly explain the problem?",
+            "Have I spoken to people who experience it?",
+            "Do I understand their current alternatives?",
+            "Have I tested whether the problem is important enough to solve?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Prioritise"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "Have I defined the primary user outcome?",
+            "Have I mapped the core user journey?",
+            "Have I identified the essential features?",
+            "Have I separated future features from MVP requirements?",
+            "Can I explain why each included feature matters?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Choose"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "Have I evaluated no-code, AI-assisted and custom development?",
+            "Have I considered existing products and integrations?",
+            "Have I identified the technical dependencies?",
+            "Have I considered ongoing maintenance and operational costs?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Build"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "Are the product requirements clear?",
+            "Have I defined acceptance criteria?",
+            "Have I designed the core user journey?",
+            "Is the product being developed in manageable iterations?",
+            "Have I tested the complete workflow?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Launch and decide"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "Have I identified the initial user group?",
+            "Is onboarding ready?",
+            "Have I defined activation and retention metrics?",
+            "Have I established success criteria?",
+            "Do I know what evidence would make me iterate, pivot or stop?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you cannot answer these questions, you may be moving into development with more uncertainty than necessary."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "13. When Should You Work With a Product Consultant or Development Partner?"
+        },
+        {
+          "type": "p",
+          "text": "Not every startup needs an external product consultant."
+        },
+        {
+          "type": "p",
+          "text": "If you have a clear problem, a capable product and engineering team, and the resources to execute, you may be able to manage the process internally."
+        },
+        {
+          "type": "p",
+          "text": "However, external product support can be valuable when:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "You have a business idea but cannot translate it into a clear product scope.",
+            "You are unsure which features should be included in the first release.",
+            "Your development team is building without a clear product direction.",
+            "You need help evaluating AI opportunities and implementation approaches.",
+            "You have launched a product but are struggling with activation or retention.",
+            "You need a roadmap that connects product work to business outcomes.",
+            "You want to reduce the risk of investing in the wrong solution."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A product engagement should produce tangible outputs, not just meetings and recommendations."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Product discovery and research.",
+            "Customer problem definition.",
+            "Product strategy and positioning.",
+            "MVP scope and feature prioritisation.",
+            "PRDs and acceptance criteria.",
+            "UX flows and wireframes.",
+            "Technical approach and build recommendations.",
+            "Product roadmap.",
+            "Success metrics and analytics framework.",
+            "Go-to-market and launch planning."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The right engagement should leave you with clearer decisions and a practical path to execution."
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "Conclusion: Build Less, Learn Faster, Make Better Decisions"
+        },
+        {
+          "type": "p",
+          "text": "Building an MVP is not about creating a cheap version of your final product."
+        },
+        {
+          "type": "p",
+          "text": "It is about reducing uncertainty before committing significant time, money and engineering resources."
+        },
+        {
+          "type": "p",
+          "text": "The process is straightforward, but it requires discipline:"
+        },
+        {
+          "type": "p",
+          "text": "**Validate** the customer problem before developing the solution."
+        },
+        {
+          "type": "p",
+          "text": "**Prioritise** the smallest set of features that delivers a meaningful outcome."
+        },
+        {
+          "type": "p",
+          "text": "**Choose** the right development approach based on your requirements and constraints."
+        },
+        {
+          "type": "p",
+          "text": "**Launch** with a focused group of real users."
+        },
+        {
+          "type": "p",
+          "text": "**Decide** whether to iterate, pivot or stop based on evidence."
+        },
+        {
+          "type": "p",
+          "text": "Your first product release does not need to be perfect. It needs to be useful enough to test your most important assumptions and reveal what should happen next."
+        },
+        {
+          "type": "p",
+          "text": "The goal is not simply to ship an MVP."
+        },
+        {
+          "type": "quote",
+          "text": "**The goal is to make your next product decision better than your last one.**"
+        },
+        {
+          "type": "p",
+          "text": "For more on this mindset, read [Product Management Is Not About Managing Features. It's About Making Better Decisions.](/writing/pm-making-better-decisions/)"
+        },
+        {
+          "type": "worksheet_cta"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": "Need Help Planning Your Startup MVP?"
+        },
+        {
+          "type": "p",
+          "text": "Turning an idea into a working product involves more than choosing a technology stack or writing a feature list."
+        },
+        {
+          "type": "p",
+          "text": "You need to understand the customer problem, define the right scope, choose a practical development approach and establish how success will be measured."
+        },
+        {
+          "type": "p",
+          "text": "I work across product strategy, product discovery, MVP planning, AI product development and product growth to help founders turn business ideas into focused, executable product plans."
+        },
+        {
+          "type": "p",
+          "text": "If you are planning a new product or trying to bring clarity to an existing one, let's discuss what you should build, what you should avoid and what needs to be validated first."
+        },
+        {
+          "type": "p",
+          "text": "**[Discuss Your Product Idea →](mailto:harsh.work.8055@gmail.com?subject=Startup%20MVP%20Conversation)**"
+        },
+        {
+          "type": "p",
+          "text": "[About & Skills](/about/) · [View Product Projects](/projects/) · [Contact](mailto:harsh.work.8055@gmail.com)"
+        }
+      ]
+    },
+    {
       "slug": "pm-making-better-decisions",
       "title": "Product Management Is Not About Managing Features. It's About Making Better Decisions.",
       "status": "Published",
       "date": "2026-12-01",
       "readTime": "7 min read",
       "topic": "Product Management",
-      "coverImage": "/assets/writing/pm-decisions/hero-decisions.jpg",
+      "coverImage": "/assets/writing/pm-decisions/projectset-mentor.jpg",
       "summary": "Why shipping every roadmap item doesn't guarantee product success—and the six interconnected decisions that separate feature factories from outcome-driven teams.",
       "content": [
         {
@@ -1152,6 +3134,26 @@
       ]
     },
     {
+      "slug": "gosats-shopping-ai",
+      "title": "GoSats Shopping AI Agent",
+      "company": "GoSats",
+      "role": "Product Management Intern",
+      "topic": "AI / Fintech / Shopping Agent",
+      "summary": "Worked on GoSats's Shopping AI Agent experience during my Product Management internship, helping users discover rewards and shop smarter.",
+      "outcomes": [
+        "Shopping AI Agent",
+        "GoSats Product Team"
+      ],
+      "links": [
+        {
+          "label": "LinkedIn Post",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7353362381684531200/"
+        }
+      ],
+      "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7353362381684531200?collapsed=1",
+      "previewImage": "/assets/projects/gosats-shopping-ai.jpg"
+    },
+    {
       "slug": "ai-resume-builder",
       "title": "AI Resume Builder",
       "company": "HCL GUVI",
@@ -1161,6 +3163,12 @@
       "outcomes": [
         "1,000+ users in first 2 months",
         "Acquisition & activation targets achieved"
+      ],
+      "links": [
+        {
+          "label": "AI Resume Builder",
+          "url": "https://www.guvi.in/free-resume-builder/"
+        }
       ],
       "sections": [
         "User problem",
@@ -1206,7 +3214,7 @@
       "company": "Spring Money",
       "role": "Product Management Intern",
       "topic": "Fintech / Lending",
-      "summary": "Contributed to product improvements around the Loan Assist experience.",
+      "summary": "Contributed to product improvements around the Loan Assist experience (June 2024 live project with Spring Money & Product Space).",
       "outcomes": [
         "~30% reported engagement improvement"
       ],
@@ -1214,6 +3222,12 @@
         "Problem and context",
         "Lending workflow",
         "Engagement improvements"
+      ],
+      "links": [
+        {
+          "label": "Appreciation Certificate",
+          "url": "https://drive.google.com/file/d/1ESeE-jZYd3f6p_UuhC2RmycQ-Oe1Hvc-/view?usp=drive_link"
+        }
       ]
     },
     {
@@ -1234,6 +3248,204 @@
         "Pricing and monetization",
         "GTM strategy",
         "Product roadmap"
+      ]
+    },
+    {
+      "slug": "projectset",
+      "title": "ProjectSet AI Mentor",
+      "company": "ProjectSet",
+      "role": "AI Product Builder",
+      "topic": "AI / EdTech / Contextual Mentor",
+      "summary": "Built a contextual AI Mentor for project-based learning that explains unfamiliar concepts in-context without revealing confidential project data.",
+      "outcomes": [
+        "Contextual AI Mentor",
+        "In-project concept explanations"
+      ],
+      "links": [
+        {
+          "label": "ProjectSet",
+          "url": "https://projectset.com"
+        },
+        {
+          "label": "Read Case Context",
+          "url": "/writing/pm-making-better-decisions/"
+        }
+      ],
+      "previewImage": "/assets/writing/pm-decisions/projectset-mentor.jpg"
+    },
+    {
+      "slug": "gosats-onboarding",
+      "title": "GoSats Onboarding & Activation",
+      "company": "GoSats Live Project",
+      "role": "Product Case Study",
+      "topic": "Fintech / Activation",
+      "summary": "Simplified the GoSats user onboarding experience and drove activation via streamlined sign-up, gamified 3-transaction challenges, enhanced payment options, and real-time reward visibility.",
+      "outcomes": [
+        "Onboarding & Activation"
+      ],
+      "links": [
+        {
+          "label": "View Deck",
+          "url": "https://www.canva.com/design/DAGTY0oPW88/bwe2tiHlaDLD7obfFH0aZw/view?utm_content=DAGTY0oPW88&utm_campaign=designshare&utm_medium=link&utm_source=editor"
+        }
+      ]
+    },
+    {
+      "slug": "fintai",
+      "title": "FintAI",
+      "company": "Concept / AI Fintech",
+      "role": "Product Builder",
+      "topic": "AI / Personal Finance",
+      "summary": "Personal finance product targeted at Indian users featuring an AI-powered personal finance advisor chatbot to improve financial literacy and track portfolios by risk appetite.",
+      "outcomes": [
+        "AI Personal Finance Advisor"
+      ],
+      "links": [
+        {
+          "label": "View Deck",
+          "url": "https://www.canva.com/design/DAGQX6p-DZc/453pCxGcUavKwYDvCHnQOw/view?utm_content=DAGQX6p-DZc&utm_campaign=designshare&utm_medium=link&utm_source=editor"
+        }
+      ]
+    },
+    {
+      "slug": "product-space-growth",
+      "title": "Product Space Growth Capstone",
+      "company": "Product Space",
+      "role": "Product Management Fellow",
+      "topic": "Growth / Strategy",
+      "summary": "Conducted market research, competitive analysis, and growth experimentation design, culminating in a strategic growth plan.",
+      "outcomes": [
+        "Top 5% of cohort",
+        "3rd place in capstone"
+      ],
+      "links": [
+        {
+          "label": "View Capstone Site",
+          "url": "https://productspace-collegecollab.my.canva.site/"
+        }
+      ]
+    },
+    {
+      "slug": "cleartrip-prd",
+      "title": "Cleartrip Multi-Modal Route PRD",
+      "company": "Product Case Study",
+      "role": "Product Spec (PRD)",
+      "topic": "Travel / Product Discovery",
+      "summary": "Comprehensive PRD enabling Cleartrip users to plan end-to-end trips with best-mode route suggestions across Cabs, Trains, Flights, and Buses.",
+      "outcomes": [
+        "End-to-End PRD"
+      ],
+      "links": [
+        {
+          "label": "Read PRD on Notion",
+          "url": "https://harshcreation.notion.site/CLEARTRIP-PRD-Let-users-plan-their-trip-and-suggest-the-best-possible-routes-2e11e3d45d9746c49567285defeefd95?pvs=4"
+        }
+      ]
+    },
+    {
+      "slug": "flipkart-rca",
+      "title": "Flipkart Cart Decline RCA",
+      "company": "Product Case Study",
+      "role": "Root Cause Analysis",
+      "topic": "E-Commerce / Analytics",
+      "summary": "Root cause analysis investigating a decline in add-to-cart rates on Flipkart and proposing actionable product fixes.",
+      "outcomes": [
+        "Funnel & Conversion RCA"
+      ],
+      "links": [
+        {
+          "label": "Read RCA on Notion",
+          "url": "https://harshcreation.notion.site/RCA-FLIPKART-by-HARSH-09ce2848a6b0423fa419f4863a2cf53d?pvs=4"
+        }
+      ]
+    },
+    {
+      "slug": "flipkart-grid-api-security",
+      "title": "Flipkart Grid API Security Shield",
+      "company": "Flipkart Grid",
+      "role": "Product Concept",
+      "topic": "Security / Infrastructure",
+      "summary": "API Security Shield automating API discovery, monitoring, and OWASP-compliant protection using ML and real-time threat detection.",
+      "outcomes": [
+        "Automated API Discovery & Protection"
+      ],
+      "links": [
+        {
+          "label": "View Deck",
+          "url": "https://www.canva.com/design/DAGONy61OXA/9Rj2u15c_m_ifOWTzndoeg/edit?utm_content=DAGONy61OXA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+        }
+      ]
+    },
+    {
+      "slug": "myfitnesspal-improvement",
+      "title": "MyFitnessPal Engagement & Retention",
+      "company": "Product Case Study",
+      "role": "Product Teardown",
+      "topic": "HealthTech / Retention",
+      "summary": "Product teardown and improvement proposals focused on boosting daily engagement, retention, and premium conversion.",
+      "outcomes": [
+        "Engagement & Retention"
+      ],
+      "links": [
+        {
+          "label": "Read on Notion",
+          "url": "https://harshcreation.notion.site/Product-Improvement-by-Harsh-e6b009891e104febaccef9acce3f77fa?pvs=4"
+        }
+      ]
+    },
+    {
+      "slug": "healthifyme-engagement",
+      "title": "HealthifyMe User Engagement",
+      "company": "Product Case Study",
+      "role": "Team Lead",
+      "topic": "HealthTech / Engagement",
+      "summary": "Identified feature optimizations and engagement loops to increase retention and daily active usage in a competitive fitness market.",
+      "outcomes": [
+        "Retention & DAU Strategy"
+      ],
+      "links": [
+        {
+          "label": "View Deck",
+          "url": "https://www.canva.com/design/DAGK1_7nOTk/JfmFMJYWuy5E8kgQ4yGZkg/view?utm_content=DAGK1_7nOTk&utm_campaign=designshare&utm_medium=link&utm_source=editor#1"
+        }
+      ]
+    },
+    {
+      "slug": "phonepe-growth-case-study",
+      "title": "PhonePe Growth & Segmentation",
+      "company": "Product Case Study",
+      "role": "Product Analyst",
+      "topic": "Fintech / Growth",
+      "summary": "In-depth analysis of user demographics, transaction behaviors, and engagement patterns to inform targeted growth and CLV strategies.",
+      "outcomes": [
+        "User Segmentation & CLV"
+      ],
+      "links": [
+        {
+          "label": "PhonePe Case Study",
+          "url": "https://lnkd.in/dat45rcH"
+        },
+        {
+          "label": "PhonePe & Uber Segmentation",
+          "url": "https://radial-buckthorn-e1d.notion.site/User-Segmentation-f8eff08e164a4686a1632a5ac387c865"
+        }
+      ]
+    },
+    {
+      "slug": "cafeteria-app",
+      "title": "Employee Cafeteria App",
+      "company": "Product Design",
+      "role": "Product Designer",
+      "topic": "Consumer / Workplace",
+      "summary": "Designed an employee-centric cafeteria ordering app focused on personalization, menu discovery, feedback, and reduced wait times.",
+      "outcomes": [
+        "UX & Product Design"
+      ],
+      "links": [
+        {
+          "label": "View Design on Notion",
+          "url": "https://harshcreation.notion.site/PRODUCT-DESIGN-BY-HARSH-RAJ-7c33ae154bdb4d7aad8ae2565220c208?pvs=4"
+        }
       ]
     }
   ],
@@ -1317,6 +3529,47 @@
         "Automation",
         "Technology and entrepreneurship",
         "Building useful things from scratch"
+      ]
+    },
+    {
+      "id": "certifications",
+      "title": "Certifications",
+      "certificates": [
+        {
+          "title": "Product Management Fellowship (10 Weeks)",
+          "issuer": "Product Space",
+          "date": "Aug 2024",
+          "details": "Certificate of Graduation — Product Management Fellowship.",
+          "url": "https://drive.google.com/file/d/1gfuo53C5FBeuKt-y6VYMEvkxyp4JHlLF/view?usp=drive_link"
+        },
+        {
+          "title": "Live Project — Optimizing Loan Assist",
+          "issuer": "Spring Money & Product Space",
+          "date": "Jun 2024",
+          "details": "Certificate of Appreciation for optimizing the Loan Assist product to increase user engagement.",
+          "url": "https://drive.google.com/file/d/1ESeE-jZYd3f6p_UuhC2RmycQ-Oe1Hvc-/view?usp=drive_link"
+        },
+        {
+          "title": "Product Management Job Simulation",
+          "issuer": "Electronic Arts (Forage)",
+          "date": "Oct 2024",
+          "details": "Completed KPI analysis and data-driven product presentation tasks.",
+          "url": "https://drive.google.com/file/d/1qv16Axd8Wns5tMbNmzhBsocp2XH2eWau/view"
+        },
+        {
+          "title": "Software Engineering Job Simulation",
+          "issuer": "Goldman Sachs (Forage)",
+          "date": "Oct 2024",
+          "details": "Completed password database security analysis simulation.",
+          "url": "https://drive.google.com/file/d/1tpU6sarnQNsonE-HJhpUlo0FEhAKa8Q2/view?usp=drive_link"
+        },
+        {
+          "title": "Web Development Training",
+          "issuer": "Udgam IIT Guwahati / Coincent",
+          "date": "Nov 2022",
+          "details": "Certificate of Participation (Aug–Oct 2022).",
+          "url": "https://drive.google.com/file/d/1MWHoFiwLgYFJODMkauXKGDXI8uZUhrxN/view?usp=drive_link"
+        }
       ]
     }
   ]

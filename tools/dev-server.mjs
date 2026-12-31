@@ -20,6 +20,9 @@ const MIME = {
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.vcf': 'text/vcard; charset=utf-8',
+  '.pdf': 'application/pdf',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 function readStore() {
@@ -129,10 +132,15 @@ const server = http.createServer(async (req, res) => {
     return sendJSON(res, 200, { ok: true, message: 'Subscribed! Welcome aboard.' });
   }
 
-  // Static files
+  // Static files (prefer pre-rendered /writing/<slug>/index.html when present)
   let target = resolve(pub, '.' + pathname);
   if (pathname.startsWith('/writing/') && pathname !== '/writing/' && !pathname.includes('.')) {
-    target = resolve(pub, 'writing/article.html');
+    const staticIndex = resolve(target, 'index.html');
+    if (existsSync(staticIndex)) {
+      target = staticIndex;
+    } else {
+      target = resolve(pub, 'writing/article.html');
+    }
   }
   if (!target.startsWith(pub)) {
     res.writeHead(403);

@@ -151,15 +151,17 @@ export default {
       }
     }
 
-    // Rewrite /writing/<slug>/ to /writing/article.html
-    let assetRequest = request;
-    if (pathname.startsWith('/writing/') && pathname !== '/writing/' && !pathname.includes('.')) {
+    // Serve pre-rendered /writing/<slug>/index.html if present, else fallback to article.html
+    let assetResponse = await env.ASSETS.fetch(request);
+    if (
+      assetResponse.status === 404 &&
+      pathname.startsWith('/writing/') &&
+      pathname !== '/writing/' &&
+      !pathname.includes('.')
+    ) {
       const rewritten = new URL('/writing/article.html', request.url);
-      assetRequest = new Request(rewritten, request);
+      assetResponse = await env.ASSETS.fetch(new Request(rewritten, request));
     }
-
-    // Serve static assets & record page views asynchronously
-    const assetResponse = await env.ASSETS.fetch(assetRequest);
     if (request.method === 'GET' && !pathname.includes('.') && assetResponse.status === 200) {
       ctx.waitUntil(recordVisit(request, env));
     }

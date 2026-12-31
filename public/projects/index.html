@@ -22,13 +22,21 @@
   </nav>
 
   <main class="page" data-projects-root>
-    <header class="sub-header">
-      <span class="label">Selected Work</span>
-      <h1 class="sub-title">Selected work.</h1>
-      <p class="sub-lead">A collection of products and experiments I've worked on across fintech, EdTech, AI and SaaS.</p>
+    <header class="pj-head">
+      <div>
+        <span class="label">Products, Case Studies &amp; Experiments</span>
+        <h1 class="pj-title">Selected work.</h1>
+      </div>
+      <a class="pj-avatar-link" href="/about/" aria-label="About Harsh Raj">
+        <img src="/assets/profile-pixel.jpg" alt="Harsh Raj" />
+      </a>
     </header>
-    <div class="chip-row"></div>
-    <div class="archive-grid"></div>
+    <div class="chip-row pj-chips"></div>
+    <div class="pj-bento" aria-live="polite"></div>
+    <section class="pj-work" aria-labelledby="pj-work-heading">
+      <h2 id="pj-work-heading" class="pj-work-title">Where I’ve built product</h2>
+      <div class="pj-work-grid"></div>
+    </section>
   </main>
 
   <script type="module" src="/js/boot.js"></script>

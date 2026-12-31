@@ -27,6 +27,17 @@ export function initPhotoBooth() {
   let rafId = null;
   let activeFilter = 'normal';
   let frozen = false;
+  let sampleImg = null;
+
+  const drawSample = () => {
+    if (!sampleImg || !sampleImg.complete) return;
+    canvas.width = sampleImg.naturalWidth || 640;
+    canvas.height = sampleImg.naturalHeight || 480;
+    ctx.save();
+    ctx.filter = FILTERS[activeFilter] || 'none';
+    ctx.drawImage(sampleImg, 0, 0, canvas.width, canvas.height);
+    ctx.restore();
+  };
 
   const drawFrame = () => {
     if (!stream || frozen) return;
@@ -56,7 +67,15 @@ export function initPhotoBooth() {
       statusEl.textContent = 'Live';
       drawFrame();
     } catch {
-      statusEl.textContent = 'Camera unavailable or permission denied.';
+      statusEl.textContent = 'Sample preview (camera off)';
+      if (!sampleImg) {
+        sampleImg = new Image();
+        sampleImg.onload = drawSample;
+        sampleImg.src = '/assets/projects/gosats-shopping-ai.jpg';
+      } else {
+        drawSample();
+      }
+      if (downloadBtn) downloadBtn.style.display = 'inline-flex';
     }
   };
 
@@ -79,6 +98,7 @@ export function initPhotoBooth() {
     btn.addEventListener('click', () => {
       activeFilter = btn.dataset.pbFilter;
       backdrop.querySelectorAll('[data-pb-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+      if (!stream && sampleImg) drawSample();
     });
   });
 
